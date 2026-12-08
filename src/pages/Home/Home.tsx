@@ -8,11 +8,13 @@ import { SectionHeading } from '../../components/SectionHeading'
 import { StatusMessage } from '../../components/StatusMessage'
 import { CategoryGrid, CategoryGridSkeleton } from '../../components/CategoryGrid'
 import { ProfessionalGrid, ProfessionalGridSkeleton } from '../../components/ProfessionalGrid'
+import { ScrollReveal } from '../../components/ScrollReveal'
 import { SearchBar } from '../../components/SearchBar'
 import { buildSearchQueryString } from '../../hooks/useSearchFilters'
 import { useAsync } from '../../hooks/useAsync'
 import { useDocumentTitle } from '../../hooks/useDocumentTitle'
 import { getCategories, getCities, getFeaturedProfessionals } from '../../services/professionalService'
+import { getStaggerDelay } from '../../utils/animation'
 import styles from './Home.module.scss'
 
 const POPULAR_SEARCHES = ['Eletricista', 'Encanador', 'Montador de portão', 'Pintor', 'Ar-condicionado']
@@ -110,12 +112,14 @@ export function Home() {
 
       <section className={styles.section} aria-labelledby="categorias-title" id="categorias">
         <Container>
-          <SectionHeading
-            id="categorias-title"
-            eyebrow="Categorias"
-            title="Do que você precisa hoje?"
-            description="Escolha uma categoria para ver os profissionais disponíveis."
-          />
+          <ScrollReveal>
+            <SectionHeading
+              id="categorias-title"
+              eyebrow="Categorias"
+              title="Do que você precisa hoje?"
+              description="Escolha uma categoria para ver os profissionais disponíveis."
+            />
+          </ScrollReveal>
           {categories.state.status === 'loading' && <CategoryGridSkeleton />}
           {categories.state.status === 'error' && (
             <StatusMessage
@@ -131,17 +135,19 @@ export function Home() {
 
       <section className={[styles.section, styles.sectionAlt].join(' ')} aria-labelledby="destaques-title">
         <Container>
-          <SectionHeading
-            id="destaques-title"
-            eyebrow="Em destaque"
-            title="Profissionais em destaque"
-            description="Perfis completos, com serviços detalhados e fotos de trabalhos realizados."
-            action={
-              <ButtonLink to={ROUTES.search} variant="secondary" icon="arrowRight" iconPosition="end">
-                Ver todos
-              </ButtonLink>
-            }
-          />
+          <ScrollReveal>
+            <SectionHeading
+              id="destaques-title"
+              eyebrow="Em destaque"
+              title="Profissionais em destaque"
+              description="Perfis completos, com serviços detalhados e fotos de trabalhos realizados."
+              action={
+                <ButtonLink to={ROUTES.search} variant="secondary" icon="arrowRight" iconPosition="end">
+                  Ver todos
+                </ButtonLink>
+              }
+            />
+          </ScrollReveal>
           {featured.state.status === 'loading' && <ProfessionalGridSkeleton count={6} />}
           {featured.state.status === 'error' && (
             <StatusMessage
@@ -162,10 +168,12 @@ export function Home() {
 
       <section className={styles.section} aria-labelledby="como-funciona-title">
         <Container>
-          <SectionHeading id="como-funciona-title" eyebrow="Como funciona" title="Contratar ficou simples" />
+          <ScrollReveal>
+            <SectionHeading id="como-funciona-title" eyebrow="Como funciona" title="Contratar ficou simples" />
+          </ScrollReveal>
           <ol className={styles.steps}>
             {HOW_IT_WORKS.map((step, index) => (
-              <li key={step.title} className={styles.step}>
+              <ScrollReveal as="li" key={step.title} className={styles.step} delay={getStaggerDelay(index, 3)}>
                 <span className={styles.stepNumber} aria-hidden="true">
                   {String(index + 1).padStart(2, '0')}
                 </span>
@@ -174,7 +182,7 @@ export function Home() {
                 </span>
                 <h3 className={styles.stepTitle}>{step.title}</h3>
                 <p className={styles.stepText}>{step.text}</p>
-              </li>
+              </ScrollReveal>
             ))}
           </ol>
         </Container>
@@ -182,7 +190,7 @@ export function Home() {
 
       <section className={styles.providerSection} id="para-profissionais" aria-labelledby="para-profissionais-title">
         <Container>
-          <div className={styles.provider}>
+          <ScrollReveal className={styles.provider}>
             <div className={styles.providerContent}>
               <p className={styles.providerEyebrow}>Para profissionais e empresas</p>
               <h2 id="para-profissionais-title" className={styles.providerTitle}>
@@ -229,7 +237,7 @@ export function Home() {
                 </span>
               </div>
             </div>
-          </div>
+          </ScrollReveal>
         </Container>
       </section>
     </>

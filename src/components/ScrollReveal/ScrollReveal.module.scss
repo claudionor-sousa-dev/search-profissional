@@ -1,0 +1,29 @@
+// Curva ease-out suave (desacelera no final), comum em sites modernos.
+$reveal-easing: cubic-bezier(0.22, 1, 0.36, 1);
+
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 30px, 0);
+  transition:
+    opacity 700ms $reveal-easing,
+    transform 700ms $reveal-easing;
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+// Ao final, `transform: none` evita deixar um contexto de transformação ativo.
+.visible {
+  opacity: 1;
+  transform: none;
+}
+
+// Movimento reduzido: apenas fade, sem deslocamento.
+// O `!important` sobrepõe a regra global de movimento reduzido (styles/global.scss),
+// que zera a duração de todas as transições.
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    transform: none;
+    transition-property: opacity !important;
+    transition-duration: 600ms !important;
+    transition-timing-function: ease-out !important;
+  }
+}

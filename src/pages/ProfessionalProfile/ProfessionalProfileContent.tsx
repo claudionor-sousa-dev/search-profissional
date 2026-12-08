@@ -5,6 +5,7 @@ import { ButtonAnchor } from '../../components/Button'
 import { ContactCard } from '../../components/ContactCard'
 import { Container } from '../../components/Container'
 import { Icon } from '../../components/Icon'
+import { ScrollReveal } from '../../components/ScrollReveal'
 import { ServiceList } from '../../components/ServiceList'
 import { WorkGallery } from '../../components/WorkGallery'
 import { buildSearchQueryString } from '../../hooks/useSearchFilters'
@@ -77,29 +78,29 @@ export function ProfessionalProfileContent({ professional }: ProfessionalProfile
 
       <Container className={styles.layout}>
         <div className={styles.main}>
-          <section className={styles.section} aria-labelledby="sobre-title">
+          <ScrollReveal as="section" className={styles.section} aria-labelledby="sobre-title">
             <h2 id="sobre-title" className={styles.sectionTitle}>
               Sobre
             </h2>
             <p className={styles.about}>{professional.about}</p>
-          </section>
+          </ScrollReveal>
 
-          <section className={styles.section} aria-labelledby="servicos-title">
+          <ScrollReveal as="section" className={styles.section} aria-labelledby="servicos-title">
             <h2 id="servicos-title" className={styles.sectionTitle}>
               Serviços oferecidos
             </h2>
             <ServiceList services={professional.services} />
-          </section>
+          </ScrollReveal>
 
-          <section className={styles.section} aria-labelledby="galeria-title">
+          <ScrollReveal as="section" className={styles.section} aria-labelledby="galeria-title">
             <h2 id="galeria-title" className={styles.sectionTitle}>
               Galeria de trabalhos
               <span className={styles.sectionCount}>{professional.gallery.length}</span>
             </h2>
             <WorkGallery items={professional.gallery} placeholderIcon={category.icon} />
-          </section>
+          </ScrollReveal>
 
-          <section className={styles.section} aria-labelledby="atendimento-title">
+          <ScrollReveal as="section" className={styles.section} aria-labelledby="atendimento-title">
             <h2 id="atendimento-title" className={styles.sectionTitle}>
               Localização e área de atendimento
             </h2>
@@ -114,7 +115,7 @@ export function ProfessionalProfileContent({ professional }: ProfessionalProfile
                 </li>
               ))}
             </ul>
-          </section>
+          </ScrollReveal>
         </div>
 
         <aside className={styles.aside}>

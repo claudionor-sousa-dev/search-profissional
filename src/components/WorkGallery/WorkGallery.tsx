@@ -1,5 +1,7 @@
 import { Icon, type IconName } from '../Icon'
 import type { GalleryItem } from '../../interfaces/ProfessionalInterface'
+import { getStaggerDelay } from '../../utils/animation'
+import { ScrollReveal } from '../ScrollReveal'
 import styles from './WorkGallery.module.scss'
 
 interface WorkGalleryProps {
@@ -18,7 +20,7 @@ export function WorkGallery({ items, placeholderIcon }: WorkGalleryProps) {
   return (
     <ul className={styles.grid}>
       {items.map((item, index) => (
-        <li key={item.id} className={styles.item}>
+        <ScrollReveal as="li" key={item.id} className={styles.item} delay={getStaggerDelay(index, 3)}>
           <figure className={styles.figure}>
             {item.imageUrl ? (
               <img src={item.imageUrl} alt={item.title} loading="lazy" className={styles.image} />
@@ -29,7 +31,7 @@ export function WorkGallery({ items, placeholderIcon }: WorkGalleryProps) {
             )}
             <figcaption className={styles.caption}>{item.title}</figcaption>
           </figure>
-        </li>
+        </ScrollReveal>
       ))}
     </ul>
   )
