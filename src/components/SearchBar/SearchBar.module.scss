@@ -1,0 +1,138 @@
+@use '../../styles/mixins' as *;
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 100%;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+
+  @include up($bp-md) {
+    flex-direction: row;
+    align-items: center;
+    gap: 0;
+  }
+}
+
+.hero {
+  padding: 0.5rem;
+  box-shadow: var(--shadow-lg);
+  border-color: transparent;
+
+  @include up($bp-md) {
+    padding: 0.5rem 0.5rem 0.5rem 0.75rem;
+    border-radius: var(--radius-xl);
+  }
+}
+
+.compact {
+  padding: 0.375rem;
+  box-shadow: var(--shadow-sm);
+
+  @include up($bp-md) {
+    padding: 0.375rem 0.375rem 0.375rem 0.5rem;
+  }
+}
+
+.field {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0.5rem 0.875rem;
+  border-radius: var(--radius-md);
+  transition: background-color 0.15s ease;
+
+  &:focus-within {
+    background: var(--color-bg);
+  }
+
+  @include down($bp-md) {
+    border: 1px solid var(--color-border);
+  }
+}
+
+.cityField {
+  @include up($bp-md) {
+    flex: 0 1 300px;
+  }
+}
+
+.fieldIcon {
+  flex-shrink: 0;
+  color: var(--color-brand);
+}
+
+.fieldBody {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-heading);
+}
+
+.input {
+  width: 100%;
+  padding: 0.125rem 0;
+  border: 0;
+  background: transparent;
+  font-size: 1rem;
+  color: var(--color-heading);
+  outline: none;
+  text-overflow: ellipsis;
+
+  &::placeholder {
+    color: var(--color-muted);
+  }
+
+  &::-webkit-search-cancel-button {
+    cursor: pointer;
+  }
+}
+
+.compact .label {
+  @include up($bp-md) {
+    font-size: 0.6875rem;
+  }
+}
+
+.divider {
+  display: none;
+
+  @include up($bp-md) {
+    display: block;
+    width: 1px;
+    height: 40px;
+    margin: 0 0.25rem;
+    background: var(--color-border);
+  }
+}
+
+.submit {
+  flex-shrink: 0;
+
+  @include down($bp-md) {
+    width: 100%;
+  }
+
+  @include up($bp-md) {
+    margin-left: 0.5rem;
+  }
+}
+
+.hero .submit {
+  @include up($bp-md) {
+    border-radius: var(--radius-lg);
+    padding-inline: 2rem;
+  }
+}

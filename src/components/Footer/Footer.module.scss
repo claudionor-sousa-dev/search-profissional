@@ -1,0 +1,72 @@
+@use '../../styles/mixins' as *;
+
+.footer {
+  margin-top: auto;
+  padding-top: 3.5rem;
+  background: var(--color-ink);
+  color: #b4bfcd;
+  font-size: 0.9375rem;
+}
+
+.grid {
+  display: grid;
+  gap: 2.5rem;
+  padding-bottom: 2.5rem;
+
+  @include up($bp-sm) {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  @include up($bp-md) {
+    grid-template-columns: 2fr 1fr 1fr;
+  }
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 360px;
+
+  @include up($bp-sm) {
+    grid-column: 1 / -1;
+  }
+
+  @include up($bp-md) {
+    grid-column: auto;
+  }
+}
+
+.heading {
+  margin-bottom: 1rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+.links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+
+  a {
+    transition: color 0.15s ease;
+
+    &:hover {
+      color: #fff;
+    }
+  }
+}
+
+.bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding-block: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 0.8125rem;
+  color: #8592a3;
+}

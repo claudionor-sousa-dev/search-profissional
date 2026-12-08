@@ -1,0 +1,1 @@
+export { SearchFiltersPanel } from './SearchFiltersPanel'

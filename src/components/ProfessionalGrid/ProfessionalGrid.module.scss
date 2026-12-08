@@ -1,0 +1,27 @@
+@use '../../styles/mixins' as *;
+
+.grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1fr;
+
+  @include up($bp-md) {
+    gap: 1.25rem;
+  }
+}
+
+.cols2 {
+  @include up($bp-sm) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.cols3 {
+  @include up($bp-sm) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include up($bp-lg) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

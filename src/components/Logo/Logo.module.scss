@@ -1,0 +1,30 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: var(--radius-sm);
+}
+
+.mark {
+  color: var(--color-brand);
+  display: inline-flex;
+}
+
+.wordmark {
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.dot {
+  color: var(--color-brand-bright);
+}
+
+.dark .wordmark {
+  color: var(--color-ink);
+}
+
+.light .wordmark {
+  color: #fff;
+}

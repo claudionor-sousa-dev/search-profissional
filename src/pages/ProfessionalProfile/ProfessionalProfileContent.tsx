@@ -1,0 +1,132 @@
+import { Link } from 'react-router-dom'
+import { ROUTES } from '../../config/app'
+import { Avatar } from '../../components/Avatar'
+import { ButtonAnchor } from '../../components/Button'
+import { ContactCard } from '../../components/ContactCard'
+import { Container } from '../../components/Container'
+import { Icon } from '../../components/Icon'
+import { ServiceList } from '../../components/ServiceList'
+import { WorkGallery } from '../../components/WorkGallery'
+import { buildSearchQueryString } from '../../hooks/useSearchFilters'
+import type { Professional } from '../../interfaces/ProfessionalInterface'
+import { formatExperience, formatLocation, formatProviderType } from '../../utils/format'
+import { buildProfessionalWhatsAppUrl } from '../../utils/whatsapp'
+import styles from './ProfessionalProfile.module.scss'
+
+interface ProfessionalProfileContentProps {
+  professional: Professional
+}
+
+export function ProfessionalProfileContent({ professional }: ProfessionalProfileContentProps) {
+  const { name, type, category, specialty, location, yearsOfExperience, photoUrl } = professional
+  const categoryUrl = `${ROUTES.search}${buildSearchQueryString({ categorySlug: category.slug })}`
+
+  return (
+    <div className={styles.page}>
+      <section className={styles.top}>
+        <Container>
+          <nav aria-label="Você está em" className={styles.breadcrumb}>
+            <ol>
+              <li>
+                <Link to={ROUTES.home}>Início</Link>
+              </li>
+              <li>
+                <Icon name="chevronRight" size={14} />
+                <Link to={categoryUrl}>{category.name}</Link>
+              </li>
+              <li aria-current="page">
+                <Icon name="chevronRight" size={14} />
+                <span>{name}</span>
+              </li>
+            </ol>
+          </nav>
+
+          <div className={styles.identity}>
+            <Avatar name={name} photoUrl={photoUrl} size="xl" shape={type === 'empresa' ? 'square' : 'circle'} />
+            <div className={styles.identityText}>
+              <div className={styles.badges}>
+                <span className={styles.badge}>
+                  <Icon name={type === 'empresa' ? 'building' : 'user'} size={14} />
+                  {formatProviderType(type)}
+                </span>
+                <Link to={categoryUrl} className={[styles.badge, styles.badgeBrand].join(' ')}>
+                  <Icon name={category.icon} size={14} />
+                  {category.name}
+                </Link>
+              </div>
+              <h1 className={styles.name}>{name}</h1>
+              <p className={styles.specialty}>{specialty}</p>
+              <ul className={styles.meta}>
+                <li>
+                  <Icon name="mapPin" size={18} />
+                  {formatLocation(location)}
+                </li>
+                <li>
+                  <Icon name="clock" size={18} />
+                  {formatExperience(yearsOfExperience)}
+                </li>
+                <li>
+                  <Icon name="briefcase" size={18} />
+                  {professional.services.length} serviços oferecidos
+                </li>
+              </ul>
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      <Container className={styles.layout}>
+        <div className={styles.main}>
+          <section className={styles.section} aria-labelledby="sobre-title">
+            <h2 id="sobre-title" className={styles.sectionTitle}>
+              Sobre
+            </h2>
+            <p className={styles.about}>{professional.about}</p>
+          </section>
+
+          <section className={styles.section} aria-labelledby="servicos-title">
+            <h2 id="servicos-title" className={styles.sectionTitle}>
+              Serviços oferecidos
+            </h2>
+            <ServiceList services={professional.services} />
+          </section>
+
+          <section className={styles.section} aria-labelledby="galeria-title">
+            <h2 id="galeria-title" className={styles.sectionTitle}>
+              Galeria de trabalhos
+              <span className={styles.sectionCount}>{professional.gallery.length}</span>
+            </h2>
+            <WorkGallery items={professional.gallery} placeholderIcon={category.icon} />
+          </section>
+
+          <section className={styles.section} aria-labelledby="atendimento-title">
+            <h2 id="atendimento-title" className={styles.sectionTitle}>
+              Localização e área de atendimento
+            </h2>
+            <p className={styles.location}>
+              <Icon name="mapPin" size={20} />
+              Baseado em <strong>{formatLocation(location)}</strong>
+            </p>
+            <ul className={styles.areas} aria-label="Regiões atendidas">
+              {professional.serviceAreas.map((area) => (
+                <li key={area} className={styles.area}>
+                  {area}
+                </li>
+              ))}
+            </ul>
+          </section>
+        </div>
+
+        <aside className={styles.aside}>
+          <ContactCard professional={professional} />
+        </aside>
+      </Container>
+
+      <div className={styles.mobileContact}>
+        <ButtonAnchor href={buildProfessionalWhatsAppUrl(professional)} variant="whatsapp" size="lg" icon="whatsapp" fullWidth>
+          Conversar no WhatsApp
+        </ButtonAnchor>
+      </div>
+    </div>
+  )
+}

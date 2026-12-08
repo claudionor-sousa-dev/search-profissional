@@ -1,0 +1,102 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  font-weight: 650;
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease,
+    box-shadow 0.15s ease,
+    transform 0.15s ease;
+
+  &:active {
+    transform: translateY(1px);
+  }
+
+  &:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  svg {
+    flex-shrink: 0;
+  }
+}
+
+.sm {
+  height: 36px;
+  padding: 0 0.875rem;
+  font-size: 0.875rem;
+  border-radius: var(--radius-sm);
+}
+
+.md {
+  height: 44px;
+  padding: 0 1.125rem;
+  font-size: 0.9375rem;
+}
+
+.lg {
+  height: 54px;
+  padding: 0 1.5rem;
+  font-size: 1rem;
+}
+
+.fullWidth {
+  width: 100%;
+}
+
+.primary {
+  background: var(--color-brand);
+  color: #fff;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.15) inset, var(--shadow-sm);
+
+  &:hover {
+    background: var(--color-brand-hover);
+  }
+}
+
+.secondary {
+  background: var(--color-surface);
+  border-color: var(--color-border-strong);
+  color: var(--color-heading);
+
+  &:hover {
+    border-color: var(--color-heading);
+  }
+}
+
+.ghost {
+  background: transparent;
+  color: var(--color-heading);
+
+  &:hover {
+    background: var(--color-bg-alt);
+  }
+}
+
+.light {
+  background: #fff;
+  color: var(--color-ink);
+
+  &:hover {
+    background: var(--color-brand-soft);
+  }
+}
+
+.whatsapp {
+  background: var(--color-whatsapp);
+  color: #fff;
+
+  &:hover {
+    background: var(--color-whatsapp-hover);
+  }
+}

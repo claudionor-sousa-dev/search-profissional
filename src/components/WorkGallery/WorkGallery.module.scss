@@ -1,0 +1,86 @@
+@use '../../styles/mixins' as *;
+
+.grid {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(2, 1fr);
+
+  @include up($bp-sm) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.item {
+  min-width: 0;
+}
+
+.figure {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  aspect-ratio: 4 / 3;
+  background: var(--color-bg-alt);
+
+  &:hover .image,
+  &:hover .placeholder svg {
+    transform: scale(1.05);
+  }
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.placeholder {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  padding-bottom: 1.5rem;
+
+  svg {
+    opacity: 0.55;
+    transition: transform 0.4s ease;
+  }
+}
+
+.toneA {
+  background: linear-gradient(135deg, #fbe3d4 0%, #f4c4a6 100%);
+  color: #8a2f0a;
+}
+
+.toneB {
+  background: linear-gradient(135deg, #dfe6f0 0%, #b9c6d8 100%);
+  color: #1b2b42;
+}
+
+.toneC {
+  background: linear-gradient(135deg, #efe8dc 0%, #d9ccb6 100%);
+  color: #5c4a2c;
+}
+
+.toneD {
+  background: linear-gradient(135deg, #dcebe3 0%, #b4d3c2 100%);
+  color: #164a30;
+}
+
+.caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 1.5rem 0.75rem 0.625rem;
+  background: linear-gradient(to top, rgba(15, 28, 46, 0.78), transparent);
+  color: #fff;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.empty {
+  color: var(--color-muted);
+}

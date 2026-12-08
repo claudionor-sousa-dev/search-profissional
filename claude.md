@@ -132,22 +132,124 @@ A plataforma deverá possuir:
 
 A implementação da autenticação deverá aguardar a definição do backend.
 
-## 5. Organização do código
+### 5. Organização do código
 
-Organizar o projeto de maneira clara e escalável.
+Organizar o projeto de maneira clara, modular e escalável, priorizando a separação de responsabilidades.
 
-Preferir uma organização por funcionalidades (feature-based), evitando concentrar toda a aplicação em uma única pasta.
+### 5.1 Estrutura de diretórios
 
-Separar responsabilidades entre:
-- Pages: páginas da aplicação.
-- Components: componentes reutilizáveis.
-- Features: funcionalidades específicas.
-- Services: comunicação com APIs.
-- Types: interfaces e tipos TypeScript.
-- Hooks: hooks personalizados.
-- Utils: funções auxiliares.
+Utilizar a seguinte organização como padrão:
 
-Adaptar essa organização à estrutura existente, evitando refatorações desnecessárias.
+```text
+src/
+  assets/
+  components/
+  pages/
+  interfaces/
+  services/
+  hooks/
+  utils/
+  routes/
+```
+
+Adaptar a estrutura conforme a necessidade do projeto, sem criar pastas desnecessárias.
+
+### 5.2 Componentes
+
+Cada componente deverá possuir sua própria pasta, contendo seus respectivos arquivos.
+
+Não agrupar vários componentes em arquivos ou pastas genéricas.
+
+Exemplo:
+
+```text
+components/
+  Header/
+    Header.tsx
+    Header.scss
+    index.ts
+
+  SearchBar/
+    SearchBar.tsx
+    SearchBar.scss
+    index.ts
+
+  ProfessionalCard/
+    ProfessionalCard.tsx
+    ProfessionalCard.scss
+    index.ts
+```
+
+Regras:
+- Um componente principal por pasta.
+- Separar a implementação dos estilos.
+- Utilizar SCSS para estilização, seguindo o padrão do projeto.
+- Utilizar `index.ts` para centralizar as exportações.
+- Evitar componentes muito grandes ou com múltiplas responsabilidades.
+
+### 5.3 Páginas
+
+Cada página também deverá possuir sua própria pasta e arquivos separados.
+
+Exemplo:
+
+```text
+pages/
+  Home/
+    Home.tsx
+    Home.scss
+    index.ts
+
+  Search/
+    Search.tsx
+    Search.scss
+    index.ts
+
+  ProfessionalProfile/
+    ProfessionalProfile.tsx
+    ProfessionalProfile.scss
+    index.ts
+```
+
+### 5.4 Interfaces e tipagens
+
+Utilizar a pasta `interfaces` em vez de `types` para organizar os contratos e estruturas de dados da aplicação.
+
+Exemplo:
+
+```text
+interfaces/
+  ProfessionalInterface.ts
+  ServiceInterface.ts
+  CategoryInterface.ts
+```
+
+Utilizar:
+- `interface` para contratos e modelos de dados quando apropriado.
+- `type` para unions, intersections, aliases e tipagens auxiliares quando necessário.
+
+Evitar misturar interfaces de diferentes domínios em arquivos genéricos.
+
+### 5.5 Serviços, hooks e utilitários
+
+- `services/`: comunicação com APIs e serviços externos.
+- `hooks/`: hooks personalizados do React.
+- `utils/`: funções auxiliares reutilizáveis.
+- `routes/`: configuração e organização das rotas.
+- `assets/`: imagens, ícones e outros recursos estáticos.
+
+### 5.6 Regras obrigatórias de organização
+
+- Manter cada componente e página em sua própria pasta.
+- Separar arquivos de implementação, estilos e exportações.
+- Não criar arquivos gigantes concentrando várias funcionalidades.
+- Manter nomes claros e consistentes.
+- Atualizar os imports quando arquivos forem reorganizados.
+- Priorizar componentes reutilizáveis.
+- Evitar duplicação de código.
+- Não criar abstrações ou estruturas desnecessariamente complexas.
+
+Essa estrutura deverá ser seguida em todas as novas implementações e alterações do projeto.
 
 ## 6. Padrões de desenvolvimento
 
