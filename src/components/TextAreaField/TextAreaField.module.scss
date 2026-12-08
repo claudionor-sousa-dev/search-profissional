@@ -1,0 +1,7 @@
+@use '../../styles/mixins' as *;
+
+.textarea {
+  @include form-control;
+  min-height: 140px;
+  resize: vertical;
+}

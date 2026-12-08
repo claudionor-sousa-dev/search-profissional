@@ -6,4 +6,5 @@ export const ROUTES = {
   professional: (slug: string) => `/profissional/${slug}`,
   forProfessionals: '/#para-profissionais',
   categories: '/#categorias',
+  register: '/cadastro',
 } as const

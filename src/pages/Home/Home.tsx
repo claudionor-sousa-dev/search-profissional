@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ROUTES } from '../../config/app'
 import { Button, ButtonLink } from '../../components/Button'
@@ -54,7 +53,6 @@ export function Home() {
   const categories = useAsync(getCategories)
   const cities = useAsync(getCities)
   const featured = useAsync(getFeaturedProfessionals)
-  const [showProviderNotice, setShowProviderNotice] = useState(false)
 
   const categoryNames = categories.state.status === 'success' ? categories.state.data.map((item) => item.name) : []
   const cityOptions = cities.state.status === 'success' ? cities.state.data : []
@@ -205,18 +203,9 @@ export function Home() {
                 ))}
               </ul>
               <div className={styles.providerActions}>
-                <Button
-                  variant="primary"
-                  size="lg"
-                  icon="megaphone"
-                  onClick={() => setShowProviderNotice(true)}
-                  aria-describedby="provider-notice"
-                >
+                <ButtonLink to={ROUTES.register} variant="primary" size="lg" icon="megaphone">
                   Quero divulgar meus serviços
-                </Button>
-                <p id="provider-notice" className={styles.providerNotice} aria-live="polite">
-                  {showProviderNotice && 'O cadastro de profissionais será liberado em breve. Obrigado pelo interesse!'}
-                </p>
+                </ButtonLink>
               </div>
             </div>
             <div className={styles.providerVisual} aria-hidden="true">

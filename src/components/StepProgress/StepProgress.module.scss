@@ -1,0 +1,128 @@
+@use '../../styles/mixins' as *;
+
+$marker-size: 36px;
+
+.progress {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.625rem;
+  font-size: 0.875rem;
+  color: var(--color-muted);
+
+  strong {
+    font-size: 1rem;
+    color: var(--color-heading);
+  }
+
+  // No desktop os rótulos aparecem abaixo de cada etapa.
+  @include up($bp-md) {
+    display: none;
+  }
+}
+
+.stepsWrapper {
+  position: relative;
+}
+
+.steps {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+}
+
+.track {
+  position: absolute;
+  top: calc($marker-size / 2 - 2px);
+  left: calc($marker-size / 2);
+  right: calc($marker-size / 2);
+  height: 4px;
+  border-radius: 2px;
+  background: var(--color-border);
+}
+
+.fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-brand);
+  transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.step {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  border-radius: var(--radius-sm);
+
+  &:is(button) {
+    cursor: pointer;
+  }
+
+  &:is(button):hover .marker {
+    border-color: var(--color-brand);
+  }
+}
+
+.marker {
+  display: grid;
+  place-items: center;
+  width: $marker-size;
+  height: $marker-size;
+  border: 2px solid var(--color-border-strong);
+  border-radius: 50%;
+  background: var(--color-surface);
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--color-muted);
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.label {
+  display: none;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-muted);
+  white-space: nowrap;
+
+  @include up($bp-md) {
+    display: block;
+  }
+}
+
+.done .marker {
+  border-color: var(--color-brand);
+  background: var(--color-brand);
+  color: #fff;
+}
+
+.current {
+  .marker {
+    border-color: var(--color-brand);
+    color: var(--color-brand-text);
+    box-shadow: 0 0 0 4px var(--color-brand-soft);
+  }
+
+  .label {
+    color: var(--color-heading);
+  }
+}

@@ -1,0 +1,29 @@
+@use '../../styles/mixins' as *;
+
+.control {
+  position: relative;
+}
+
+.input {
+  @include form-control;
+}
+
+.withTrailing {
+  padding-right: 3rem;
+}
+
+.validIcon {
+  position: absolute;
+  top: 50%;
+  right: 0.875rem;
+  transform: translateY(-50%);
+  color: var(--color-success-text);
+  pointer-events: none;
+}
+
+.trailing {
+  position: absolute;
+  top: 50%;
+  right: 0.375rem;
+  transform: translateY(-50%);
+}

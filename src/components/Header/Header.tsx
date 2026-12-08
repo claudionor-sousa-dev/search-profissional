@@ -61,7 +61,7 @@ export function Header() {
               </li>
             ))}
           </ul>
-          <ButtonLink to={ROUTES.forProfessionals} size="sm" icon="megaphone" className={styles.cta}>
+          <ButtonLink to={ROUTES.register} size="sm" icon="megaphone" className={styles.cta}>
             Divulgue seus serviços
           </ButtonLink>
         </nav>

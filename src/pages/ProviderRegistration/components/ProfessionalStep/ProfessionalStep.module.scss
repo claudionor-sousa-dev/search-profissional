@@ -1,0 +1,9 @@
+@use '../../../../styles/mixins' as *;
+
+.grid {
+  @include form-grid;
+}
+
+.full {
+  grid-column: 1 / -1;
+}
