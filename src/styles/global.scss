@@ -1,12 +1,20 @@
+/*
+ * Tokens de cor. O tema claro é o padrão (:root); o tema escuro sobrescreve
+ * os mesmos tokens em [data-theme='dark'], logo abaixo. Componentes devem usar
+ * sempre os tokens (var(--color-...)) — nunca cores fixas — para acompanhar o tema.
+ */
 :root {
   /* Marca */
-  --color-brand: #c8430f;
-  --color-brand-hover: #a8370b;
-  --color-brand-soft: #fdeee5;
-  --color-brand-bright: #f26a2e;
+  --color-brand: #c8430f; /* fundos de destaque (botões, ícones preenchidos) */
+  --color-brand-hover: #a8370b; /* hover de fundos de destaque */
+  --color-brand-soft: #fdeee5; /* fundo suave da marca */
+  --color-brand-soft-hover: #fbdcc8;
+  --color-brand-bright: #f26a2e; /* acentos sobre fundos navy */
+  --color-brand-text: #c8430f; /* texto/ícones na cor da marca sobre superfícies */
+  --color-brand-text-strong: #a8370b; /* texto da marca sobre --color-brand-soft */
 
-  /* Base (navy) */
-  --color-ink: #0f1c2e;
+  /* Base */
+  --color-ink: #0f1c2e; /* superfícies navy (hero, rodapé, blocos de destaque) */
   --color-ink-2: #1b2b42;
   --color-heading: #0f1c2e;
   --color-text: #3d4a5c;
@@ -18,13 +26,19 @@
   --color-bg: #f8f6f2;
   --color-bg-alt: #f0ece5;
   --color-surface: #ffffff;
+  --color-bg-translucent: rgba(248, 246, 242, 0.88);
+  --color-surface-translucent: rgba(255, 255, 255, 0.96);
+  --color-skeleton: #ece8e1;
+  --color-skeleton-highlight: #f5f2ed;
 
   /* Estados */
   --color-whatsapp: #128045;
   --color-whatsapp-hover: #0d6837;
   --color-success-soft: #e5f4ec;
+  --color-success-text: #128045;
   --color-focus: #f26a2e;
   --color-danger: #b42318;
+  --color-danger-soft: #fdecea;
 
   --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto,
     sans-serif;
@@ -44,6 +58,52 @@
   --container-width: 1200px;
 
   color-scheme: light;
+}
+
+/* Tema escuro: tons de azul-marinho (sem preto absoluto), mantendo o laranja da marca. */
+[data-theme='dark'] {
+  --color-brand-soft: rgba(242, 106, 46, 0.14);
+  --color-brand-soft-hover: rgba(242, 106, 46, 0.24);
+  --color-brand-text: #f5834f;
+  --color-brand-text-strong: #ff9d70;
+
+  --color-ink: #0a1119;
+  --color-ink-2: #141e2c;
+  --color-heading: #eef2f7;
+  --color-text: #c3ccd8;
+  --color-muted: #8f9cad;
+  --color-border: #2a3647;
+  --color-border-strong: #3b495d;
+
+  --color-bg: #111923;
+  --color-bg-alt: #162130;
+  --color-surface: #1a2535;
+  --color-bg-translucent: rgba(17, 25, 35, 0.86);
+  --color-surface-translucent: rgba(26, 37, 53, 0.96);
+  --color-skeleton: #1f2b3c;
+  --color-skeleton-highlight: #2a3850;
+
+  --color-success-soft: rgba(52, 199, 120, 0.14);
+  --color-success-text: #5fd394;
+  --color-danger: #f97066;
+  --color-danger-soft: rgba(249, 112, 102, 0.14);
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 8px 24px -8px rgba(0, 0, 0, 0.5), 0 2px 6px -2px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 24px 48px -16px rgba(0, 0, 0, 0.6);
+
+  color-scheme: dark;
+}
+
+/* Transição suave aplicada só durante a troca de tema (ver utils/theme.ts). */
+.theme-transition,
+.theme-transition *,
+.theme-transition *::before,
+.theme-transition *::after {
+  transition-property: background-color, border-color, color, fill, stroke, box-shadow !important;
+  transition-duration: 250ms !important;
+  transition-timing-function: ease-out !important;
+  transition-delay: 0s !important;
 }
 
 *,

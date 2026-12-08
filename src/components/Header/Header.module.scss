@@ -4,7 +4,7 @@
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(248, 246, 242, 0.88);
+  background: var(--color-bg-translucent);
   backdrop-filter: saturate(160%) blur(12px);
   border-bottom: 1px solid var(--color-border);
 }
@@ -15,6 +15,17 @@
   justify-content: space-between;
   height: var(--header-height);
   gap: 1.5rem;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+
+  // No desktop, a chave de tema aparece depois da navegação.
+  @include up($bp-md) {
+    order: 2;
+  }
 }
 
 .menuToggle {
@@ -37,6 +48,11 @@
   display: flex;
   align-items: center;
   gap: 1.5rem;
+
+  @include up($bp-md) {
+    order: 1;
+    margin-left: auto;
+  }
 
   @include down($bp-md) {
     position: absolute;

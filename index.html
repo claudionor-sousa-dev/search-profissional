@@ -6,6 +6,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Encontre eletricistas, encanadores, pintores e outros profissionais perto de você e fale direto pelo WhatsApp." />
     <meta name="theme-color" content="#0f1c2e" />
+    <script>
+      // Aplica o tema salvo antes da renderização, evitando "piscar" o tema claro.
+      // A chave deve ser a mesma de THEME_STORAGE_KEY (src/utils/theme.ts).
+      try {
+        if (localStorage.getItem('achei-theme') === 'dark') document.documentElement.dataset.theme = 'dark'
+      } catch (_) {}
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

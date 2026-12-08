@@ -5,6 +5,7 @@ import { ButtonLink } from '../Button'
 import { Container } from '../Container'
 import { Icon } from '../Icon'
 import { Logo } from '../Logo'
+import { ThemeToggle } from '../ThemeToggle'
 import styles from './Header.module.scss'
 
 const NAV_ITEMS = [
@@ -25,16 +26,20 @@ export function Header() {
       <Container className={styles.inner}>
         <Logo />
 
-        <button
-          type="button"
-          className={styles.menuToggle}
-          aria-expanded={menuOpen}
-          aria-controls="main-navigation"
-          onClick={() => setMenuOpen(!menuOpen)}
-        >
-          <Icon name={menuOpen ? 'close' : 'menu'} size={24} />
-          <span className="visually-hidden">{menuOpen ? 'Fechar menu' : 'Abrir menu'}</span>
-        </button>
+        {/* No mobile, fica antes do menu no DOM para o foco seguir do botão para os links. */}
+        <div className={styles.actions}>
+          <ThemeToggle />
+          <button
+            type="button"
+            className={styles.menuToggle}
+            aria-expanded={menuOpen}
+            aria-controls="main-navigation"
+            onClick={() => setMenuOpen(!menuOpen)}
+          >
+            <Icon name={menuOpen ? 'close' : 'menu'} size={24} />
+            <span className="visually-hidden">{menuOpen ? 'Fechar menu' : 'Abrir menu'}</span>
+          </button>
+        </div>
 
         <nav
           id="main-navigation"

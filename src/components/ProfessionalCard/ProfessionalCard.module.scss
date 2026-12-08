@@ -20,7 +20,7 @@
 
     .cta {
       gap: 0.5rem;
-      color: var(--color-brand-hover);
+      color: var(--color-brand-text-strong);
     }
   }
 
@@ -80,7 +80,7 @@
   padding: 0.25rem 0.625rem;
   border-radius: var(--radius-pill);
   background: var(--color-brand-soft);
-  color: var(--color-brand-hover);
+  color: var(--color-brand-text-strong);
   font-size: 0.75rem;
   font-weight: 700;
 }
@@ -150,7 +150,7 @@
   gap: 0.25rem;
   font-size: 0.875rem;
   font-weight: 700;
-  color: var(--color-brand);
+  color: var(--color-brand-text);
   transition:
     gap 0.2s ease,
     color 0.2s ease;

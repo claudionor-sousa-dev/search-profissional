@@ -58,7 +58,7 @@
   height: 52px;
   border-radius: 14px;
   background: var(--color-brand-soft);
-  color: var(--color-brand);
+  color: var(--color-brand-text);
   transition:
     background-color 0.2s ease,
     color 0.2s ease;
@@ -86,7 +86,7 @@
 
 .arrow {
   flex-shrink: 0;
-  color: var(--color-brand);
+  color: var(--color-brand-text);
   opacity: 0.6;
   transition:
     opacity 0.2s ease,
