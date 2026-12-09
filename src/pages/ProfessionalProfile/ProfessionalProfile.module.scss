@@ -235,6 +235,8 @@
   backdrop-filter: blur(8px);
   border-top: 1px solid var(--color-border);
   box-shadow: 0 -8px 24px -12px rgba(15, 28, 46, 0.2);
+  display: flex;
+  gap: 0.625rem;
 
   @include up($bp-md) {
     display: none;

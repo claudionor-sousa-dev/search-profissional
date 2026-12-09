@@ -36,3 +36,12 @@ describe('Painel do prestador: pré-visualização do perfil', () => {
     expect(screen.queryByRole('link', { name: /Abrir página pública/ })).not.toBeInTheDocument()
   })
 })
+
+describe('Painel do prestador: pré-visualização e orçamentos', () => {
+  it('mostra o botão de orçamento desabilitado, sem permitir pedir a si mesmo', async () => {
+    await openPreview()
+    const buttons = screen.getAllByRole('button', { name: 'Solicitar orçamento' })
+    expect(buttons.length).toBeGreaterThan(0)
+    buttons.forEach((button) => expect(button).toBeDisabled())
+  })
+})

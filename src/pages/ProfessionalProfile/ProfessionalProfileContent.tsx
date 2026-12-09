@@ -1,10 +1,12 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ROUTES } from '../../config/app'
 import { Avatar } from '../../components/Avatar'
-import { ButtonAnchor } from '../../components/Button'
+import { Button, ButtonAnchor } from '../../components/Button'
 import { ContactCard } from '../../components/ContactCard'
 import { Container } from '../../components/Container'
 import { Icon } from '../../components/Icon'
+import { QuoteRequestDialog } from '../../components/QuoteRequestDialog'
 import { ReviewsSection } from '../../components/ReviewsSection'
 import { ScrollReveal } from '../../components/ScrollReveal'
 import { ServiceList } from '../../components/ServiceList'
@@ -20,9 +22,13 @@ import styles from './ProfessionalProfile.module.scss'
 
 interface ProfessionalProfileContentProps {
   professional: Professional
+  /** Desligado na pré-visualização do prestador (ele não pede orçamento a si mesmo). */
+  allowQuoteRequest?: boolean
 }
 
-export function ProfessionalProfileContent({ professional }: ProfessionalProfileContentProps) {
+export function ProfessionalProfileContent({ professional, allowQuoteRequest = true }: ProfessionalProfileContentProps) {
+  const [quoteOpen, setQuoteOpen] = useState(false)
+  const openQuote = allowQuoteRequest ? () => setQuoteOpen(true) : undefined
   const { name, type, category, specialty, location, yearsOfExperience, photoUrl, rating } = professional
   const categoryUrl = `${ROUTES.search}${buildSearchQueryString({ categorySlug: category.slug })}`
 
@@ -145,15 +151,29 @@ export function ProfessionalProfileContent({ professional }: ProfessionalProfile
         </div>
 
         <aside className={styles.aside}>
-          <ContactCard professional={professional} />
+          <ContactCard professional={professional} onRequestQuote={openQuote} />
         </aside>
       </Container>
 
       <div className={styles.mobileContact}>
-        <ButtonAnchor href={buildProfessionalWhatsAppUrl(professional)} variant="whatsapp" size="lg" icon="whatsapp" fullWidth>
-          Conversar no WhatsApp
+        <Button variant="secondary" size="lg" icon="receipt" onClick={openQuote} disabled={!openQuote} aria-label="Solicitar orçamento">
+          Orçamento
+        </Button>
+        <ButtonAnchor
+          href={buildProfessionalWhatsAppUrl(professional)}
+          variant="whatsapp"
+          size="lg"
+          icon="whatsapp"
+          fullWidth
+          aria-label="Conversar no WhatsApp"
+        >
+          WhatsApp
         </ButtonAnchor>
       </div>
+
+      {allowQuoteRequest && (
+        <QuoteRequestDialog open={quoteOpen} onClose={() => setQuoteOpen(false)} professional={professional} />
+      )}
     </div>
   )
 }

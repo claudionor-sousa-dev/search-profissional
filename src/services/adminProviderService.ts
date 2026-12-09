@@ -99,6 +99,7 @@ export function deleteProvider(id: string): Promise<void> {
       db.subscriptions = db.subscriptions.filter((subscription) => subscription.providerId !== id)
       db.subscriptionEvents = db.subscriptionEvents.filter((event) => event.providerId !== id)
       db.reviews = db.reviews.filter((review) => review.providerId !== id)
+      db.quoteRequests = db.quoteRequests.filter((request) => request.providerId !== id)
     })
   }, 500)
 }

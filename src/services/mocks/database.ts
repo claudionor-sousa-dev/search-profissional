@@ -3,6 +3,7 @@ import type { PlatformSettings } from '../../interfaces/PlatformInterface'
 import type { ProviderAccount } from '../../interfaces/ProviderAccountInterface'
 import type { UserAccount } from '../../interfaces/UserInterface'
 import type { Payment } from '../../interfaces/PaymentInterface'
+import type { QuoteRequest } from '../../interfaces/QuoteRequestInterface'
 import type { Review } from '../../interfaces/ReviewInterface'
 import type { Subscription, SubscriptionEvent } from '../../interfaces/SubscriptionInterface'
 import { ServiceError } from '../errors'
@@ -25,11 +26,13 @@ export interface MockDatabase {
   subscriptionEvents: SubscriptionEvent[]
   /** Avaliações dos clientes, com a resposta do prestador. */
   reviews: Review[]
+  /** Pedidos de orçamento enviados pelos clientes. */
+  quoteRequests: QuoteRequest[]
 }
 
 const STORAGE_KEY = 'achei-mock-db'
-// Versão 3: inclui avaliações. Bases de versões anteriores são recriadas.
-export const DATABASE_VERSION = 3
+// Versão 4: inclui solicitações de orçamento. Bases de versões anteriores são recriadas.
+export const DATABASE_VERSION = 4
 
 let cache: MockDatabase | null = null
 
@@ -44,7 +47,8 @@ function isMockDatabase(value: unknown): value is MockDatabase {
     Array.isArray((value as MockDatabase).subscriptions) &&
     Array.isArray((value as MockDatabase).payments) &&
     Array.isArray((value as MockDatabase).subscriptionEvents) &&
-    Array.isArray((value as MockDatabase).reviews)
+    Array.isArray((value as MockDatabase).reviews) &&
+    Array.isArray((value as MockDatabase).quoteRequests)
   )
 }
 

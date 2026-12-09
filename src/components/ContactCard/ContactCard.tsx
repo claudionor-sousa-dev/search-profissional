@@ -1,4 +1,4 @@
-import { ButtonAnchor } from '../Button'
+import { Button, ButtonAnchor } from '../Button'
 import { Icon } from '../Icon'
 import type { Professional } from '../../interfaces/ProfessionalInterface'
 import { formatLocation, formatPhone } from '../../utils/format'
@@ -7,9 +7,11 @@ import styles from './ContactCard.module.scss'
 
 interface ContactCardProps {
   professional: Professional
+  /** Abre o pedido de orçamento. Sem ela, o botão aparece desabilitado (ex.: pré-visualização do prestador). */
+  onRequestQuote?: () => void
 }
 
-export function ContactCard({ professional }: ContactCardProps) {
+export function ContactCard({ professional, onRequestQuote }: ContactCardProps) {
   return (
     <section className={styles.card} aria-labelledby="contact-title">
       <h2 id="contact-title" className={styles.title}>
@@ -20,6 +22,10 @@ export function ContactCard({ professional }: ContactCardProps) {
       <ButtonAnchor href={buildProfessionalWhatsAppUrl(professional)} variant="whatsapp" size="lg" icon="whatsapp" fullWidth>
         Conversar no WhatsApp
       </ButtonAnchor>
+
+      <Button variant="secondary" size="lg" icon="receipt" fullWidth onClick={onRequestQuote} disabled={!onRequestQuote}>
+        Solicitar orçamento
+      </Button>
 
       <dl className={styles.details}>
         <div className={styles.detail}>

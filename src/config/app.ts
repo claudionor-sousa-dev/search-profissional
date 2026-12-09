@@ -15,6 +15,7 @@ export const ROUTES = {
     profile: '/painel/perfil',
     services: '/painel/servicos',
     gallery: '/painel/galeria',
+    quotes: '/painel/orcamentos',
     reviews: '/painel/avaliacoes',
     subscription: '/painel/assinatura',
     settings: '/painel/configuracoes',
