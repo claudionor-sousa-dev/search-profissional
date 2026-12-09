@@ -14,9 +14,18 @@ interface QuoteRequestDialogProps {
   open: boolean
   onClose: () => void
   professional: Professional
+  /** Avisado quando o cliente abre o WhatsApp pela confirmação. */
+  onWhatsAppClick?: () => void
 }
 
-function QuoteRequestSent({ request, professional, onClose }: { request: QuoteRequest; professional: Professional; onClose: () => void }) {
+interface QuoteRequestSentProps {
+  request: QuoteRequest
+  professional: Professional
+  onClose: () => void
+  onWhatsAppClick?: () => void
+}
+
+function QuoteRequestSent({ request, professional, onClose, onWhatsAppClick }: QuoteRequestSentProps) {
   return (
     <div className={styles.sent} role="status">
       <span className={styles.icon}>
@@ -47,7 +56,7 @@ function QuoteRequestSent({ request, professional, onClose }: { request: QuoteRe
         <Button variant="secondary" onClick={onClose}>
           Concluir
         </Button>
-        <ButtonAnchor href={buildProfessionalWhatsAppUrl(professional)} variant="whatsapp" icon="whatsapp">
+        <ButtonAnchor href={buildProfessionalWhatsAppUrl(professional)} variant="whatsapp" icon="whatsapp" onClick={onWhatsAppClick}>
           Conversar no WhatsApp agora
         </ButtonAnchor>
       </div>
@@ -56,7 +65,7 @@ function QuoteRequestSent({ request, professional, onClose }: { request: QuoteRe
 }
 
 /** Janela com o formulário de orçamento e, após o envio, a confirmação. */
-export function QuoteRequestDialog({ open, onClose, professional }: QuoteRequestDialogProps) {
+export function QuoteRequestDialog({ open, onClose, professional, onWhatsAppClick }: QuoteRequestDialogProps) {
   const [sent, setSent] = useState<QuoteRequest | null>(null)
 
   function handleClose() {
@@ -73,7 +82,12 @@ export function QuoteRequestDialog({ open, onClose, professional }: QuoteRequest
     >
       {open &&
         (sent ? (
-          <QuoteRequestSent request={sent} professional={professional} onClose={handleClose} />
+          <QuoteRequestSent
+            request={sent}
+            professional={professional}
+            onClose={handleClose}
+            onWhatsAppClick={onWhatsAppClick}
+          />
         ) : (
           <QuoteRequestForm professional={professional} onSent={setSent} onCancel={handleClose} />
         ))}

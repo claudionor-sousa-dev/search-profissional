@@ -1,4 +1,4 @@
-import { useCallback } from 'react'
+import { useCallback, useEffect } from 'react'
 import { useParams } from 'react-router-dom'
 import { ROUTES } from '../../config/app'
 import { Button, ButtonLink } from '../../components/Button'
@@ -6,6 +6,8 @@ import { Container } from '../../components/Container'
 import { StatusMessage } from '../../components/StatusMessage'
 import { useAsync } from '../../hooks/useAsync'
 import { useDocumentTitle } from '../../hooks/useDocumentTitle'
+import type { ContactEventType } from '../../interfaces/PerformanceInterface'
+import { recordProfileEvent, recordProfileView } from '../../services/performanceService'
 import { getProfessionalBySlug } from '../../services/professionalService'
 import { ProfessionalProfileContent } from './ProfessionalProfileContent'
 import { ProfessionalProfileSkeleton } from './ProfessionalProfileSkeleton'
@@ -17,6 +19,12 @@ export function ProfessionalProfile() {
   const { state, retry } = useAsync(loadProfessional)
 
   const professional = state.status === 'success' ? state.data : null
+  const professionalId = professional?.id
+
+  useEffect(() => {
+    if (professionalId) void recordProfileView(professionalId)
+  }, [professionalId])
+
   useDocumentTitle(
     state.status === 'loading' ? 'Carregando perfil' : professional ? professional.name : 'Perfil não encontrado',
   )
@@ -54,5 +62,6 @@ export function ProfessionalProfile() {
     )
   }
 
-  return <ProfessionalProfileContent professional={professional} />
+  const trackContact = (type: ContactEventType) => void recordProfileEvent(professional.id, type)
+  return <ProfessionalProfileContent professional={professional} onContactClick={trackContact} />
 }

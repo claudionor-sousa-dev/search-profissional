@@ -18,6 +18,7 @@ export const ROUTES = {
     availability: '/painel/disponibilidade',
     quotes: '/painel/orcamentos',
     reviews: '/painel/avaliacoes',
+    performance: '/painel/desempenho',
     subscription: '/painel/assinatura',
     settings: '/painel/configuracoes',
     preview: '/painel/visualizar',

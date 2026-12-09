@@ -1,5 +1,6 @@
 import { Button, ButtonAnchor } from '../Button'
 import { Icon } from '../Icon'
+import type { ContactEventType } from '../../interfaces/PerformanceInterface'
 import type { Professional } from '../../interfaces/ProfessionalInterface'
 import { formatLocation, formatPhone } from '../../utils/format'
 import { buildProfessionalWhatsAppUrl } from '../../utils/whatsapp'
@@ -9,9 +10,11 @@ interface ContactCardProps {
   professional: Professional
   /** Abre o pedido de orçamento. Sem ela, o botão aparece desabilitado (ex.: pré-visualização do prestador). */
   onRequestQuote?: () => void
+  /** Avisado a cada clique no WhatsApp ou no telefone (estatísticas do perfil). */
+  onContactClick?: (type: ContactEventType) => void
 }
 
-export function ContactCard({ professional, onRequestQuote }: ContactCardProps) {
+export function ContactCard({ professional, onRequestQuote, onContactClick }: ContactCardProps) {
   return (
     <section className={styles.card} aria-labelledby="contact-title">
       <h2 id="contact-title" className={styles.title}>
@@ -19,7 +22,14 @@ export function ContactCard({ professional, onRequestQuote }: ContactCardProps) 
       </h2>
       <p className={styles.text}>Peça um orçamento sem compromisso. O contato é direto, sem intermediários.</p>
 
-      <ButtonAnchor href={buildProfessionalWhatsAppUrl(professional)} variant="whatsapp" size="lg" icon="whatsapp" fullWidth>
+      <ButtonAnchor
+        href={buildProfessionalWhatsAppUrl(professional)}
+        variant="whatsapp"
+        size="lg"
+        icon="whatsapp"
+        fullWidth
+        onClick={() => onContactClick?.('whatsapp-click')}
+      >
         Conversar no WhatsApp
       </ButtonAnchor>
 
@@ -34,7 +44,7 @@ export function ContactCard({ professional, onRequestQuote }: ContactCardProps) 
             <span className="visually-hidden">Telefone</span>
           </dt>
           <dd>
-            <a href={`tel:+${professional.phone}`} className={styles.phone}>
+            <a href={`tel:+${professional.phone}`} className={styles.phone} onClick={() => onContactClick?.('phone-click')}>
               {formatPhone(professional.phone)}
             </a>
           </dd>

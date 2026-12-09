@@ -9,6 +9,7 @@ import { generateCnpj, generateCpf } from './documents'
 import { professionalsMock } from './professionals'
 import { DATABASE_VERSION, type MockDatabase } from './database'
 import { seedAvailability } from './availability'
+import { seedProfileStats } from './profileStats'
 import { seedQuoteRequests } from './quoteRequests'
 import { seedReviews } from './reviews'
 import { seedSubscriptions } from './seedSubscriptions'
@@ -125,5 +126,6 @@ export function createSeedDatabase(now = Date.now()): MockDatabase {
     ...billing,
     reviews: seedReviews(providers, now),
     quoteRequests: seedQuoteRequests(providers, now),
+    profileStats: seedProfileStats(providers, now),
   }
 }

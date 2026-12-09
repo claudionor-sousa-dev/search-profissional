@@ -2,6 +2,7 @@ import type { Category } from '../../interfaces/CategoryInterface'
 import type { PlatformSettings } from '../../interfaces/PlatformInterface'
 import type { ProviderAccount } from '../../interfaces/ProviderAccountInterface'
 import type { UserAccount } from '../../interfaces/UserInterface'
+import type { ProfileDailyStats } from '../../interfaces/PerformanceInterface'
 import type { Payment } from '../../interfaces/PaymentInterface'
 import type { QuoteRequest } from '../../interfaces/QuoteRequestInterface'
 import type { Review } from '../../interfaces/ReviewInterface'
@@ -28,11 +29,13 @@ export interface MockDatabase {
   reviews: Review[]
   /** Pedidos de orçamento enviados pelos clientes. */
   quoteRequests: QuoteRequest[]
+  /** Visualizações do perfil e cliques de contato, somados por dia. */
+  profileStats: ProfileDailyStats[]
 }
 
 const STORAGE_KEY = 'achei-mock-db'
-// Versão 5: inclui a disponibilidade dos prestadores. Bases de versões anteriores são recriadas.
-export const DATABASE_VERSION = 5
+// Versão 6: inclui as estatísticas do perfil. Bases de versões anteriores são recriadas.
+export const DATABASE_VERSION = 6
 
 let cache: MockDatabase | null = null
 
@@ -48,7 +51,8 @@ function isMockDatabase(value: unknown): value is MockDatabase {
     Array.isArray((value as MockDatabase).payments) &&
     Array.isArray((value as MockDatabase).subscriptionEvents) &&
     Array.isArray((value as MockDatabase).reviews) &&
-    Array.isArray((value as MockDatabase).quoteRequests)
+    Array.isArray((value as MockDatabase).quoteRequests) &&
+    Array.isArray((value as MockDatabase).profileStats)
   )
 }
 

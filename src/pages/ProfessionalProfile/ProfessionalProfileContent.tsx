@@ -16,6 +16,7 @@ import { StarRating } from '../../components/StarRating'
 import { StatusBadge } from '../../components/StatusBadge'
 import { WorkGallery } from '../../components/WorkGallery'
 import { buildSearchQueryString } from '../../hooks/useSearchFilters'
+import type { ContactEventType } from '../../interfaces/PerformanceInterface'
 import type { Professional } from '../../interfaces/ProfessionalInterface'
 import { formatExperience, formatLocation, formatProviderType } from '../../utils/format'
 import { formatRating } from '../../utils/reviews'
@@ -27,9 +28,11 @@ interface ProfessionalProfileContentProps {
   professional: Professional
   /** Desligado na pré-visualização do prestador (ele não pede orçamento a si mesmo). */
   allowQuoteRequest?: boolean
+  /** Registra cliques de contato nas estatísticas (só no perfil público, não na pré-visualização). */
+  onContactClick?: (type: ContactEventType) => void
 }
 
-export function ProfessionalProfileContent({ professional, allowQuoteRequest = true }: ProfessionalProfileContentProps) {
+export function ProfessionalProfileContent({ professional, allowQuoteRequest = true, onContactClick }: ProfessionalProfileContentProps) {
   const [quoteOpen, setQuoteOpen] = useState(false)
   const openQuote = allowQuoteRequest ? () => setQuoteOpen(true) : undefined
   const { name, type, category, specialty, location, yearsOfExperience, photoUrl, rating, availability } = professional
@@ -167,7 +170,7 @@ export function ProfessionalProfileContent({ professional, allowQuoteRequest = t
         </div>
 
         <aside className={styles.aside}>
-          <ContactCard professional={professional} onRequestQuote={openQuote} />
+          <ContactCard professional={professional} onRequestQuote={openQuote} onContactClick={onContactClick} />
         </aside>
       </Container>
 
@@ -182,13 +185,19 @@ export function ProfessionalProfileContent({ professional, allowQuoteRequest = t
           icon="whatsapp"
           fullWidth
           aria-label="Conversar no WhatsApp"
+          onClick={() => onContactClick?.('whatsapp-click')}
         >
           WhatsApp
         </ButtonAnchor>
       </div>
 
       {allowQuoteRequest && (
-        <QuoteRequestDialog open={quoteOpen} onClose={() => setQuoteOpen(false)} professional={professional} />
+        <QuoteRequestDialog
+          open={quoteOpen}
+          onClose={() => setQuoteOpen(false)}
+          professional={professional}
+          onWhatsAppClick={() => onContactClick?.('whatsapp-click')}
+        />
       )}
     </div>
   )

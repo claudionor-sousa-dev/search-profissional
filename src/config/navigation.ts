@@ -18,6 +18,7 @@ export const PROVIDER_NAV_ITEMS: DashboardNavItem[] = [
   { label: 'Disponibilidade', to: ROUTES.panel.availability, icon: 'calendar' },
   { label: 'Orçamentos', to: ROUTES.panel.quotes, icon: 'receipt' },
   { label: 'Avaliações', to: ROUTES.panel.reviews, icon: 'star' },
+  { label: 'Desempenho', to: ROUTES.panel.performance, icon: 'chartBar' },
   { label: 'Minha assinatura', to: ROUTES.panel.subscription, icon: 'creditCard' },
   { label: 'Configurações', to: ROUTES.panel.settings, icon: 'settings' },
 ]

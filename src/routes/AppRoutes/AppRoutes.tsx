@@ -32,6 +32,7 @@ const ProviderPreview = lazyPage(() => import('../../pages/ProviderPanel/Provide
 const ProviderProfileEdit = lazyPage(() => import('../../pages/ProviderPanel/ProviderProfileEdit'), 'ProviderProfileEdit')
 const ProviderQuotes = lazyPage(() => import('../../pages/ProviderPanel/ProviderQuotes'), 'ProviderQuotes')
 const ProviderReviews = lazyPage(() => import('../../pages/ProviderPanel/ProviderReviews'), 'ProviderReviews')
+const ProviderPerformance = lazyPage(() => import('../../pages/ProviderPanel/ProviderPerformance'), 'ProviderPerformance')
 const ProviderServices = lazyPage(() => import('../../pages/ProviderPanel/ProviderServices'), 'ProviderServices')
 const ProviderSettings = lazyPage(() => import('../../pages/ProviderPanel/ProviderSettings'), 'ProviderSettings')
 const ProviderSubscription = lazyPage(() => import('../../pages/ProviderPanel/ProviderSubscription'), 'ProviderSubscription')
@@ -70,6 +71,7 @@ export function AppRoutes() {
             <Route path="disponibilidade" element={<ProviderAvailability />} />
             <Route path="orcamentos" element={<ProviderQuotes />} />
             <Route path="avaliacoes" element={<ProviderReviews />} />
+            <Route path="desempenho" element={<ProviderPerformance />} />
             <Route path="assinatura" element={<ProviderSubscription />} />
             <Route path="configuracoes" element={<ProviderSettings />} />
             <Route path="visualizar" element={<ProviderPreview />} />

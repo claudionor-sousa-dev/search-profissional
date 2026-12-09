@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { readDatabase } from '../../services/mocks/database'
 import { DEMO_PROVIDER_ID } from '../../services/mocks/demoAccounts'
 import { renderApp } from '../../test/test-utils'
+import { toLocalDateKey } from '../../utils/availability'
 
 const demo = () => {
   const provider = readDatabase().providers.find((item) => item.id === DEMO_PROVIDER_ID)
@@ -74,5 +75,21 @@ describe('Perfil público do profissional', () => {
     expect(section).toHaveTextContent('RespondeEm até 3 horas')
     expect(section).toHaveTextContent('Atendimento emergencialNão atende emergências')
     expect(screen.queryByText('Atende emergências')).not.toBeInTheDocument()
+  })
+
+  it('registra a visita e os cliques de contato nas estatísticas do prestador', async () => {
+    const provider = demo()
+    const today = () =>
+      readDatabase().profileStats.find((day) => day.providerId === provider.id && day.date === toLocalDateKey(Date.now()))
+    const before = { views: today()?.views ?? 0, whatsappClicks: today()?.whatsappClicks ?? 0 }
+    const { user } = renderApp(`/profissional/${provider.slug}`)
+
+    await screen.findByRole('heading', { level: 1, name: provider.name })
+    await expect.poll(() => today()?.views).toBe(before.views + 1)
+
+    const [whatsapp] = screen.getAllByRole('link', { name: /Conversar no WhatsApp/ })
+    whatsapp.addEventListener('click', (event) => event.preventDefault())
+    await user.click(whatsapp)
+    await expect.poll(() => today()?.whatsappClicks).toBe(before.whatsappClicks + 1)
   })
 })
