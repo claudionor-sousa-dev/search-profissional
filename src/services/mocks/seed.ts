@@ -8,6 +8,7 @@ import { DEMO_PASSWORD_HASHES, DEMO_PROVIDER_ID } from './demoAccounts'
 import { generateCnpj, generateCpf } from './documents'
 import { professionalsMock } from './professionals'
 import { DATABASE_VERSION, type MockDatabase } from './database'
+import { seedReviews } from './reviews'
 import { seedSubscriptions } from './seedSubscriptions'
 import { canPublishProfile } from '../../utils/subscription'
 
@@ -119,5 +120,6 @@ export function createSeedDatabase(now = Date.now()): MockDatabase {
     users: seedUsers(providers, now),
     settings: { ...DEFAULT_SETTINGS },
     ...billing,
+    reviews: seedReviews(providers, now),
   }
 }

@@ -1,0 +1,38 @@
+@use '../../styles/mixins' as *;
+
+.section,
+.loading {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.showing {
+  font-size: 0.875rem;
+  color: var(--color-muted);
+}
+
+.sort {
+  width: 100%;
+
+  @include up($bp-sm) {
+    width: 14rem;
+  }
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+}
+
+.more {
+  align-self: center;
+}

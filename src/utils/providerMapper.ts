@@ -1,6 +1,8 @@
 import type { Category } from '../interfaces/CategoryInterface'
 import type { Professional } from '../interfaces/ProfessionalInterface'
 import type { ProviderAccount } from '../interfaces/ProviderAccountInterface'
+import type { Review } from '../interfaces/ReviewInterface'
+import { summarizeRatings } from './reviews'
 
 const FALLBACK_CATEGORY: Category = {
   id: 'sem-categoria',
@@ -12,10 +14,20 @@ const FALLBACK_CATEGORY: Category = {
   suggestedServices: [],
 }
 
-/** Converte o cadastro completo no perfil público exibido aos clientes. */
-export function toProfessional(account: ProviderAccount, categories: readonly Category[]): Professional {
+/** Nome exibido publicamente: o nome comercial, quando informado. */
+export function getProviderDisplayName(account: Pick<ProviderAccount, 'name' | 'businessName'>): string {
+  return account.businessName.trim() || account.name
+}
+
+/** Converte o cadastro completo no perfil público exibido aos clientes (com o resumo das avaliações). */
+export function toProfessional(
+  account: ProviderAccount,
+  categories: readonly Category[],
+  reviews: readonly Pick<Review, 'rating'>[] = [],
+): Professional {
+  const { average, total } = summarizeRatings(reviews)
   const byId = (id: string) => categories.find((category) => category.id === id)
-  const displayName = account.businessName.trim() || account.name
+  const displayName = getProviderDisplayName(account)
 
   return {
     id: account.id,
@@ -38,5 +50,6 @@ export function toProfessional(account: ProviderAccount, categories: readonly Ca
     featured: account.featured,
     photoUrl: account.photoUrl ?? undefined,
     gallery: account.gallery,
+    rating: { average, total },
   }
 }

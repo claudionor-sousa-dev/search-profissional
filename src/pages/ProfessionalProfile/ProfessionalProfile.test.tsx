@@ -44,4 +44,24 @@ describe('Perfil público do profissional', () => {
     const links = screen.getAllByRole('link', { name: 'Buscar profissionais' })
     expect(links.some((link) => link.getAttribute('href') === '/buscar')).toBe(true)
   })
+
+  it('resume a nota no topo e exibe a seção de avaliações', async () => {
+    renderApp(`/profissional/${demo().slug}`)
+
+    const ratingLink = await screen.findByRole('link', { name: /4,1\s*\(8 avaliações\)/ })
+    expect(ratingLink).toHaveAttribute('href', '#avaliacoes')
+    expect(within(ratingLink).getByRole('img', { name: 'Nota 4,1 de 5' })).toBeInTheDocument()
+
+    const section = screen.getByRole('region', { name: /Avaliações/ })
+    expect(await within(section).findByRole('list', { name: 'Distribuição das notas' })).toBeInTheDocument()
+    expect(within(section).getAllByRole('article').length).toBeGreaterThan(0)
+  })
+
+  it('indica quando o profissional ainda não foi avaliado', async () => {
+    const provider = readDatabase().providers.find((item) => item.id === 'p-16')
+    renderApp(`/profissional/${provider?.slug}`)
+
+    expect(await screen.findByText('Sem avaliações ainda')).toBeInTheDocument()
+    expect(await screen.findByText('Ainda não há avaliações')).toBeInTheDocument()
+  })
 })

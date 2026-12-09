@@ -2,8 +2,10 @@ import { ButtonAnchor, ButtonLink } from '../../../components/Button'
 import { Icon } from '../../../components/Icon'
 import { PageHeader } from '../../../components/PageHeader'
 import { ROUTES } from '../../../config/app'
+import { useAsync } from '../../../hooks/useAsync'
 import { useDocumentTitle } from '../../../hooks/useDocumentTitle'
 import { useProviderPanel } from '../../../hooks/useProviderPanel'
+import { getMyReviews } from '../../../services/reviewService'
 import { toProfessional } from '../../../utils/providerMapper'
 import { ProfessionalProfileContent } from '../../ProfessionalProfile'
 import styles from './ProviderPreview.module.scss'
@@ -12,7 +14,9 @@ import styles from './ProviderPreview.module.scss'
 export function ProviderPreview() {
   useDocumentTitle('Visualizar perfil')
   const { account, categories, access } = useProviderPanel()
-  const professional = toProfessional(account, categories)
+  const reviews = useAsync(getMyReviews)
+  // As avaliações ficam vazias até carregar (ou se a busca falhar); a seção de avaliações trata os próprios estados.
+  const professional = toProfessional(account, categories, reviews.state.status === 'success' ? reviews.state.data : [])
 
   return (
     <>

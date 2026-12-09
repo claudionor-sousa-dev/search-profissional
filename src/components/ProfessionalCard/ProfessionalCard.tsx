@@ -2,6 +2,8 @@ import { Link } from 'react-router-dom'
 import { ROUTES } from '../../config/app'
 import type { Professional } from '../../interfaces/ProfessionalInterface'
 import { formatExperience, formatLocation, formatProviderType } from '../../utils/format'
+import { formatRating } from '../../utils/reviews'
+import { pluralize } from '../../utils/text'
 import { Avatar } from '../Avatar'
 import { Icon } from '../Icon'
 import styles from './ProfessionalCard.module.scss'
@@ -14,7 +16,7 @@ interface ProfessionalCardProps {
 }
 
 export function ProfessionalCard({ professional, headingLevel: Heading = 'h3' }: ProfessionalCardProps) {
-  const { name, type, specialty, location, summary, services, yearsOfExperience, photoUrl, featured } = professional
+  const { name, type, specialty, location, summary, services, yearsOfExperience, photoUrl, featured, rating } = professional
   const extraServices = services.length - MAX_TAGS
 
   return (
@@ -31,6 +33,18 @@ export function ProfessionalCard({ professional, headingLevel: Heading = 'h3' }:
           <p className={styles.type}>
             <Icon name={type === 'empresa' ? 'building' : 'user'} size={14} />
             {formatProviderType(type)}
+          </p>
+          <p className={styles.rating}>
+            {rating.total > 0 ? (
+              <>
+                <Icon name="star" size={15} fill="currentColor" className={styles.star} />
+                <span className="visually-hidden">Nota </span>
+                <strong>{formatRating(rating.average)}</strong>
+                <span>({pluralize(rating.total, 'avaliação', 'avaliações')})</span>
+              </>
+            ) : (
+              <span>Sem avaliações</span>
+            )}
           </p>
         </div>
         {featured && <span className={styles.badge}>Destaque</span>}

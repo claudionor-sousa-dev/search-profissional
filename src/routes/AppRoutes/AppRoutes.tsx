@@ -29,6 +29,7 @@ const ProviderOverview = lazyPage(() => import('../../pages/ProviderPanel/Provid
 const ProviderPanelLayout = lazyPage(() => import('../../pages/ProviderPanel/ProviderPanelLayout'), 'ProviderPanelLayout')
 const ProviderPreview = lazyPage(() => import('../../pages/ProviderPanel/ProviderPreview'), 'ProviderPreview')
 const ProviderProfileEdit = lazyPage(() => import('../../pages/ProviderPanel/ProviderProfileEdit'), 'ProviderProfileEdit')
+const ProviderReviews = lazyPage(() => import('../../pages/ProviderPanel/ProviderReviews'), 'ProviderReviews')
 const ProviderServices = lazyPage(() => import('../../pages/ProviderPanel/ProviderServices'), 'ProviderServices')
 const ProviderSettings = lazyPage(() => import('../../pages/ProviderPanel/ProviderSettings'), 'ProviderSettings')
 const ProviderSubscription = lazyPage(() => import('../../pages/ProviderPanel/ProviderSubscription'), 'ProviderSubscription')
@@ -64,6 +65,7 @@ export function AppRoutes() {
             <Route path="perfil" element={<ProviderProfileEdit />} />
             <Route path="servicos" element={<ProviderServices />} />
             <Route path="galeria" element={<ProviderGallery />} />
+            <Route path="avaliacoes" element={<ProviderReviews />} />
             <Route path="assinatura" element={<ProviderSubscription />} />
             <Route path="configuracoes" element={<ProviderSettings />} />
             <Route path="visualizar" element={<ProviderPreview />} />

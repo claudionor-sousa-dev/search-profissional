@@ -61,7 +61,13 @@ function activeProfessionals(): Professional[] {
   const now = Date.now()
   return db.providers
     .filter((provider) => provider.active && canPublishProfile(findSubscription(db, provider.id), now))
-    .map((provider) => toProfessional(provider, db.categories))
+    .map((provider) =>
+      toProfessional(
+        provider,
+        db.categories,
+        db.reviews.filter((review) => review.providerId === provider.id),
+      ),
+    )
 }
 
 export function getCategories(): Promise<Category[]> {

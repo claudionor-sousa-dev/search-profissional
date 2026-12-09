@@ -47,4 +47,14 @@ describe('ProfessionalCard', () => {
     rerender(<ProfessionalCard professional={buildProfessional({ featured: false })} />)
     expect(screen.queryByText('Destaque')).not.toBeInTheDocument()
   })
+
+  it('mostra a nota média e a quantidade de avaliações, ou que ainda não há avaliações', () => {
+    const { rerender } = renderWithRouter(
+      <ProfessionalCard professional={buildProfessional({ rating: { average: 4.5, total: 12 } })} />,
+    )
+    expect(screen.getByText('4,5').closest('p')).toHaveTextContent('Nota 4,5(12 avaliações)')
+
+    rerender(<ProfessionalCard professional={buildProfessional({ rating: { average: 0, total: 0 } })} />)
+    expect(screen.getByText('Sem avaliações')).toBeInTheDocument()
+  })
 })

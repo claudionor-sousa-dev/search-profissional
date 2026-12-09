@@ -1,4 +1,5 @@
 import type { Category } from './CategoryInterface'
+import type { RatingSummary } from './ReviewInterface'
 import type { ServiceOffering } from './ServiceInterface'
 
 export type ProviderType = 'autonomo' | 'empresa'
@@ -35,4 +36,6 @@ export interface Professional {
   featured: boolean
   photoUrl?: string
   gallery: GalleryItem[]
+  /** Média e quantidade de avaliações. */
+  rating: RatingSummary
 }

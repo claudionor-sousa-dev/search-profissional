@@ -3,6 +3,7 @@ import type { PlatformSettings } from '../../interfaces/PlatformInterface'
 import type { ProviderAccount } from '../../interfaces/ProviderAccountInterface'
 import type { UserAccount } from '../../interfaces/UserInterface'
 import type { Payment } from '../../interfaces/PaymentInterface'
+import type { Review } from '../../interfaces/ReviewInterface'
 import type { Subscription, SubscriptionEvent } from '../../interfaces/SubscriptionInterface'
 import { ServiceError } from '../errors'
 import { createSeedDatabase } from './seed'
@@ -22,11 +23,13 @@ export interface MockDatabase {
   payments: Payment[]
   /** Histórico das mudanças de assinatura (inclui ações administrativas). */
   subscriptionEvents: SubscriptionEvent[]
+  /** Avaliações dos clientes, com a resposta do prestador. */
+  reviews: Review[]
 }
 
 const STORAGE_KEY = 'achei-mock-db'
-// Versão 2: inclui assinaturas e pagamentos. Bases de versões anteriores são recriadas.
-export const DATABASE_VERSION = 2
+// Versão 3: inclui avaliações. Bases de versões anteriores são recriadas.
+export const DATABASE_VERSION = 3
 
 let cache: MockDatabase | null = null
 
@@ -40,7 +43,8 @@ function isMockDatabase(value: unknown): value is MockDatabase {
     Array.isArray((value as MockDatabase).categories) &&
     Array.isArray((value as MockDatabase).subscriptions) &&
     Array.isArray((value as MockDatabase).payments) &&
-    Array.isArray((value as MockDatabase).subscriptionEvents)
+    Array.isArray((value as MockDatabase).subscriptionEvents) &&
+    Array.isArray((value as MockDatabase).reviews)
   )
 }
 

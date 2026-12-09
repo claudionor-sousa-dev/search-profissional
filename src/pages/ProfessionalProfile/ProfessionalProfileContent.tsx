@@ -5,12 +5,16 @@ import { ButtonAnchor } from '../../components/Button'
 import { ContactCard } from '../../components/ContactCard'
 import { Container } from '../../components/Container'
 import { Icon } from '../../components/Icon'
+import { ReviewsSection } from '../../components/ReviewsSection'
 import { ScrollReveal } from '../../components/ScrollReveal'
 import { ServiceList } from '../../components/ServiceList'
+import { StarRating } from '../../components/StarRating'
 import { WorkGallery } from '../../components/WorkGallery'
 import { buildSearchQueryString } from '../../hooks/useSearchFilters'
 import type { Professional } from '../../interfaces/ProfessionalInterface'
 import { formatExperience, formatLocation, formatProviderType } from '../../utils/format'
+import { formatRating } from '../../utils/reviews'
+import { pluralize } from '../../utils/text'
 import { buildProfessionalWhatsAppUrl } from '../../utils/whatsapp'
 import styles from './ProfessionalProfile.module.scss'
 
@@ -19,7 +23,7 @@ interface ProfessionalProfileContentProps {
 }
 
 export function ProfessionalProfileContent({ professional }: ProfessionalProfileContentProps) {
-  const { name, type, category, specialty, location, yearsOfExperience, photoUrl } = professional
+  const { name, type, category, specialty, location, yearsOfExperience, photoUrl, rating } = professional
   const categoryUrl = `${ROUTES.search}${buildSearchQueryString({ categorySlug: category.slug })}`
 
   return (
@@ -58,6 +62,20 @@ export function ProfessionalProfileContent({ professional }: ProfessionalProfile
               <h1 className={styles.name}>{name}</h1>
               <p className={styles.specialty}>{specialty}</p>
               <ul className={styles.meta}>
+                <li>
+                  {rating.total > 0 ? (
+                    <a href="#avaliacoes" className={styles.ratingLink}>
+                      <StarRating value={rating.average} />
+                      <strong>{formatRating(rating.average)}</strong>
+                      <span>({pluralize(rating.total, 'avaliação', 'avaliações')})</span>
+                    </a>
+                  ) : (
+                    <>
+                      <Icon name="star" size={18} />
+                      Sem avaliações ainda
+                    </>
+                  )}
+                </li>
                 <li>
                   <Icon name="mapPin" size={18} />
                   {formatLocation(location)}
@@ -98,6 +116,14 @@ export function ProfessionalProfileContent({ professional }: ProfessionalProfile
               <span className={styles.sectionCount}>{professional.gallery.length}</span>
             </h2>
             <WorkGallery items={professional.gallery} placeholderIcon={category.icon} />
+          </ScrollReveal>
+
+          <ScrollReveal as="section" id="avaliacoes" className={styles.section} aria-labelledby="avaliacoes-title">
+            <h2 id="avaliacoes-title" className={styles.sectionTitle}>
+              Avaliações
+              <span className={styles.sectionCount}>{rating.total}</span>
+            </h2>
+            <ReviewsSection providerId={professional.id} providerName={name} />
           </ScrollReveal>
 
           <ScrollReveal as="section" className={styles.section} aria-labelledby="atendimento-title">

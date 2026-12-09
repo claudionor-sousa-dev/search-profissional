@@ -155,3 +155,19 @@
     gap 0.2s ease,
     color 0.2s ease;
 }
+
+.rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.8125rem;
+  color: var(--color-muted);
+
+  strong {
+    color: var(--color-heading);
+  }
+}
+
+.star {
+  color: var(--color-rating);
+}
