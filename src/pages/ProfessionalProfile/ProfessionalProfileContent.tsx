@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ROUTES } from '../../config/app'
+import { AvailabilityBadge } from '../../components/AvailabilityBadge'
+import { AvailabilityDetails } from '../../components/AvailabilityDetails'
 import { Avatar } from '../../components/Avatar'
 import { Button, ButtonAnchor } from '../../components/Button'
 import { ContactCard } from '../../components/ContactCard'
@@ -11,6 +13,7 @@ import { ReviewsSection } from '../../components/ReviewsSection'
 import { ScrollReveal } from '../../components/ScrollReveal'
 import { ServiceList } from '../../components/ServiceList'
 import { StarRating } from '../../components/StarRating'
+import { StatusBadge } from '../../components/StatusBadge'
 import { WorkGallery } from '../../components/WorkGallery'
 import { buildSearchQueryString } from '../../hooks/useSearchFilters'
 import type { Professional } from '../../interfaces/ProfessionalInterface'
@@ -29,7 +32,7 @@ interface ProfessionalProfileContentProps {
 export function ProfessionalProfileContent({ professional, allowQuoteRequest = true }: ProfessionalProfileContentProps) {
   const [quoteOpen, setQuoteOpen] = useState(false)
   const openQuote = allowQuoteRequest ? () => setQuoteOpen(true) : undefined
-  const { name, type, category, specialty, location, yearsOfExperience, photoUrl, rating } = professional
+  const { name, type, category, specialty, location, yearsOfExperience, photoUrl, rating, availability } = professional
   const categoryUrl = `${ROUTES.search}${buildSearchQueryString({ categorySlug: category.slug })}`
 
   return (
@@ -64,6 +67,12 @@ export function ProfessionalProfileContent({ professional, allowQuoteRequest = t
                   <Icon name={category.icon} size={14} />
                   {category.name}
                 </Link>
+                <AvailabilityBadge availability={availability} />
+                {availability.emergency && (
+                  <StatusBadge tone="brand" icon="bolt">
+                    Atende emergências
+                  </StatusBadge>
+                )}
               </div>
               <h1 className={styles.name}>{name}</h1>
               <p className={styles.specialty}>{specialty}</p>
@@ -130,6 +139,13 @@ export function ProfessionalProfileContent({ professional, allowQuoteRequest = t
               <span className={styles.sectionCount}>{rating.total}</span>
             </h2>
             <ReviewsSection providerId={professional.id} providerName={name} />
+          </ScrollReveal>
+
+          <ScrollReveal as="section" className={styles.section} aria-labelledby="disponibilidade-title">
+            <h2 id="disponibilidade-title" className={styles.sectionTitle}>
+              Disponibilidade e horários
+            </h2>
+            <AvailabilityDetails availability={availability} />
           </ScrollReveal>
 
           <ScrollReveal as="section" className={styles.section} aria-labelledby="atendimento-title">

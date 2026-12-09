@@ -24,6 +24,7 @@ const AdminSettings = lazyPage(() => import('../../pages/AdminPanel/AdminSetting
 const AdminSubscriptions = lazyPage(() => import('../../pages/AdminPanel/AdminSubscriptions'), 'AdminSubscriptions')
 const AdminUsers = lazyPage(() => import('../../pages/AdminPanel/AdminUsers'), 'AdminUsers')
 const ForgotPassword = lazyPage(() => import('../../pages/ForgotPassword'), 'ForgotPassword')
+const ProviderAvailability = lazyPage(() => import('../../pages/ProviderPanel/ProviderAvailability'), 'ProviderAvailability')
 const ProviderGallery = lazyPage(() => import('../../pages/ProviderPanel/ProviderGallery'), 'ProviderGallery')
 const ProviderOverview = lazyPage(() => import('../../pages/ProviderPanel/ProviderOverview'), 'ProviderOverview')
 const ProviderPanelLayout = lazyPage(() => import('../../pages/ProviderPanel/ProviderPanelLayout'), 'ProviderPanelLayout')
@@ -66,6 +67,7 @@ export function AppRoutes() {
             <Route path="perfil" element={<ProviderProfileEdit />} />
             <Route path="servicos" element={<ProviderServices />} />
             <Route path="galeria" element={<ProviderGallery />} />
+            <Route path="disponibilidade" element={<ProviderAvailability />} />
             <Route path="orcamentos" element={<ProviderQuotes />} />
             <Route path="avaliacoes" element={<ProviderReviews />} />
             <Route path="assinatura" element={<ProviderSubscription />} />

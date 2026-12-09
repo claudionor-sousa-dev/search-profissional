@@ -35,6 +35,7 @@ const SELF_EDITABLE_FIELDS: readonly ProviderSelfEditableField[] = [
   'serviceAreas',
   'photoUrl',
   'gallery',
+  'availability',
   'active',
 ]
 

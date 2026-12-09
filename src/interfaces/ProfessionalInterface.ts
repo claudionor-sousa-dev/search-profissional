@@ -1,3 +1,4 @@
+import type { ProviderAvailability } from './AvailabilityInterface'
 import type { Category } from './CategoryInterface'
 import type { RatingSummary } from './ReviewInterface'
 import type { ServiceOffering } from './ServiceInterface'
@@ -38,4 +39,5 @@ export interface Professional {
   gallery: GalleryItem[]
   /** Média e quantidade de avaliações. */
   rating: RatingSummary
+  availability: ProviderAvailability
 }

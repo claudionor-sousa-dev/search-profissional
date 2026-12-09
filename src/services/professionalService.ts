@@ -9,6 +9,7 @@ import { readDatabase } from './mocks/database'
 import { simulateRequest } from './mocks/latency'
 import { findSubscription, runSubscriptionMaintenance } from './mocks/subscriptionRepository'
 import { canPublishProfile } from '../utils/subscription'
+import { matchesAvailabilityFilter } from '../utils/availability'
 
 /**
  * Dados públicos (site dos clientes). Lê a base simulada com uma latência
@@ -91,13 +92,16 @@ export function getFeaturedProfessionals(limit = 6): Promise<Professional[]> {
 }
 
 export function searchProfessionals(filters: SearchFilters): Promise<Professional[]> {
-  return simulateRequest(() =>
-    activeProfessionals()
+  return simulateRequest(() => {
+    const now = Date.now()
+    return activeProfessionals()
       .filter((professional) => matchesCategory(professional, filters.categorySlug))
       .filter((professional) => matchesCity(professional, filters.city))
       .filter((professional) => matchesQuery(professional, filters.query))
-      .sort(byFeaturedThenName),
-  )
+      .filter((professional) => matchesAvailabilityFilter(professional.availability, filters.availability, now))
+      .filter((professional) => filters.emergency !== 'sim' || professional.availability.emergency)
+      .sort(byFeaturedThenName)
+  })
 }
 
 export function getProfessionalBySlug(slug: string): Promise<Professional | null> {

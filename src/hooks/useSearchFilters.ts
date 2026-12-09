@@ -1,11 +1,14 @@
 import { useCallback, useMemo } from 'react'
 import { useSearchParams } from 'react-router-dom'
+import type { AvailabilityFilter } from '../interfaces/AvailabilityInterface'
 import type { SearchFilters } from '../interfaces/SearchFiltersInterface'
 
 const PARAM = {
   query: 'q',
   categorySlug: 'categoria',
   city: 'cidade',
+  availability: 'disponibilidade',
+  emergency: 'emergencia',
 } as const satisfies Record<keyof SearchFilters, string>
 
 export function buildSearchQueryString(filters: Partial<SearchFilters>): string {
@@ -18,6 +21,10 @@ export function buildSearchQueryString(filters: Partial<SearchFilters>): string 
   return query ? `?${query}` : ''
 }
 
+function parseAvailability(value: string | null): AvailabilityFilter {
+  return value === 'hoje' || value === 'em-breve' ? value : ''
+}
+
 /** Mantém os filtros da busca sincronizados com a URL (compartilhável e com histórico). */
 export function useSearchFilters() {
   const [searchParams, setSearchParams] = useSearchParams()
@@ -25,10 +32,13 @@ export function useSearchFilters() {
   const query = searchParams.get(PARAM.query) ?? ''
   const categorySlug = searchParams.get(PARAM.categorySlug) ?? ''
   const city = searchParams.get(PARAM.city) ?? ''
+  // Valores desconhecidos na URL são ignorados.
+  const availability = parseAvailability(searchParams.get(PARAM.availability))
+  const emergency = searchParams.get(PARAM.emergency) === 'sim' ? 'sim' : ''
 
   const filters = useMemo<SearchFilters>(
-    () => ({ query, categorySlug, city }),
-    [query, categorySlug, city],
+    () => ({ query, categorySlug, city, availability, emergency }),
+    [query, categorySlug, city, availability, emergency],
   )
 
   const updateFilters = useCallback(

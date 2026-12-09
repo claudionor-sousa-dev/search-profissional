@@ -57,4 +57,21 @@ describe('ProfessionalCard', () => {
     rerender(<ProfessionalCard professional={buildProfessional({ rating: { average: 0, total: 0 } })} />)
     expect(screen.getByText('Sem avaliações')).toBeInTheDocument()
   })
+
+  it('mostra a disponibilidade e o selo de atendimento emergencial', () => {
+    const base = buildProfessional()
+    const { rerender } = renderWithRouter(
+      <ProfessionalCard professional={{ ...base, availability: { ...base.availability, status: 'indisponivel' } }} />,
+    )
+    expect(screen.getByText('Indisponível no momento')).toBeInTheDocument()
+    expect(screen.queryByText('Atende emergências')).not.toBeInTheDocument()
+
+    rerender(
+      <ProfessionalCard
+        professional={{ ...base, availability: { ...base.availability, status: 'em-breve', emergency: true } }}
+      />,
+    )
+    expect(screen.getByText('Disponível em breve')).toBeInTheDocument()
+    expect(screen.getByText('Atende emergências')).toBeInTheDocument()
+  })
 })

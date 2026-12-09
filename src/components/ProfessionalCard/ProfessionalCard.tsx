@@ -4,8 +4,10 @@ import type { Professional } from '../../interfaces/ProfessionalInterface'
 import { formatExperience, formatLocation, formatProviderType } from '../../utils/format'
 import { formatRating } from '../../utils/reviews'
 import { pluralize } from '../../utils/text'
+import { AvailabilityBadge } from '../AvailabilityBadge'
 import { Avatar } from '../Avatar'
 import { Icon } from '../Icon'
+import { StatusBadge } from '../StatusBadge'
 import styles from './ProfessionalCard.module.scss'
 
 const MAX_TAGS = 3
@@ -16,7 +18,7 @@ interface ProfessionalCardProps {
 }
 
 export function ProfessionalCard({ professional, headingLevel: Heading = 'h3' }: ProfessionalCardProps) {
-  const { name, type, specialty, location, summary, services, yearsOfExperience, photoUrl, featured, rating } = professional
+  const { name, type, specialty, location, summary, services, yearsOfExperience, photoUrl, featured, rating, availability } = professional
   const extraServices = services.length - MAX_TAGS
 
   return (
@@ -46,6 +48,14 @@ export function ProfessionalCard({ professional, headingLevel: Heading = 'h3' }:
               <span>Sem avaliações</span>
             )}
           </p>
+          <div className={styles.availability}>
+            <AvailabilityBadge availability={availability} />
+            {availability.emergency && (
+              <StatusBadge tone="brand" icon="bolt">
+                Atende emergências
+              </StatusBadge>
+            )}
+          </div>
         </div>
         {featured && <span className={styles.badge}>Destaque</span>}
       </div>

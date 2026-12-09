@@ -1,0 +1,1 @@
+export { AvailabilityDetails } from './AvailabilityDetails'

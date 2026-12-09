@@ -6,6 +6,7 @@ import { vi } from 'vitest'
 import App from '../App'
 import { DEMO_ACCOUNTS } from '../config/demoAccounts'
 import { login } from '../services/authService'
+import { resetDatabase } from '../services/mocks/database'
 import { createMediaQueryList } from './browserMocks'
 
 /** Sem pausa entre as teclas digitadas: os testes ficam bem mais rápidos. */
@@ -83,4 +84,14 @@ export function mockMediaQuery(matches: (query: string) => boolean) {
 /** Arquivo de imagem fictício para testes de upload. */
 export function createImageFile(name = 'foto.jpg', { type = 'image/jpeg', sizeKb = 10 } = {}): File {
   return new File([new Uint8Array(sizeKb * 1024)], name, { type })
+}
+
+/**
+ * Fixa a data e a hora (somente o relógio; temporizadores continuam reais) e recria a
+ * base de demonstração em relação a ela. Chame `vi.useRealTimers()` no afterEach.
+ */
+export function setFixedDate(date: Date) {
+  vi.useFakeTimers({ toFake: ['Date'] })
+  vi.setSystemTime(date)
+  resetDatabase()
 }

@@ -1,5 +1,7 @@
 import { useId } from 'react'
+import { AVAILABILITY_FILTER_OPTIONS } from '../../config/availabilityOptions'
 import { Button } from '../Button'
+import { Checkbox } from '../Checkbox'
 import { Icon } from '../Icon'
 import type { Category } from '../../interfaces/CategoryInterface'
 import type { SearchFilters } from '../../interfaces/SearchFiltersInterface'
@@ -28,7 +30,9 @@ export function SearchFiltersPanel({
   onMobileClose,
 }: SearchFiltersPanelProps) {
   const fieldId = useId()
-  const hasFilters = Boolean(filters.categorySlug || filters.city || filters.query)
+  const hasFilters = Boolean(
+    filters.categorySlug || filters.city || filters.query || filters.availability || filters.emergency,
+  )
   // Uma cidade digitada livremente na busca também aparece como opção selecionada.
   const cityOptions = filters.city && !cities.includes(filters.city) ? [filters.city, ...cities] : cities
 
@@ -66,6 +70,37 @@ export function SearchFiltersPanel({
           </select>
         </div>
       </div>
+
+      <fieldset className={styles.group}>
+        <legend className={styles.groupTitle}>Disponibilidade</legend>
+        <div className={styles.options}>
+          {AVAILABILITY_FILTER_OPTIONS.map((option) => {
+            const checked = filters.availability === option.value
+            return (
+              <label key={option.value || 'any'} className={[styles.option, checked && styles.optionChecked].filter(Boolean).join(' ')}>
+                <input
+                  type="radio"
+                  name={`${fieldId}-availability`}
+                  value={option.value}
+                  checked={checked}
+                  onChange={() => onChange({ availability: option.value })}
+                  className="visually-hidden"
+                />
+                <span className={styles.radio} aria-hidden="true" />
+                {option.label}
+              </label>
+            )
+          })}
+        </div>
+        <Checkbox
+          id={`${fieldId}-emergency`}
+          checked={filters.emergency === 'sim'}
+          onChange={(checked) => onChange({ emergency: checked ? 'sim' : '' })}
+          className={styles.checkbox}
+        >
+          Atende emergências
+        </Checkbox>
+      </fieldset>
 
       <fieldset className={styles.group}>
         <legend className={styles.groupTitle}>Categoria</legend>

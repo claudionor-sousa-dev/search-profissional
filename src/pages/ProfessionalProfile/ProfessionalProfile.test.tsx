@@ -64,4 +64,15 @@ describe('Perfil público do profissional', () => {
     expect(await screen.findByText('Sem avaliações ainda')).toBeInTheDocument()
     expect(await screen.findByText('Ainda não há avaliações')).toBeInTheDocument()
   })
+
+  it('mostra a disponibilidade, os dias e horários de atendimento', async () => {
+    renderApp(`/profissional/${demo().slug}`)
+
+    const section = await screen.findByRole('region', { name: 'Disponibilidade e horários' })
+    expect(section).toHaveTextContent('Dias de atendimentoSegunda a sábado')
+    expect(section).toHaveTextContent('Horário08:00 às 18:00')
+    expect(section).toHaveTextContent('RespondeEm até 3 horas')
+    expect(section).toHaveTextContent('Atendimento emergencialNão atende emergências')
+    expect(screen.queryByText('Atende emergências')).not.toBeInTheDocument()
+  })
 })

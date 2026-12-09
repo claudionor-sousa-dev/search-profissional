@@ -8,6 +8,7 @@ import { DEMO_PASSWORD_HASHES, DEMO_PROVIDER_ID } from './demoAccounts'
 import { generateCnpj, generateCpf } from './documents'
 import { professionalsMock } from './professionals'
 import { DATABASE_VERSION, type MockDatabase } from './database'
+import { seedAvailability } from './availability'
 import { seedQuoteRequests } from './quoteRequests'
 import { seedReviews } from './reviews'
 import { seedSubscriptions } from './seedSubscriptions'
@@ -52,6 +53,7 @@ function seedProviders(now: number): ProviderAccount[] {
       serviceAreas: record.serviceAreas,
       photoUrl: record.photoUrl ?? null,
       gallery: record.gallery,
+      availability: seedAvailability(record.id, now),
       featured: record.featured,
       // Definido a partir da assinatura em createSeedDatabase.
       active: false,

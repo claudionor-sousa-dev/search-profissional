@@ -171,3 +171,10 @@
 .star {
   color: var(--color-rating);
 }
+
+.availability {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin-top: 0.25rem;
+}

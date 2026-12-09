@@ -35,6 +35,7 @@ const ADMIN_EDITABLE_FIELDS: readonly ProviderAdminEditableField[] = [
   'serviceAreas',
   'photoUrl',
   'gallery',
+  'availability',
   'featured',
   'active',
 ]

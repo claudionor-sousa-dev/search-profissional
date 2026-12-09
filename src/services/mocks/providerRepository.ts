@@ -1,4 +1,5 @@
 import type { ProviderAccount, ProviderAdminPatch } from '../../interfaces/ProviderAccountInterface'
+import { validateAvailability } from '../../utils/availability'
 import { isValidEmail, normalizeEmail } from '../../utils/validators'
 import { ServiceError } from '../errors'
 import type { MockDatabase } from './database'
@@ -33,6 +34,10 @@ function validatePatch(db: Readonly<MockDatabase>, provider: ProviderAccount, pa
     throw new ServiceError('Categoria inválida.')
   }
   if (patch.email !== undefined) assertEmailAvailable(db, patch.email, provider.userId)
+  if (patch.availability !== undefined) {
+    const [message] = Object.values(validateAvailability(patch.availability))
+    if (message) throw new ServiceError(message)
+  }
   if (patch.services !== undefined && patch.services.length === 0) {
     throw new ServiceError('Mantenha pelo menos um serviço cadastrado.')
   }

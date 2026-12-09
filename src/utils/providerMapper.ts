@@ -51,5 +51,6 @@ export function toProfessional(
     photoUrl: account.photoUrl ?? undefined,
     gallery: account.gallery,
     rating: { average, total },
+    availability: account.availability,
   }
 }

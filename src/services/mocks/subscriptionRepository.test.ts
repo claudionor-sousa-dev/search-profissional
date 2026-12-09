@@ -94,7 +94,7 @@ describe('vencimento do período gratuito', () => {
     vi.setSystemTime(NOW.getTime() + DAY_MS)
 
     expect(await getProfessionalBySlug(demo?.slug ?? '')).toBeNull()
-    const results = await searchProfessionals({ query: '', categorySlug: '', city: '' })
+    const results = await searchProfessionals({ query: '', categorySlug: '', city: '', availability: '', emergency: '' })
     expect(results.some((professional) => professional.id === DEMO_PROVIDER_ID)).toBe(false)
   })
 

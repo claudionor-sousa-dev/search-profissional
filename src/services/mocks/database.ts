@@ -31,8 +31,8 @@ export interface MockDatabase {
 }
 
 const STORAGE_KEY = 'achei-mock-db'
-// Versão 4: inclui solicitações de orçamento. Bases de versões anteriores são recriadas.
-export const DATABASE_VERSION = 4
+// Versão 5: inclui a disponibilidade dos prestadores. Bases de versões anteriores são recriadas.
+export const DATABASE_VERSION = 5
 
 let cache: MockDatabase | null = null
 

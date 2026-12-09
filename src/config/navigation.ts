@@ -15,6 +15,7 @@ export const PROVIDER_NAV_ITEMS: DashboardNavItem[] = [
   { label: 'Meu perfil', to: ROUTES.panel.profile, icon: 'user' },
   { label: 'Meus serviços', to: ROUTES.panel.services, icon: 'briefcase' },
   { label: 'Galeria de fotos', to: ROUTES.panel.gallery, icon: 'image' },
+  { label: 'Disponibilidade', to: ROUTES.panel.availability, icon: 'calendar' },
   { label: 'Orçamentos', to: ROUTES.panel.quotes, icon: 'receipt' },
   { label: 'Avaliações', to: ROUTES.panel.reviews, icon: 'star' },
   { label: 'Minha assinatura', to: ROUTES.panel.subscription, icon: 'creditCard' },

@@ -6,6 +6,7 @@ import { StatusMessage } from '../../components/StatusMessage'
 import { ProfessionalGrid, ProfessionalGridSkeleton } from '../../components/ProfessionalGrid'
 import { SearchBar } from '../../components/SearchBar'
 import { SearchFiltersPanel } from '../../components/SearchFiltersPanel'
+import { getAvailabilityFilterLabel } from '../../config/availabilityOptions'
 import { useSearchFilters } from '../../hooks/useSearchFilters'
 import { useAsync } from '../../hooks/useAsync'
 import { useDocumentTitle } from '../../hooks/useDocumentTitle'
@@ -35,11 +36,12 @@ export function Search() {
       : 'Todos os profissionais'
   useDocumentTitle(heading)
 
-  const activeFilters: { key: keyof SearchFilters; label: string }[] = [
-    filters.query && { key: 'query' as const, label: `“${filters.query}”` },
-    filters.categorySlug && { key: 'categorySlug' as const, label: selectedCategory?.name ?? filters.categorySlug },
-    filters.city && { key: 'city' as const, label: filters.city },
-  ].filter((item): item is { key: keyof SearchFilters; label: string } => Boolean(item))
+  const activeFilters: { key: keyof SearchFilters; label: string }[] = []
+  if (filters.query) activeFilters.push({ key: 'query', label: `“${filters.query}”` })
+  if (filters.categorySlug) activeFilters.push({ key: 'categorySlug', label: selectedCategory?.name ?? filters.categorySlug })
+  if (filters.city) activeFilters.push({ key: 'city', label: filters.city })
+  if (filters.availability) activeFilters.push({ key: 'availability', label: getAvailabilityFilterLabel(filters.availability) })
+  if (filters.emergency) activeFilters.push({ key: 'emergency', label: 'Atendimento emergencial' })
 
   // Painel de filtros em tela cheia no mobile: fecha com Esc e trava a rolagem do fundo.
   useEffect(() => {

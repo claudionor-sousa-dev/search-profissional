@@ -1,3 +1,4 @@
+import type { ProviderAvailability } from './AvailabilityInterface'
 import type { GalleryItem, Location, ProviderType } from './ProfessionalInterface'
 import type { ServiceCoverage } from './ProviderRegistrationInterface'
 import type { ServiceOffering } from './ServiceInterface'
@@ -31,6 +32,8 @@ export interface ProviderAccount {
   serviceAreas: string[]
   photoUrl: string | null
   gallery: GalleryItem[]
+  /** Situação, dias e horários de atendimento. */
+  availability: ProviderAvailability
   featured: boolean
   /** Perfis inativos não aparecem para os clientes. */
   active: boolean
@@ -60,6 +63,7 @@ export type ProviderSelfEditableField =
   | 'serviceAreas'
   | 'photoUrl'
   | 'gallery'
+  | 'availability'
   | 'active'
 
 /** Campos que somente o administrador pode alterar, além dos anteriores. */
