@@ -20,3 +20,10 @@ export function requireUser(permission?: Permission): UserAccount {
   if (permission && !hasPermission(user, permission)) throw new AuthorizationError()
   return user
 }
+
+/** Prestador autenticado: o id do próprio cadastro e quem está agindo (para o histórico). */
+export function requireOwnProvider(): { providerId: string; actor: { id: string; name: string } } {
+  const user = requireUser('own-profile:manage')
+  if (!user.providerId) throw new AuthorizationError('Nenhum cadastro de prestador vinculado a esta conta.')
+  return { providerId: user.providerId, actor: { id: user.id, name: user.name } }
+}

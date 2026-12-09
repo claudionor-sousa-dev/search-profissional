@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import styles from './SectionCard.module.scss'
 
 interface SectionCardProps {
+  id?: string
   title?: ReactNode
   description?: ReactNode
   /** Ações no canto superior direito (ex.: botão "Editar"). */
@@ -13,9 +14,9 @@ interface SectionCardProps {
 }
 
 /** Cartão de conteúdo dos painéis, com título e descrição opcionais. */
-export function SectionCard({ title, description, actions, children, className, as: Tag = 'section' }: SectionCardProps) {
+export function SectionCard({ id, title, description, actions, children, className, as: Tag = 'section' }: SectionCardProps) {
   return (
-    <Tag className={[styles.card, className].filter(Boolean).join(' ')}>
+    <Tag id={id} className={[styles.card, className].filter(Boolean).join(' ')}>
       {(title || actions) && (
         <header className={styles.header}>
           <div>

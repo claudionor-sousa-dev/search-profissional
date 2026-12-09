@@ -9,6 +9,7 @@ import { requireUser } from './mocks/authorization'
 import { readDatabase, writeDatabase } from './mocks/database'
 import { simulateRequest } from './mocks/latency'
 import { applyProviderPatch, findProvider, pickAllowed } from './mocks/providerRepository'
+import { runSubscriptionMaintenance } from './mocks/subscriptionRepository'
 
 /** Gerenciamento de prestadores — exclusivo do administrador. */
 
@@ -55,6 +56,7 @@ function matchesFilters(provider: ProviderAccount, { query, categoryId, status }
 export function listProviders(filters: ProviderListFilters): Promise<ProviderAccount[]> {
   return simulateRequest(() => {
     requireUser('providers:manage')
+    runSubscriptionMaintenance()
     return readDatabase()
       .providers.filter((provider) => matchesFilters(provider, filters))
       .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
@@ -64,14 +66,18 @@ export function listProviders(filters: ProviderListFilters): Promise<ProviderAcc
 export function getProviderById(id: string): Promise<ProviderAccount | null> {
   return simulateRequest(() => {
     requireUser('providers:manage')
+    runSubscriptionMaintenance()
     return readDatabase().providers.find((provider) => provider.id === id) ?? null
   })
 }
 
 export function updateProvider(id: string, patch: ProviderAdminPatch): Promise<ProviderAccount> {
   return simulateRequest(() => {
-    requireUser('providers:manage')
-    return writeDatabase((db) => applyProviderPatch(db, id, pickAllowed(patch, ADMIN_EDITABLE_FIELDS)))
+    const admin = requireUser('providers:manage')
+    runSubscriptionMaintenance()
+    return writeDatabase((db) =>
+      applyProviderPatch(db, id, pickAllowed(patch, ADMIN_EDITABLE_FIELDS), { id: admin.id, name: admin.name }),
+    )
   }, 450)
 }
 
@@ -79,7 +85,10 @@ export function setProviderActive(id: string, active: boolean): Promise<Provider
   return updateProvider(id, { active })
 }
 
-/** Exclui o cadastro e o usuário vinculado. */
+/**
+ * Exclui o cadastro, o usuário vinculado e a assinatura. Os pagamentos são mantidos
+ * como registro financeiro (o backend deverá seguir a política de retenção de dados).
+ */
 export function deleteProvider(id: string): Promise<void> {
   return simulateRequest(() => {
     requireUser('providers:manage')
@@ -87,6 +96,8 @@ export function deleteProvider(id: string): Promise<void> {
       const provider = findProvider(db, id)
       db.providers = db.providers.filter((item) => item.id !== id)
       db.users = db.users.filter((user) => user.id !== provider.userId)
+      db.subscriptions = db.subscriptions.filter((subscription) => subscription.providerId !== id)
+      db.subscriptionEvents = db.subscriptionEvents.filter((event) => event.providerId !== id)
     })
   }, 500)
 }

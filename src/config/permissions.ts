@@ -8,6 +8,7 @@ export type Permission =
   | 'own-profile:manage'
   | 'admin-panel:access'
   | 'providers:manage'
+  | 'subscriptions:manage'
   | 'categories:manage'
   | 'users:manage'
   | 'admins:manage'
@@ -18,6 +19,7 @@ export const ROLE_PERMISSIONS: Record<UserRole, readonly Permission[]> = {
   [UserRole.Admin]: [
     'admin-panel:access',
     'providers:manage',
+    'subscriptions:manage',
     'categories:manage',
     'users:manage',
     'admins:manage',

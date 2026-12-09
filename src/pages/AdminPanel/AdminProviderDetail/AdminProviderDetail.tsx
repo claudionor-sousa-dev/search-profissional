@@ -24,6 +24,7 @@ import { getAllCategories } from '../../../services/categoryService'
 import { getErrorMessage } from '../../../services/errors'
 import { formatDate, formatDateTime } from '../../../utils/date'
 import { formatProviderType } from '../../../utils/format'
+import { ProviderSubscriptionPanel } from './components/ProviderSubscriptionPanel'
 import styles from './AdminProviderDetail.module.scss'
 
 const BACK_LINK = { to: ROUTES.admin.providers, label: 'Voltar para prestadores' }
@@ -147,6 +148,13 @@ export function AdminProviderDetail() {
 
       <div className={styles.layout}>
         <div className={styles.main}>
+          <ProviderSubscriptionPanel
+            providerId={provider.id}
+            providerName={provider.name}
+            refreshKey={provider.updatedAt}
+            onChange={reload}
+          />
+
           <SectionCard title={provider.type === 'empresa' ? 'Logotipo' : 'Foto de perfil'}>
             <ProfilePhotoEditor
               id="admin-provider-photo"

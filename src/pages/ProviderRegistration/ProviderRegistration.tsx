@@ -4,6 +4,7 @@ import { Container } from '../../components/Container'
 import { Icon, type IconName } from '../../components/Icon'
 import { StepProgress } from '../../components/StepProgress'
 import { REGISTRATION_STEPS } from '../../config/registrationOptions'
+import { TRIAL_DAYS } from '../../config/subscription'
 import { useAsync } from '../../hooks/useAsync'
 import { useDocumentTitle } from '../../hooks/useDocumentTitle'
 import { useProviderRegistration } from '../../hooks/useProviderRegistration'
@@ -21,11 +22,11 @@ const STEP_DESCRIPTIONS = [
   'Mostre sua área de atuação e os serviços que você oferece.',
   'Informe onde você está e até onde costuma atender.',
   'Adicione sua foto e imagens dos trabalhos que já realizou.',
-  'Confira as informações antes de publicar seu perfil.',
+  'Confira as informações antes de criar seu perfil.',
 ]
 
 const BENEFITS: { icon: IconName; text: string }[] = [
-  { icon: 'user', text: 'Perfil profissional gratuito' },
+  { icon: 'user', text: `Cadastro gratuito e ${TRIAL_DAYS} dias grátis de divulgação` },
   { icon: 'image', text: 'Vitrine com fotos dos seus trabalhos' },
   { icon: 'whatsapp', text: 'Contatos direto no seu WhatsApp' },
 ]

@@ -1,3 +1,5 @@
+import type { SubscriptionStats } from './SubscriptionInterface'
+
 export interface PlatformSettings {
   /** Permite que prestadores alterem o próprio e-mail de acesso. */
   allowProviderEmailChange: boolean
@@ -23,4 +25,5 @@ export interface PlatformStats {
   adminUsers: number
   providersByCategory: CategoryStat[]
   latestProviders: { id: string; name: string; city: string; createdAt: string; active: boolean }[]
+  subscriptions: SubscriptionStats
 }

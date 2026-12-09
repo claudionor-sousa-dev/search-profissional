@@ -1,0 +1,50 @@
+.indicator {
+  --trial-accent: #2d6cdf;
+
+  display: grid;
+  gap: 0.625rem;
+}
+
+.soon {
+  --trial-accent: var(--color-brand-bright);
+}
+
+.days {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.5rem;
+  margin: 0;
+  color: var(--color-text);
+
+  strong {
+    font-size: 1.75rem;
+    font-weight: 800;
+    line-height: 1.1;
+    color: var(--color-heading);
+  }
+}
+
+.compact .days strong {
+  font-size: 1.25rem;
+}
+
+.meter {
+  height: 0.5rem;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: var(--color-bg-alt);
+
+  span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--trial-accent);
+  }
+}
+
+.end {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--color-muted);
+}

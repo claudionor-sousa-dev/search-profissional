@@ -218,3 +218,18 @@
   flex-shrink: 0;
   color: var(--color-muted);
 }
+
+.trial {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  padding: 1rem;
+  border-radius: var(--radius-md);
+  background: var(--color-bg);
+
+  a {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-brand-text);
+  }
+}

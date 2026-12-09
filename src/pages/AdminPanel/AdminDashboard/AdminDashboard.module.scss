@@ -128,3 +128,29 @@
   font-size: 0.8125rem;
   color: var(--color-muted);
 }
+
+.subscriptions {
+  margin-top: 2rem;
+}
+
+.sectionHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-bottom: 1rem;
+
+  a {
+    font-size: 0.9375rem;
+    font-weight: 650;
+    color: var(--color-brand-text);
+  }
+}
+
+.sectionTitle {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--color-heading);
+}

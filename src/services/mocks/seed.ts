@@ -7,12 +7,12 @@ import { DEMO_ACCOUNTS } from '../../config/demoAccounts'
 import { DEMO_PASSWORD_HASHES, DEMO_PROVIDER_ID } from './demoAccounts'
 import { generateCnpj, generateCpf } from './documents'
 import { professionalsMock } from './professionals'
-import type { MockDatabase } from './database'
+import { DATABASE_VERSION, type MockDatabase } from './database'
+import { seedSubscriptions } from './seedSubscriptions'
+import { canPublishProfile } from '../../utils/subscription'
 
 // Dias desde o cadastro de cada prestador fictício (alguns recentes, para o dashboard).
 const SIGNUP_DAYS_AGO = [210, 180, 150, 128, 110, 96, 81, 70, 58, 47, 39, 26, 18, 11, 6, 2]
-// Perfis inativos de exemplo.
-const INACTIVE_PROVIDER_IDS = new Set(['p-07', 'p-13'])
 
 const SAMPLE_NEIGHBORHOODS = ['Centro', 'Jardim América', 'Vila Nova', 'Bela Vista', 'Santa Cecília']
 
@@ -51,7 +51,8 @@ function seedProviders(now: number): ProviderAccount[] {
       photoUrl: record.photoUrl ?? null,
       gallery: record.gallery,
       featured: record.featured,
-      active: !INACTIVE_PROVIDER_IDS.has(record.id),
+      // Definido a partir da assinatura em createSeedDatabase.
+      active: false,
       createdAt,
       updatedAt: createdAt,
     }
@@ -103,11 +104,20 @@ function seedUsers(providers: ProviderAccount[], now: number): UserAccount[] {
 /** Base inicial da simulação, montada a partir dos dados mockados. */
 export function createSeedDatabase(now = Date.now()): MockDatabase {
   const providers = seedProviders(now)
+  const billing = seedSubscriptions(providers, now)
+  // Só fica público quem tem período gratuito válido ou assinatura vigente.
+  for (const provider of providers) {
+    provider.active = canPublishProfile(
+      billing.subscriptions.find((subscription) => subscription.providerId === provider.id),
+      now,
+    )
+  }
   return {
-    version: 1,
+    version: DATABASE_VERSION,
     categories: structuredClone(categoriesMock),
     providers,
     users: seedUsers(providers, now),
     settings: { ...DEFAULT_SETTINGS },
+    ...billing,
   }
 }

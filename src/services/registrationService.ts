@@ -11,6 +11,7 @@ import { normalizeEmail } from '../utils/validators'
 import { readDatabase, writeDatabase, type MockDatabase } from './mocks/database'
 import { simulateRequest } from './mocks/latency'
 import { assertEmailAvailable } from './mocks/providerRepository'
+import { createSubscription } from './mocks/subscriptionRepository'
 
 /**
  * Cadastro do prestador. Sem backend, cria o usuário e o cadastro na base simulada
@@ -88,7 +89,8 @@ export async function submitProviderRegistration(data: ProviderRegistrationData)
         photoUrl,
         gallery: galleryUrls.map((imageUrl, index) => ({ id: createId('g-'), title: `Trabalho ${index + 1}`, imageUrl })),
         featured: false,
-        active: true,
+        // O cadastro não inicia o período gratuito: ele começa quando o prestador ativa o perfil.
+        active: false,
         createdAt: now,
         updatedAt: now,
       }
@@ -107,6 +109,7 @@ export async function submitProviderRegistration(data: ProviderRegistrationData)
 
       db.providers.push(provider)
       db.users.push(user)
+      db.subscriptions.push(createSubscription(providerId))
     })
   }, 900)
 }

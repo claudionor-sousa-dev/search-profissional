@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react'
+import { Suspense, useState, type ReactNode } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { ROUTES } from '../../config/app'
 import type { DashboardNavItem } from '../../config/navigation'
@@ -6,6 +6,7 @@ import { useAuth } from '../../hooks/useAuth'
 import { useScrollManagement } from '../../hooks/useScrollManagement'
 import { showToast } from '../../hooks/useToast'
 import { DashboardSidebar } from '../DashboardSidebar'
+import { LoadingState } from '../LoadingState'
 import { DashboardTopbar, type DashboardUserInfo } from '../DashboardTopbar'
 import styles from './DashboardLayout.module.scss'
 
@@ -61,7 +62,7 @@ export function DashboardLayout({ areaLabel, navItems, user, sidebarExtra, child
           onMenuToggle={() => setOpenedAt(sidebarOpen ? null : locationKey)}
         />
         <main id="painel-conteudo" tabIndex={-1} className={styles.content}>
-          {children}
+          <Suspense fallback={<LoadingState />}>{children}</Suspense>
         </main>
       </div>
     </div>

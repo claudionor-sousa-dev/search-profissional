@@ -4,12 +4,15 @@ import { isWithinLastDays } from '../utils/date'
 import { requireUser } from './mocks/authorization'
 import { readDatabase, resetDatabase, writeDatabase } from './mocks/database'
 import { simulateRequest } from './mocks/latency'
+import { computeSubscriptionStats, runSubscriptionMaintenance } from './mocks/subscriptionRepository'
 
 /** Indicadores do dashboard administrativo. */
 export function getPlatformStats(): Promise<PlatformStats> {
   return simulateRequest(() => {
     requireUser('admin-panel:access')
-    const { providers, categories, users, settings } = readDatabase()
+    runSubscriptionMaintenance()
+    const db = readDatabase()
+    const { providers, categories, users, settings } = db
     const days = settings.recentSignupDays
 
     const providersByCategory = categories
@@ -42,6 +45,7 @@ export function getPlatformStats(): Promise<PlatformStats> {
           createdAt: provider.createdAt,
           active: provider.active,
         })),
+      subscriptions: computeSubscriptionStats(db),
     }
   })
 }

@@ -1,0 +1,17 @@
+.description {
+  display: grid;
+  gap: 0.125rem;
+
+  small {
+    font-size: 0.8125rem;
+    color: var(--color-muted);
+  }
+}
+
+.reference {
+  max-width: 14rem;
+  overflow: hidden;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

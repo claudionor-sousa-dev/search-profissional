@@ -2,6 +2,7 @@ import type { ProviderAccount, ProviderAdminPatch } from '../../interfaces/Provi
 import { isValidEmail, normalizeEmail } from '../../utils/validators'
 import { ServiceError } from '../errors'
 import type { MockDatabase } from './database'
+import { prepareActivation, SYSTEM_ACTOR, type SubscriptionActor } from './subscriptionRepository'
 
 /** Operações sobre cadastros de prestadores, compartilhadas pelos serviços do prestador e do administrador. */
 
@@ -37,10 +38,20 @@ function validatePatch(db: Readonly<MockDatabase>, provider: ProviderAccount, pa
   }
 }
 
-/** Aplica alterações a um cadastro, mantendo o usuário vinculado em sincronia. */
-export function applyProviderPatch(db: MockDatabase, id: string, patch: ProviderAdminPatch): ProviderAccount {
+/**
+ * Aplica alterações a um cadastro, mantendo o usuário vinculado em sincronia.
+ * Ativar o perfil passa pela regra de assinatura (inicia o teste na primeira vez
+ * ou recusa quando não há teste válido nem assinatura vigente).
+ */
+export function applyProviderPatch(
+  db: MockDatabase,
+  id: string,
+  patch: ProviderAdminPatch,
+  actor: SubscriptionActor = SYSTEM_ACTOR,
+): ProviderAccount {
   const provider = findProvider(db, id)
   validatePatch(db, provider, patch)
+  if (patch.active === true && !provider.active) prepareActivation(db, provider.id, actor)
 
   const changes = { ...patch }
   if (changes.email !== undefined) changes.email = normalizeEmail(changes.email)

@@ -1,13 +1,12 @@
 import { useCallback, useState, type FormEvent } from 'react'
 import { Button } from '../../../components/Button'
 import { ChangePasswordForm } from '../../../components/ChangePasswordForm'
-import { ConfirmDialog } from '../../../components/ConfirmDialog'
 import { Icon } from '../../../components/Icon'
 import { PageHeader } from '../../../components/PageHeader'
+import { ProfileVisibilityControl } from '../../../components/ProfileVisibilityControl'
 import { PasswordField } from '../../../components/PasswordField'
 import { SectionCard } from '../../../components/SectionCard'
 import { Skeleton } from '../../../components/Skeleton'
-import { Switch } from '../../../components/Switch'
 import { TextField } from '../../../components/TextField'
 import { useDocumentTitle } from '../../../hooks/useDocumentTitle'
 import { useProviderPanel } from '../../../hooks/useProviderPanel'
@@ -79,25 +78,15 @@ function ChangeEmailForm() {
 
 export function ProviderSettings() {
   useDocumentTitle('Configurações')
-  const { account, saveAccount } = useProviderPanel()
+  const { account, saveAccount, access } = useProviderPanel()
   const loadSettings = useCallback(() => getPlatformSettings(), [])
   const settings = useRemoteData(loadSettings)
-  const [confirmDeactivate, setConfirmDeactivate] = useState(false)
-  const [saving, setSaving] = useState(false)
-
-  async function setActive(active: boolean) {
-    setSaving(true)
-    const ok = await saveAccount({ active }, active ? 'Seu perfil está visível para os clientes.' : 'Seu perfil foi desativado.')
-    setSaving(false)
-    if (ok) setConfirmDeactivate(false)
-  }
-
   return (
     <>
       <PageHeader title="Configurações" description="Visibilidade do perfil e dados de acesso à sua conta." />
       <div className={styles.stack}>
         <SectionCard title="Visibilidade do perfil">
-          <Switch
+          <ProfileVisibilityControl
             id="settings-active"
             label={account.active ? 'Perfil ativo' : 'Perfil inativo'}
             description={
@@ -105,9 +94,11 @@ export function ProviderSettings() {
                 ? 'Seu perfil aparece nas buscas e pode ser acessado pelos clientes.'
                 : 'Seu perfil está oculto. Ative para voltar a receber contatos.'
             }
-            checked={account.active}
-            disabled={saving}
-            onChange={(checked) => (checked ? void setActive(true) : setConfirmDeactivate(true))}
+            profileActive={account.active}
+            access={access}
+            onChange={(active) =>
+              saveAccount({ active }, active ? 'Seu perfil está visível para os clientes.' : 'Seu perfil foi desativado.')
+            }
           />
         </SectionCard>
 
@@ -129,17 +120,6 @@ export function ProviderSettings() {
           <ChangePasswordForm />
         </SectionCard>
       </div>
-
-      <ConfirmDialog
-        open={confirmDeactivate}
-        title="Desativar seu perfil?"
-        description="Seu perfil deixará de aparecer nas buscas e na página pública. Você pode reativá-lo quando quiser."
-        confirmLabel="Desativar perfil"
-        tone="danger"
-        busy={saving}
-        onConfirm={() => void setActive(false)}
-        onCancel={() => setConfirmDeactivate(false)}
-      />
     </>
   )
 }

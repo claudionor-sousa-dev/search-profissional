@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import { ButtonLink } from '../../../../components/Button'
 import { Icon } from '../../../../components/Icon'
 import { ROUTES } from '../../../../config/app'
+import { TRIAL_DAYS } from '../../../../config/subscription'
 import { useAuth } from '../../../../hooks/useAuth'
 import { getFirstName } from '../../../../utils/text'
 import styles from './RegistrationSuccess.module.scss'
@@ -28,8 +29,9 @@ export function RegistrationSuccess({ name }: RegistrationSuccessProps) {
         Perfil criado com sucesso!
       </h2>
       <p className={styles.text}>
-        Parabéns, {getFirstName(name)}! Seu perfil profissional foi criado. Agora os clientes da sua região poderão
-        encontrar seus serviços e falar com você diretamente pelo WhatsApp.
+        Parabéns, {getFirstName(name)}! Seu perfil profissional foi criado. Revise suas informações no painel e, quando
+        estiver tudo pronto, ative o perfil: você terá {TRIAL_DAYS} dias gratuitos para os clientes encontrarem seus
+        serviços e falarem com você pelo WhatsApp.
       </p>
       <p className={styles.note}>
         <Icon name="alert" size={16} />

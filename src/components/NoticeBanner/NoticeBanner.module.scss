@@ -1,0 +1,76 @@
+@use '../../styles/mixins' as *;
+
+.notice {
+  --notice-accent: #2d6cdf;
+  --notice-text: #2d5fc0;
+
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: start;
+  gap: 0.75rem 0.875rem;
+  padding: 1rem 1.125rem;
+  border: 1px solid color-mix(in srgb, var(--notice-accent) 28%, transparent);
+  border-radius: var(--radius-lg);
+  background: color-mix(in srgb, var(--notice-accent) 9%, var(--color-surface));
+
+  @include up($bp-sm) {
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+  }
+
+  :global([data-theme='dark']) & {
+    --notice-text: #8fb3ff;
+  }
+}
+
+.brand {
+  --notice-accent: var(--color-brand-bright);
+  --notice-text: var(--color-brand-text-strong);
+}
+
+.danger {
+  --notice-accent: var(--color-danger);
+  --notice-text: var(--color-danger);
+}
+
+.success {
+  --notice-accent: var(--color-success-text);
+  --notice-text: var(--color-success-text);
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--notice-accent) 16%, transparent);
+  color: var(--notice-text);
+}
+
+.body {
+  min-width: 0;
+}
+
+.title {
+  margin: 0 0 0.125rem;
+  font-weight: 700;
+  color: var(--color-heading);
+}
+
+.message {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--color-text);
+}
+
+.action {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+
+  @include up($bp-sm) {
+    grid-column: auto;
+  }
+}

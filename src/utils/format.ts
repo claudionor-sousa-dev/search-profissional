@@ -23,3 +23,10 @@ export function formatProviderType(type: ProviderType): string {
 export function formatExperience(years: number): string {
   return years === 1 ? '1 ano de experiência' : `${years} anos de experiência`
 }
+
+const currencyFormatter = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' })
+
+/** Formata um valor em centavos como moeda (ex.: 1999 → "R$ 19,99"). */
+export function formatCurrency(cents: number): string {
+  return currencyFormatter.format(cents / 100)
+}

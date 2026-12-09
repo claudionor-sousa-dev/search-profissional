@@ -12,6 +12,8 @@ import { useRemoteData } from '../../../hooks/useRemoteData'
 import { getErrorMessage } from '../../../services/errors'
 import { getPlatformStats } from '../../../services/platformService'
 import { formatDate } from '../../../utils/date'
+import { formatCurrency } from '../../../utils/format'
+import { pluralize } from '../../../utils/text'
 import styles from './AdminDashboard.module.scss'
 
 export function AdminDashboard() {
@@ -33,6 +35,7 @@ export function AdminDashboard() {
 
   const maxCategoryCount = Math.max(1, ...stats.providersByCategory.map((item) => item.count))
   const activeShare = stats.totalProviders ? Math.round((stats.activeProviders / stats.totalProviders) * 100) : 0
+  const { subscriptions } = stats
 
   return (
     <>
@@ -57,6 +60,48 @@ export function AdminDashboard() {
           value={stats.recentSignups}
           hint={`Nos últimos ${stats.recentSignupDays} dias`}
         />
+      </section>
+
+      <section aria-labelledby="dashboard-subscriptions" className={styles.subscriptions}>
+        <div className={styles.sectionHeader}>
+          <h2 id="dashboard-subscriptions" className={styles.sectionTitle}>
+            Assinaturas
+          </h2>
+          <Link to={ROUTES.admin.subscriptions}>Ver assinaturas</Link>
+        </div>
+        <div className={styles.stats}>
+          <StatCard
+            icon="creditCard"
+            tone="success"
+            label="Assinaturas ativas"
+            value={subscriptions.activeSubscriptions}
+            hint={
+              subscriptions.pendingPayments > 0
+                ? `+ ${pluralize(subscriptions.pendingPayments, 'pagamento pendente', 'pagamentos pendentes')}`
+                : 'Planos pagos vigentes'
+            }
+          />
+          <StatCard
+            icon="hourglass"
+            tone="info"
+            label="Em período gratuito"
+            value={subscriptions.trialProviders}
+            hint="Testes em andamento"
+          />
+          <StatCard
+            icon="alert"
+            tone="neutral"
+            label="Assinaturas vencidas"
+            value={subscriptions.expiredSubscriptions}
+            hint="Teste ou plano encerrado"
+          />
+          <StatCard
+            icon="chartBar"
+            label="Receita mensal recorrente"
+            value={formatCurrency(subscriptions.monthlyRecurringRevenueCents)}
+            hint="Estimativa das renovações ativas"
+          />
+        </div>
       </section>
 
       <div className={styles.grid}>

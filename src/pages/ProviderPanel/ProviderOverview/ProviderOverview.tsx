@@ -1,13 +1,12 @@
-import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Avatar } from '../../../components/Avatar'
 import { ButtonLink } from '../../../components/Button'
-import { ConfirmDialog } from '../../../components/ConfirmDialog'
 import { Icon, type IconName } from '../../../components/Icon'
+import { ProfileVisibilityControl } from '../../../components/ProfileVisibilityControl'
 import { PageHeader } from '../../../components/PageHeader'
 import { SectionCard } from '../../../components/SectionCard'
 import { StatusBadge } from '../../../components/StatusBadge'
-import { Switch } from '../../../components/Switch'
+import { TrialIndicator } from '../../../components/TrialIndicator'
 import { ROUTES } from '../../../config/app'
 import { COVERAGE_OPTIONS } from '../../../config/registrationOptions'
 import { useDocumentTitle } from '../../../hooks/useDocumentTitle'
@@ -26,21 +25,13 @@ const SHORTCUTS: { to: string; icon: IconName; title: string; description: strin
 
 export function ProviderOverview() {
   useDocumentTitle('Visão geral')
-  const { account, categories, saveAccount } = useProviderPanel()
-  const [confirmDeactivate, setConfirmDeactivate] = useState(false)
-  const [saving, setSaving] = useState(false)
+  const { account, categories, saveAccount, access, subscription } = useProviderPanel()
+  const { trialStartedAt, trialEndsAt } = subscription.subscription
 
   const category = categories.find((item) => item.id === account.categoryId)
   const coverage = COVERAGE_OPTIONS.find((option) => option.value === account.coverage)
   const completeness = getProfileCompleteness(account)
   const displayName = account.businessName || account.name
-
-  async function setActive(active: boolean) {
-    setSaving(true)
-    const ok = await saveAccount({ active }, active ? 'Seu perfil está visível para os clientes.' : 'Seu perfil foi desativado.')
-    setSaving(false)
-    if (ok) setConfirmDeactivate(false)
-  }
 
   return (
     <>
@@ -74,12 +65,19 @@ export function ProviderOverview() {
               </p>
             </div>
           </div>
-          <Switch
+          {access.trialDaysLeft !== null && trialStartedAt && trialEndsAt && (
+            <div className={styles.trial}>
+              <TrialIndicator startedAt={trialStartedAt} endsAt={trialEndsAt} compact />
+              <Link to={ROUTES.panel.subscription}>Conhecer o Plano Profissional</Link>
+            </div>
+          )}
+          <ProfileVisibilityControl
             id="overview-active"
-            label="Perfil visível para os clientes"
-            checked={account.active}
-            disabled={saving}
-            onChange={(checked) => (checked ? void setActive(true) : setConfirmDeactivate(true))}
+            profileActive={account.active}
+            access={access}
+            onChange={(active) =>
+              saveAccount({ active }, active ? 'Seu perfil está visível para os clientes.' : 'Seu perfil foi desativado.')
+            }
             className={styles.switch}
           />
         </SectionCard>
@@ -169,17 +167,6 @@ export function ProviderOverview() {
           </li>
         ))}
       </ul>
-
-      <ConfirmDialog
-        open={confirmDeactivate}
-        title="Desativar seu perfil?"
-        description="Seu perfil deixará de aparecer nas buscas e na página pública. Você pode reativá-lo quando quiser."
-        confirmLabel="Desativar perfil"
-        tone="danger"
-        busy={saving}
-        onConfirm={() => void setActive(false)}
-        onCancel={() => setConfirmDeactivate(false)}
-      />
     </>
   )
 }

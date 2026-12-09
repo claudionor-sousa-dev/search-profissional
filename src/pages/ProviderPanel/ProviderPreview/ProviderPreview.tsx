@@ -11,7 +11,7 @@ import styles from './ProviderPreview.module.scss'
 /** Mostra o perfil exatamente como os clientes veem (inclusive quando está inativo). */
 export function ProviderPreview() {
   useDocumentTitle('Visualizar perfil')
-  const { account, categories } = useProviderPanel()
+  const { account, categories, access } = useProviderPanel()
   const professional = toProfessional(account, categories)
 
   return (
@@ -37,7 +37,9 @@ export function ProviderPreview() {
         <Icon name={account.active ? 'eye' : 'eyeOff'} size={18} />
         {account.active
           ? 'Seu perfil está ativo: esta é a página que os clientes encontram.'
-          : 'Seu perfil está inativo: apenas você vê esta pré-visualização. Ative-o em Configurações.'}
+          : access.canPublish || access.trialAvailable
+            ? 'Seu perfil está inativo: apenas você vê esta pré-visualização. Ative-o na visão geral do painel.'
+            : 'Seu perfil está inativo: apenas você vê esta pré-visualização. Assine o Plano Profissional para voltar a aparecer.'}
       </p>
 
       <div className={styles.frame}>

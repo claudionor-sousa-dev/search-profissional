@@ -2,10 +2,11 @@ import type { ProviderAccount, ProviderSelfEditableField, ProviderSelfPatch } fr
 import { hashPassword } from '../utils/crypto'
 import { normalizeEmail } from '../utils/validators'
 import { AuthorizationError, ServiceError } from './errors'
-import { requireUser } from './mocks/authorization'
+import { requireOwnProvider, requireUser } from './mocks/authorization'
 import { readDatabase, writeDatabase } from './mocks/database'
 import { simulateRequest } from './mocks/latency'
 import { applyProviderPatch, assertEmailAvailable, findProvider, pickAllowed } from './mocks/providerRepository'
+import { runSubscriptionMaintenance } from './mocks/subscriptionRepository'
 import { updateSessionUser } from './session'
 
 /**
@@ -37,21 +38,20 @@ const SELF_EDITABLE_FIELDS: readonly ProviderSelfEditableField[] = [
   'active',
 ]
 
-function requireOwnProviderId(): string {
-  const user = requireUser('own-profile:manage')
-  if (!user.providerId) throw new AuthorizationError('Nenhum cadastro de prestador vinculado a esta conta.')
-  return user.providerId
-}
-
 export function getMyProviderAccount(): Promise<ProviderAccount> {
-  return simulateRequest(() => findProvider(readDatabase(), requireOwnProviderId()))
+  return simulateRequest(() => {
+    const providerId = requireOwnProvider().providerId
+    runSubscriptionMaintenance()
+    return findProvider(readDatabase(), providerId)
+  })
 }
 
 export function updateMyProviderAccount(patch: ProviderSelfPatch): Promise<ProviderAccount> {
   return simulateRequest(() => {
-    const providerId = requireOwnProviderId()
+    const { providerId, actor } = requireOwnProvider()
+    runSubscriptionMaintenance()
     const allowed = pickAllowed(patch, SELF_EDITABLE_FIELDS)
-    const updated = writeDatabase((db) => applyProviderPatch(db, providerId, allowed))
+    const updated = writeDatabase((db) => applyProviderPatch(db, providerId, allowed, actor))
     if (allowed.name !== undefined) updateSessionUser({ name: updated.name })
     return updated
   }, 450)
@@ -63,7 +63,7 @@ export async function changeMyEmail(newEmail: string, password: string): Promise
 
   return simulateRequest(() => {
     const user = requireUser('own-profile:manage')
-    const providerId = requireOwnProviderId()
+    const providerId = requireOwnProvider().providerId
     const db = readDatabase()
     if (!db.settings.allowProviderEmailChange) {
       throw new ServiceError('A alteração de e-mail está desativada pela administração da plataforma.')

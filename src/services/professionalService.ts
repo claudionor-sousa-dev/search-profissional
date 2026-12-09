@@ -7,11 +7,14 @@ import { normalizeText } from '../utils/text'
 import { getActiveCategories } from './categoryService'
 import { readDatabase } from './mocks/database'
 import { simulateRequest } from './mocks/latency'
+import { findSubscription, runSubscriptionMaintenance } from './mocks/subscriptionRepository'
+import { canPublishProfile } from '../utils/subscription'
 
 /**
  * Dados públicos (site dos clientes). Lê a base simulada com uma latência
  * fictícia; quando o backend existir, apenas estas funções precisarão mudar.
- * Somente perfis ativos são exibidos.
+ * Somente perfis ativos e com período gratuito válido ou assinatura vigente são exibidos
+ * (a checagem de data e hora é refeita a cada leitura; no produto real, pelo servidor).
  */
 
 function byFeaturedThenName(a: Professional, b: Professional): number {
@@ -53,8 +56,12 @@ function matchesCategory(professional: Professional, slug: string): boolean {
 }
 
 function activeProfessionals(): Professional[] {
-  const { providers, categories } = readDatabase()
-  return providers.filter((provider) => provider.active).map((provider) => toProfessional(provider, categories))
+  runSubscriptionMaintenance()
+  const db = readDatabase()
+  const now = Date.now()
+  return db.providers
+    .filter((provider) => provider.active && canPublishProfile(findSubscription(db, provider.id), now))
+    .map((provider) => toProfessional(provider, db.categories))
 }
 
 export function getCategories(): Promise<Category[]> {
