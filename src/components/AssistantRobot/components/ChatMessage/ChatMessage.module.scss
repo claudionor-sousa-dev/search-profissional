@@ -1,0 +1,105 @@
+@use '../../../../styles/mixins' as *;
+
+.message {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.5rem;
+  animation: appear 0.28s ease-out both;
+}
+
+.user {
+  justify-content: flex-end;
+}
+
+.avatar {
+  flex-shrink: 0;
+  margin-bottom: 0.125rem;
+}
+
+.content {
+  display: grid;
+  gap: 0.5rem;
+  max-width: 85%;
+}
+
+.bubble {
+  margin: 0;
+  padding: 0.625rem 0.875rem;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.assistant .bubble {
+  border: 1px solid var(--color-border);
+  border-radius: 1rem 1rem 1rem 0.25rem;
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.user .content {
+  justify-items: end;
+}
+
+.user .bubble {
+  border-radius: 1rem 1rem 0.25rem 1rem;
+  background: var(--color-brand);
+  color: #fff;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+
+.action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 38px;
+  padding: 0.375rem 0.75rem;
+  border: 1px solid var(--color-brand);
+  border-radius: var(--radius-pill);
+  background: var(--color-brand-soft);
+  color: var(--color-brand-text-strong);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 650;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+
+  &:hover:not(:disabled) {
+    background: var(--color-brand);
+    color: #fff;
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: default;
+  }
+}
+
+.arrow {
+  flex-shrink: 0;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

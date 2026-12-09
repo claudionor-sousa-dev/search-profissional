@@ -1,0 +1,1 @@
+export { QuickQuestions } from './QuickQuestions'

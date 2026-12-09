@@ -1,0 +1,46 @@
+.robot {
+  display: block;
+  overflow: visible;
+}
+
+// Piscar de olhos a cada poucos segundos.
+.eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: blink 4.5s infinite;
+}
+
+.antenna {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: glow 2.4s ease-in-out infinite;
+}
+
+.thinking .antenna {
+  animation-duration: 0.7s;
+}
+
+@keyframes blink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+
+  95% {
+    transform: scaleY(0.1);
+  }
+}
+
+@keyframes glow {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.55;
+    transform: scale(0.82);
+  }
+}
