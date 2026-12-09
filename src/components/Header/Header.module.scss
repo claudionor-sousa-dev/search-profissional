@@ -118,3 +118,9 @@
     height: 48px;
   }
 }
+
+.account {
+  @include down($bp-md) {
+    height: 48px;
+  }
+}

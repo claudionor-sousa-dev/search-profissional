@@ -4,8 +4,10 @@ import { Container } from '../../components/Container'
 import { Icon, type IconName } from '../../components/Icon'
 import { StepProgress } from '../../components/StepProgress'
 import { REGISTRATION_STEPS } from '../../config/registrationOptions'
+import { useAsync } from '../../hooks/useAsync'
 import { useDocumentTitle } from '../../hooks/useDocumentTitle'
 import { useProviderRegistration } from '../../hooks/useProviderRegistration'
+import { getActiveCategories } from '../../services/categoryService'
 import { LocationStep } from './components/LocationStep'
 import { PersonalStep } from './components/PersonalStep'
 import { PortfolioStep } from './components/PortfolioStep'
@@ -36,6 +38,7 @@ export function ProviderRegistration() {
     step,
     furthestStep,
     status,
+    submitError,
     errors,
     isLastStep,
     updateField,
@@ -48,6 +51,9 @@ export function ProviderRegistration() {
     removeGalleryImage,
     submit,
   } = useProviderRegistration()
+
+  const categoriesRequest = useAsync(getActiveCategories)
+  const categories = categoriesRequest.state.status === 'success' ? categoriesRequest.state.data : []
 
   const titleRef = useRef<HTMLHeadingElement>(null)
   const isFirstRender = useRef(true)
@@ -80,7 +86,13 @@ export function ProviderRegistration() {
       case 0:
         return <PersonalStep {...stepProps} />
       case 1:
-        return <ProfessionalStep {...stepProps} />
+        return (
+          <ProfessionalStep
+            {...stepProps}
+            categories={categories}
+            categoriesLoading={categoriesRequest.state.status === 'loading'}
+          />
+        )
       case 2:
         return <LocationStep {...stepProps} />
       case 3:
@@ -97,6 +109,7 @@ export function ProviderRegistration() {
         return (
           <ReviewStep
             data={data}
+            categories={categories}
             errors={errors}
             onAcceptTermsChange={(accepted) => updateField('acceptedTerms', accepted)}
             onEditStep={goToStep}
@@ -165,7 +178,7 @@ export function ProviderRegistration() {
               {status === 'error' && (
                 <p className={styles.error} role="alert">
                   <Icon name="alert" size={18} />
-                  Não foi possível concluir o cadastro. Tente novamente.
+                  {submitError}
                 </p>
               )}
 

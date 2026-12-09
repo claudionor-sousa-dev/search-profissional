@@ -15,6 +15,8 @@ interface ImageUploaderProps {
   acceptedTypes: readonly string[]
   maxSizeMb: number
   maxFiles?: number
+  /** Imagens já salvas fora deste componente, que também contam para o limite. */
+  existingCount?: number
 }
 
 /** Seleção de imagens por clique ou arrastar e soltar, com pré-visualização e remoção. */
@@ -29,11 +31,13 @@ export function ImageUploader({
   acceptedTypes,
   maxSizeMb,
   maxFiles = mode === 'single' ? 1 : Infinity,
+  existingCount = 0,
 }: ImageUploaderProps) {
   const [dragging, setDragging] = useState(false)
   const [message, setMessage] = useState('')
   const isSingle = mode === 'single'
-  const remaining = isSingle ? 1 : Math.max(maxFiles - images.length, 0)
+  const total = images.length + existingCount
+  const remaining = isSingle ? 1 : Math.max(maxFiles - total, 0)
   const canAdd = isSingle || remaining > 0
 
   function handleFiles(fileList: FileList | null) {
@@ -109,7 +113,7 @@ export function ImageUploader({
         <span className={styles.label}>{label}</span>
         {!isSingle && Number.isFinite(maxFiles) && (
           <span className={styles.count}>
-            {images.length}/{maxFiles}
+            {total}/{maxFiles}
           </span>
         )}
       </div>

@@ -1,5 +1,6 @@
 import type { Category } from '../../interfaces/CategoryInterface'
 
+/** Categorias iniciais da plataforma (o administrador pode criar, editar e desativar). */
 export const categoriesMock: Category[] = [
   {
     id: 'cat-eletricista',
@@ -7,6 +8,8 @@ export const categoriesMock: Category[] = [
     name: 'Eletricista',
     description: 'Instalações, reparos e quadros de energia',
     icon: 'bolt',
+    active: true,
+    suggestedServices: ['Instalações elétricas', 'Troca de quadro', 'Iluminação', 'Chuveiros e tomadas', 'Laudo elétrico'],
   },
   {
     id: 'cat-encanador',
@@ -14,6 +17,8 @@ export const categoriesMock: Category[] = [
     name: 'Encanador',
     description: 'Vazamentos, desentupimento e hidráulica',
     icon: 'droplet',
+    active: true,
+    suggestedServices: ['Desentupimento', 'Caça-vazamentos', 'Instalação de louças', 'Aquecedores', 'Caixa d’água'],
   },
   {
     id: 'cat-pedreiro',
@@ -21,6 +26,8 @@ export const categoriesMock: Category[] = [
     name: 'Pedreiro',
     description: 'Obras, reformas e acabamentos',
     icon: 'brick',
+    active: true,
+    suggestedServices: ['Reformas em geral', 'Assentamento de piso', 'Azulejista', 'Gesso e drywall', 'Telhados'],
   },
   {
     id: 'cat-pintor',
@@ -28,6 +35,8 @@ export const categoriesMock: Category[] = [
     name: 'Pintor',
     description: 'Pintura residencial, comercial e texturas',
     icon: 'paintRoller',
+    active: true,
+    suggestedServices: ['Pintura residencial', 'Pintura comercial', 'Textura e grafiato', 'Massa corrida', 'Fachadas'],
   },
   {
     id: 'cat-montador-de-portao',
@@ -35,6 +44,8 @@ export const categoriesMock: Category[] = [
     name: 'Montador de portão',
     description: 'Portões, motores e automação',
     icon: 'gate',
+    active: true,
+    suggestedServices: ['Montagem de portões', 'Automação de portões', 'Grades e guarda-corpos', 'Estruturas metálicas'],
   },
   {
     id: 'cat-ar-condicionado',
@@ -42,6 +53,8 @@ export const categoriesMock: Category[] = [
     name: 'Técnico de ar-condicionado',
     description: 'Instalação, limpeza e manutenção',
     icon: 'snowflake',
+    active: true,
+    suggestedServices: ['Instalação de ar-condicionado', 'Limpeza e higienização', 'Manutenção preventiva', 'Carga de gás'],
   },
   {
     id: 'cat-jardineiro',
@@ -49,6 +62,8 @@ export const categoriesMock: Category[] = [
     name: 'Jardineiro',
     description: 'Paisagismo, poda e manutenção de jardins',
     icon: 'leaf',
+    active: true,
+    suggestedServices: ['Corte de grama', 'Poda de árvores', 'Paisagismo', 'Irrigação', 'Limpeza de terreno'],
   },
   {
     id: 'cat-mecanico',
@@ -56,5 +71,43 @@ export const categoriesMock: Category[] = [
     name: 'Mecânico',
     description: 'Manutenção automotiva e revisões',
     icon: 'wrench',
+    active: true,
+    suggestedServices: ['Mecânica geral', 'Freios e suspensão', 'Injeção eletrônica', 'Troca de óleo', 'Mecânico a domicílio'],
+  },
+  {
+    id: 'cat-limpeza',
+    slug: 'limpeza',
+    name: 'Limpeza',
+    description: 'Limpeza residencial, comercial e pós-obra',
+    icon: 'sparkles',
+    active: true,
+    suggestedServices: ['Limpeza residencial', 'Limpeza pós-obra', 'Limpeza de estofados', 'Limpeza comercial'],
+  },
+  {
+    id: 'cat-tecnologia',
+    slug: 'tecnologia',
+    name: 'Tecnologia',
+    description: 'Sites, redes, suporte e segurança eletrônica',
+    icon: 'monitor',
+    active: true,
+    suggestedServices: ['Criação de sites', 'Suporte de TI', 'Redes e Wi-Fi', 'Câmeras de segurança'],
+  },
+  {
+    id: 'cat-assistencia-tecnica',
+    slug: 'assistencia-tecnica',
+    name: 'Assistência técnica',
+    description: 'Conserto de eletrodomésticos e eletrônicos',
+    icon: 'cpu',
+    active: true,
+    suggestedServices: ['Eletrodomésticos', 'Celulares', 'Computadores e notebooks', 'Televisores'],
+  },
+  {
+    id: 'cat-outros',
+    slug: 'outros',
+    name: 'Outros serviços',
+    description: 'Serviços que não se encaixam nas demais categorias',
+    icon: 'briefcase',
+    active: true,
+    suggestedServices: [],
   },
 ]

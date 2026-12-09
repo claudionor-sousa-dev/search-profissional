@@ -1,0 +1,67 @@
+@use '../../styles/mixins' as *;
+
+.card {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.25rem;
+  @include card-surface;
+}
+
+.icon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+}
+
+.brand {
+  background: var(--color-brand-soft);
+  color: var(--color-brand-text);
+}
+
+.success {
+  background: var(--color-success-soft);
+  color: var(--color-success-text);
+}
+
+.neutral {
+  background: var(--color-bg-alt);
+  color: var(--color-muted);
+}
+
+.info {
+  background: color-mix(in srgb, #2d6cdf 14%, transparent);
+  color: #2d6cdf;
+
+  :global([data-theme='dark']) & {
+    color: #8fb3ff;
+  }
+}
+
+.body {
+  min-width: 0;
+}
+
+.label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-muted);
+}
+
+.value {
+  margin-top: 0.125rem;
+  font-size: 1.75rem;
+  font-weight: 750;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--color-heading);
+}
+
+.hint {
+  margin-top: 0.25rem;
+  font-size: 0.8125rem;
+  color: var(--color-muted);
+}

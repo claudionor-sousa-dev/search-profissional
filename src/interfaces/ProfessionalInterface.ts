@@ -21,6 +21,8 @@ export interface Professional {
   name: string
   type: ProviderType
   category: Category
+  /** Outras categorias em que o profissional também atua. */
+  additionalCategories: Category[]
   specialty: string
   location: Location
   serviceAreas: string[]

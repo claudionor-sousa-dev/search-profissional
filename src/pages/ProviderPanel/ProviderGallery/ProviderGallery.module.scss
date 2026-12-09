@@ -1,0 +1,16 @@
+.tip {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+  padding: 0.875rem 1rem;
+  border-radius: var(--radius-md);
+  background: var(--color-brand-soft);
+  color: var(--color-brand-text-strong);
+  font-size: 0.9375rem;
+
+  svg {
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+}

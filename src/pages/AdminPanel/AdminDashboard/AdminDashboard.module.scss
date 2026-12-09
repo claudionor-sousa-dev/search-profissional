@@ -1,0 +1,130 @@
+@use '../../../styles/mixins' as *;
+
+.stats {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+}
+
+.grid {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 1.25rem;
+
+  @include up($bp-lg) {
+    grid-template-columns: 1.3fr 1fr;
+    align-items: start;
+  }
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.empty {
+  color: var(--color-muted);
+}
+
+.bars {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+}
+
+.barLabel {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.375rem;
+  font-size: 0.9375rem;
+
+  strong {
+    color: var(--color-heading);
+  }
+}
+
+.bar {
+  display: block;
+  height: 8px;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: var(--color-bg-alt);
+
+  span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, var(--color-brand), var(--color-brand-bright));
+  }
+}
+
+.overview {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin: 0;
+
+  dt {
+    font-size: 0.8125rem;
+    color: var(--color-muted);
+  }
+
+  dd {
+    margin: 0.125rem 0 0;
+    font-size: 1.25rem;
+    font-weight: 750;
+    color: var(--color-heading);
+  }
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-border);
+
+  a {
+    font-weight: 650;
+    color: var(--color-brand-text);
+  }
+}
+
+.latest {
+  display: flex;
+  flex-direction: column;
+
+  li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.75rem 0;
+    border-top: 1px solid var(--color-border);
+
+    &:first-child {
+      padding-top: 0;
+      border-top: 0;
+    }
+  }
+}
+
+.latestName {
+  display: block;
+  font-weight: 650;
+  color: var(--color-heading);
+  text-decoration: none;
+
+  &:hover {
+    color: var(--color-brand-text);
+    text-decoration: underline;
+  }
+}
+
+.latestMeta {
+  font-size: 0.8125rem;
+  color: var(--color-muted);
+}

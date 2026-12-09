@@ -1,0 +1,21 @@
+.status {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+  padding: 0.875rem;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.statusLink {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #ffb48f;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}

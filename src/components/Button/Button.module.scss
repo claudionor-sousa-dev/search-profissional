@@ -100,3 +100,12 @@
     background: var(--color-whatsapp-hover);
   }
 }
+
+.danger {
+  background: #b42318;
+  color: #fff;
+
+  &:hover {
+    background: #912018;
+  }
+}

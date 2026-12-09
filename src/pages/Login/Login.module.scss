@@ -1,0 +1,147 @@
+@use '../../styles/mixins' as *;
+
+.card {
+  width: 100%;
+  max-width: 440px;
+}
+
+.mobileLogo {
+  margin-bottom: 1.75rem;
+
+  @include up($bp-md) {
+    display: none;
+  }
+}
+
+.title {
+  font-size: clamp(1.75rem, 1.4rem + 1vw, 2.125rem);
+  letter-spacing: -0.025em;
+}
+
+.subtitle {
+  margin-top: 0.5rem;
+  color: var(--color-text);
+}
+
+.notice,
+.error {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-md);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.notice {
+  background: var(--color-brand-soft);
+  color: var(--color-brand-text-strong);
+}
+
+.error {
+  background: var(--color-danger-soft);
+  color: var(--color-danger);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin-top: 1.75rem;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: -0.25rem;
+}
+
+.link {
+  font-weight: 650;
+  color: var(--color-brand-text);
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.signup {
+  margin-top: 1.5rem;
+  text-align: center;
+  color: var(--color-text);
+}
+
+.demo {
+  margin-top: 2rem;
+  padding: 1rem 1.125rem;
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.demoTitle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9375rem;
+  color: var(--color-heading);
+
+  svg {
+    color: var(--color-brand-text);
+  }
+}
+
+.demoText {
+  margin-top: 0.25rem;
+  font-size: 0.8125rem;
+  color: var(--color-muted);
+}
+
+.demoButtons {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+
+  @include up($bp-sm) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.demoButton {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  padding: 0.625rem 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg);
+  color: var(--color-heading);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+
+  strong {
+    font-size: 0.875rem;
+  }
+
+  span {
+    font-size: 0.75rem;
+    color: var(--color-muted);
+    overflow-wrap: anywhere;
+  }
+
+  &:hover {
+    border-color: var(--color-brand);
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}

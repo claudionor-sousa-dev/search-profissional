@@ -1,0 +1,89 @@
+@use '../../../styles/mixins' as *;
+
+.filters {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+  padding: 1rem 1.25rem 1.25rem;
+  @include card-surface;
+
+  @include up($bp-md) {
+    grid-template-columns: 2fr 1fr 1fr;
+    align-items: start;
+  }
+}
+
+.count {
+  margin-bottom: 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-muted);
+}
+
+.refreshing {
+  opacity: 0.6;
+  transition: opacity 0.2s ease;
+}
+
+.provider {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.providerText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.providerName {
+  font-weight: 650;
+  color: var(--color-heading);
+  text-decoration: none;
+
+  &:hover {
+    color: var(--color-brand-text);
+    text-decoration: underline;
+  }
+}
+
+.providerEmail {
+  overflow: hidden;
+  font-size: 0.8125rem;
+  color: var(--color-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.actions {
+  display: inline-flex;
+  gap: 0.25rem;
+}
+
+.iconButton {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-muted);
+  cursor: pointer;
+
+  &:hover {
+    border-color: var(--color-border);
+    background: var(--color-surface);
+    color: var(--color-heading);
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+.danger:hover {
+  color: var(--color-danger);
+}

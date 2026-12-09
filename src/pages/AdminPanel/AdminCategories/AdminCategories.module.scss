@@ -1,0 +1,33 @@
+.category {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.icon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  background: var(--color-brand-soft);
+  color: var(--color-brand-text);
+}
+
+.name {
+  font-weight: 650;
+  color: var(--color-heading);
+}
+
+.description {
+  font-size: 0.8125rem;
+  color: var(--color-muted);
+}
+
+.actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.25rem;
+}

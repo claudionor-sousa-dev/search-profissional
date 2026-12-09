@@ -44,3 +44,9 @@ export function maskCep(value: string): string {
     .slice(0, 8)
     .replace(/(\d{5})(\d)/, '$1-$2')
 }
+
+/** Converte um telefone digitado para o formato guardado: só dígitos, com DDI 55. */
+export function toStoredPhone(value: string): string {
+  const digits = onlyDigits(value).replace(/^55(?=\d{10,11}$)/, '')
+  return digits ? `55${digits}` : ''
+}

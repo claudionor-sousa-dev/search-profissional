@@ -5,10 +5,10 @@ import {
   BRAZILIAN_STATES,
   COVERAGE_OPTIONS,
   EXPERIENCE_OPTIONS,
-  REGISTRATION_CATEGORIES,
   REGISTRATION_STEPS,
 } from '../../../../config/registrationOptions'
 import { getRegistrationFieldId as fieldId } from '../../../../hooks/useProviderRegistration'
+import type { Category } from '../../../../interfaces/CategoryInterface'
 import type { ProviderRegistrationData, RegistrationErrors } from '../../../../interfaces/ProviderRegistrationInterface'
 import { formatProviderType } from '../../../../utils/format'
 import { getEffectiveWhatsapp } from '../../../../utils/registrationValidation'
@@ -16,6 +16,7 @@ import styles from './ReviewStep.module.scss'
 
 interface ReviewStepProps {
   data: ProviderRegistrationData
+  categories: Category[]
   errors: RegistrationErrors
   onAcceptTermsChange: (accepted: boolean) => void
   onEditStep: (step: number) => void
@@ -53,8 +54,8 @@ function Item({ label, children, full }: { label: string; children: ReactNode; f
   )
 }
 
-export function ReviewStep({ data, errors, onAcceptTermsChange, onEditStep }: ReviewStepProps) {
-  const category = REGISTRATION_CATEGORIES.find((item) => item.id === data.categoryId)
+export function ReviewStep({ data, categories, errors, onAcceptTermsChange, onEditStep }: ReviewStepProps) {
+  const category = categories.find((item) => item.id === data.categoryId)
   const coverage = COVERAGE_OPTIONS.find((option) => option.value === data.coverage)
   const isCompany = data.providerType === 'empresa'
 

@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import type { IconName } from '../Icon'
 import styles from './Button.module.scss'
 
-export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'whatsapp' | 'light'
+export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'whatsapp' | 'light' | 'danger'
 export type ButtonSize = 'sm' | 'md' | 'lg'
 
 /** Propriedades visuais compartilhadas por Button, ButtonLink e ButtonAnchor. */

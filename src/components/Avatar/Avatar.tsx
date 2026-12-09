@@ -4,7 +4,7 @@ import styles from './Avatar.module.scss'
 interface AvatarProps {
   name: string
   photoUrl?: string
-  size?: 'md' | 'lg' | 'xl'
+  size?: 'sm' | 'md' | 'lg' | 'xl'
   /** Empresas usam formato quadrado (logotipo); autônomos, circular (foto). */
   shape?: 'circle' | 'square'
 }

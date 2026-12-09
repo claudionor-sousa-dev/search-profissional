@@ -1,0 +1,29 @@
+.banner {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  margin-bottom: 1.25rem;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+}
+
+.active {
+  background: var(--color-success-soft);
+  color: var(--color-success-text);
+}
+
+.inactive {
+  background: var(--color-bg-alt);
+  color: var(--color-text);
+}
+
+.frame {
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg);
+  box-shadow: var(--shadow-md);
+  // Evita que elementos fixos do perfil (ex.: botão de WhatsApp no celular) escapem da moldura.
+  transform: translateZ(0);
+}

@@ -61,3 +61,8 @@ export const PASSWORD_RULES = [
 export function isValidPassword(value: string): boolean {
   return PASSWORD_RULES.every((rule) => rule.test(value))
 }
+
+/** E-mail no formato usado para comparação (sem espaços e em minúsculas). */
+export function normalizeEmail(value: string): string {
+  return value.trim().toLowerCase()
+}

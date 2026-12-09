@@ -1,27 +1,25 @@
 import { RadioCardGroup } from '../../../../components/RadioCardGroup'
 import { SelectField } from '../../../../components/SelectField'
+import { Skeleton } from '../../../../components/Skeleton'
 import { TagSelector } from '../../../../components/TagSelector'
 import { TextAreaField } from '../../../../components/TextAreaField'
 import { TextField } from '../../../../components/TextField'
-import {
-  DESCRIPTION_LIMITS,
-  EXPERIENCE_OPTIONS,
-  MAX_SERVICES,
-  REGISTRATION_CATEGORIES,
-} from '../../../../config/registrationOptions'
+import { DESCRIPTION_LIMITS, EXPERIENCE_OPTIONS, MAX_SERVICES } from '../../../../config/registrationOptions'
 import { getRegistrationFieldId as fieldId } from '../../../../hooks/useProviderRegistration'
+import type { Category } from '../../../../interfaces/CategoryInterface'
 import type { RegistrationStepProps } from '../../../../interfaces/ProviderRegistrationInterface'
 import styles from './ProfessionalStep.module.scss'
 
-const CATEGORY_OPTIONS = REGISTRATION_CATEGORIES.map((category) => ({
-  value: category.id,
-  label: category.name,
-  icon: category.icon,
-}))
+interface ProfessionalStepProps extends RegistrationStepProps {
+  /** Categorias ativas da plataforma (gerenciadas pelo administrador). */
+  categories: Category[]
+  categoriesLoading: boolean
+}
 
-export function ProfessionalStep({ data, errors, onChange, onBlur }: RegistrationStepProps) {
-  const category = REGISTRATION_CATEGORIES.find((item) => item.id === data.categoryId)
+export function ProfessionalStep({ data, errors, onChange, onBlur, categories, categoriesLoading }: ProfessionalStepProps) {
+  const category = categories.find((item) => item.id === data.categoryId)
   const suggestions = category?.suggestedServices ?? []
+  const categoryOptions = categories.map((item) => ({ value: item.id, label: item.name, icon: item.icon }))
 
   return (
     <div className={styles.grid}>
@@ -36,21 +34,28 @@ export function ProfessionalStep({ data, errors, onChange, onBlur }: Registratio
         className={styles.full}
       />
 
-      <RadioCardGroup
-        id={fieldId('categoryId')}
-        name="categoryId"
-        legend="Categoria principal"
-        options={CATEGORY_OPTIONS}
-        value={data.categoryId}
-        onChange={(value) => {
-          onChange('categoryId', value)
-          onBlur('categoryId')
-        }}
-        error={errors.categoryId}
-        variant="compact"
-        columns={5}
-        className={styles.full}
-      />
+      {categoriesLoading ? (
+        <div className={styles.full} aria-busy="true" aria-label="Carregando categorias">
+          <Skeleton height={20} width={180} />
+          <Skeleton height={72} radius={12} className={styles.categorySkeleton} />
+        </div>
+      ) : (
+        <RadioCardGroup
+          id={fieldId('categoryId')}
+          name="categoryId"
+          legend="Categoria principal"
+          options={categoryOptions}
+          value={data.categoryId}
+          onChange={(value) => {
+            onChange('categoryId', value)
+            onBlur('categoryId')
+          }}
+          error={errors.categoryId}
+          variant="compact"
+          columns={5}
+          className={styles.full}
+        />
+      )}
 
       <TagSelector
         id={fieldId('services')}

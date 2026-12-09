@@ -1,5 +1,5 @@
 import type { IconName } from '../components/Icon'
-import type { RegistrationCategory, SelectOption, ServiceCoverage } from '../interfaces/ProviderRegistrationInterface'
+import type { SelectOption, ServiceCoverage } from '../interfaces/ProviderRegistrationInterface'
 
 export const REGISTRATION_STEPS = [
   { title: 'Dados do profissional', shortTitle: 'Dados' },
@@ -9,64 +9,6 @@ export const REGISTRATION_STEPS = [
   { title: 'Revisão e conclusão', shortTitle: 'Revisão' },
 ] as const
 
-export const REGISTRATION_CATEGORIES: RegistrationCategory[] = [
-  {
-    id: 'construcao',
-    name: 'Construção e reformas',
-    icon: 'brick',
-    suggestedServices: ['Pedreiro', 'Pintura', 'Azulejista', 'Gesso e drywall', 'Reformas em geral', 'Telhados'],
-  },
-  {
-    id: 'eletrica',
-    name: 'Elétrica',
-    icon: 'bolt',
-    suggestedServices: ['Instalações elétricas', 'Troca de quadro', 'Iluminação', 'Chuveiros e tomadas', 'Laudo elétrico'],
-  },
-  {
-    id: 'hidraulica',
-    name: 'Encanamento e hidráulica',
-    icon: 'droplet',
-    suggestedServices: ['Desentupimento', 'Caça-vazamentos', 'Instalação de louças', 'Aquecedores', 'Caixa d’água'],
-  },
-  {
-    id: 'serralheria',
-    name: 'Serralheria',
-    icon: 'gate',
-    suggestedServices: ['Montagem de portões', 'Automação de portões', 'Grades e guarda-corpos', 'Estruturas metálicas'],
-  },
-  {
-    id: 'jardinagem',
-    name: 'Jardinagem',
-    icon: 'leaf',
-    suggestedServices: ['Corte de grama', 'Poda de árvores', 'Paisagismo', 'Irrigação', 'Limpeza de terreno'],
-  },
-  {
-    id: 'limpeza',
-    name: 'Limpeza',
-    icon: 'sparkles',
-    suggestedServices: ['Limpeza residencial', 'Limpeza pós-obra', 'Limpeza de estofados', 'Limpeza comercial'],
-  },
-  {
-    id: 'mecanica',
-    name: 'Mecânica',
-    icon: 'wrench',
-    suggestedServices: ['Mecânica geral', 'Freios e suspensão', 'Injeção eletrônica', 'Troca de óleo', 'Mecânico a domicílio'],
-  },
-  {
-    id: 'tecnologia',
-    name: 'Tecnologia',
-    icon: 'monitor',
-    suggestedServices: ['Criação de sites', 'Suporte de TI', 'Redes e Wi-Fi', 'Câmeras de segurança'],
-  },
-  {
-    id: 'assistencia',
-    name: 'Assistência técnica',
-    icon: 'cpu',
-    suggestedServices: ['Ar-condicionado', 'Eletrodomésticos', 'Celulares', 'Computadores e notebooks'],
-  },
-  { id: 'outros', name: 'Outros', icon: 'briefcase', suggestedServices: [] },
-]
-
 export const EXPERIENCE_OPTIONS: SelectOption[] = [
   { value: 'menos-1', label: 'Menos de 1 ano' },
   { value: '1-3', label: '1 a 3 anos' },
@@ -74,6 +16,15 @@ export const EXPERIENCE_OPTIONS: SelectOption[] = [
   { value: '5-10', label: '5 a 10 anos' },
   { value: 'mais-10', label: 'Mais de 10 anos' },
 ]
+
+/** Anos de experiência considerados no perfil para cada faixa escolhida no cadastro. */
+export const EXPERIENCE_YEARS: Record<string, number> = {
+  'menos-1': 0,
+  '1-3': 1,
+  '3-5': 3,
+  '5-10': 5,
+  'mais-10': 10,
+}
 
 export const COVERAGE_OPTIONS: { value: ServiceCoverage; label: string; description: string; icon: IconName }[] = [
   { value: 'cidade', label: 'Somente na minha cidade', description: 'Atendo apenas dentro da cidade informada.', icon: 'mapPin' },

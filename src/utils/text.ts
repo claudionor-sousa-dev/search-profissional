@@ -18,3 +18,15 @@ export function getInitials(name: string): string {
 export function pluralize(count: number, singular: string, plural: string): string {
   return `${count} ${count === 1 ? singular : plural}`
 }
+
+/** Converte um texto em slug para URLs ("Zé Elétrica" → "ze-eletrica"). */
+export function slugify(value: string): string {
+  return normalizeText(value)
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+}
+
+/** Primeiro nome, para saudações. */
+export function getFirstName(name: string): string {
+  return name.trim().split(' ')[0] ?? ''
+}

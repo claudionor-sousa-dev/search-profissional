@@ -1,0 +1,10 @@
+.selector {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+}

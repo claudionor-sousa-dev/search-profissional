@@ -16,7 +16,7 @@ export function ServiceList({ services }: ServiceListProps) {
           </span>
           <div>
             <h3 className={styles.name}>{service.name}</h3>
-            <p className={styles.description}>{service.description}</p>
+            {service.description && <p className={styles.description}>{service.description}</p>}
           </div>
         </li>
       ))}

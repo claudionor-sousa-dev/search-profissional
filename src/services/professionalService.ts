@@ -2,31 +2,17 @@ import type { Category } from '../interfaces/CategoryInterface'
 import type { Professional } from '../interfaces/ProfessionalInterface'
 import type { SearchFilters } from '../interfaces/SearchFiltersInterface'
 import { formatLocation } from '../utils/format'
+import { toProfessional } from '../utils/providerMapper'
 import { normalizeText } from '../utils/text'
-import { categoriesMock } from './mocks/categories'
-import { professionalsMock, type ProfessionalRecord } from './mocks/professionals'
+import { getActiveCategories } from './categoryService'
+import { readDatabase } from './mocks/database'
+import { simulateRequest } from './mocks/latency'
 
 /**
- * Camada de acesso a dados. Por enquanto lê dados mockados com uma latência
- * simulada; quando o backend existir, apenas estas funções precisarão mudar.
+ * Dados públicos (site dos clientes). Lê a base simulada com uma latência
+ * fictícia; quando o backend existir, apenas estas funções precisarão mudar.
+ * Somente perfis ativos são exibidos.
  */
-
-const SIMULATED_LATENCY_MS = 350
-
-function simulateRequest<T>(data: T): Promise<T> {
-  return new Promise((resolve) => {
-    setTimeout(() => resolve(structuredClone(data)), SIMULATED_LATENCY_MS)
-  })
-}
-
-function toProfessional(record: ProfessionalRecord): Professional {
-  const { categoryId, ...rest } = record
-  const category = categoriesMock.find((item) => item.id === categoryId)
-  if (!category) {
-    throw new Error(`Categoria não encontrada: ${categoryId}`)
-  }
-  return { ...rest, category }
-}
 
 function byFeaturedThenName(a: Professional, b: Professional): number {
   if (a.featured !== b.featured) return a.featured ? -1 : 1
@@ -48,6 +34,7 @@ function matchesQuery(professional: Professional, query: string): boolean {
       professional.name,
       professional.specialty,
       professional.category.name,
+      ...professional.additionalCategories.map((category) => category.name),
       professional.summary,
       ...professional.services.map((service) => service.name),
     ].join(' '),
@@ -60,35 +47,46 @@ function matchesCity(professional: Professional, city: string): boolean {
   return normalizeText(formatLocation(professional.location)).includes(normalizeText(city))
 }
 
-const allProfessionals = (): Professional[] => professionalsMock.map(toProfessional)
+function matchesCategory(professional: Professional, slug: string): boolean {
+  if (!slug) return true
+  return professional.category.slug === slug || professional.additionalCategories.some((category) => category.slug === slug)
+}
+
+function activeProfessionals(): Professional[] {
+  const { providers, categories } = readDatabase()
+  return providers.filter((provider) => provider.active).map((provider) => toProfessional(provider, categories))
+}
 
 export function getCategories(): Promise<Category[]> {
-  return simulateRequest(categoriesMock)
+  return getActiveCategories()
 }
 
 export function getCities(): Promise<string[]> {
-  const cities = new Set(professionalsMock.map((record) => formatLocation(record.location)))
-  return simulateRequest([...cities].sort((a, b) => a.localeCompare(b, 'pt-BR')))
+  return simulateRequest(() => {
+    const cities = new Set(activeProfessionals().map((professional) => formatLocation(professional.location)))
+    return [...cities].sort((a, b) => a.localeCompare(b, 'pt-BR'))
+  })
 }
 
 export function getFeaturedProfessionals(limit = 6): Promise<Professional[]> {
-  const featured = allProfessionals()
-    .filter((professional) => professional.featured)
-    .sort(byFeaturedThenName)
-    .slice(0, limit)
-  return simulateRequest(featured)
+  return simulateRequest(() =>
+    activeProfessionals()
+      .filter((professional) => professional.featured)
+      .sort(byFeaturedThenName)
+      .slice(0, limit),
+  )
 }
 
 export function searchProfessionals(filters: SearchFilters): Promise<Professional[]> {
-  const results = allProfessionals()
-    .filter((professional) => !filters.categorySlug || professional.category.slug === filters.categorySlug)
-    .filter((professional) => matchesCity(professional, filters.city))
-    .filter((professional) => matchesQuery(professional, filters.query))
-    .sort(byFeaturedThenName)
-  return simulateRequest(results)
+  return simulateRequest(() =>
+    activeProfessionals()
+      .filter((professional) => matchesCategory(professional, filters.categorySlug))
+      .filter((professional) => matchesCity(professional, filters.city))
+      .filter((professional) => matchesQuery(professional, filters.query))
+      .sort(byFeaturedThenName),
+  )
 }
 
 export function getProfessionalBySlug(slug: string): Promise<Professional | null> {
-  const professional = allProfessionals().find((item) => item.slug === slug) ?? null
-  return simulateRequest(professional)
+  return simulateRequest(() => activeProfessionals().find((item) => item.slug === slug) ?? null)
 }

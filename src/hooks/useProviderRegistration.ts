@@ -6,6 +6,8 @@ import type {
   RegistrationErrors,
   RegistrationField,
 } from '../interfaces/ProviderRegistrationInterface'
+import { login } from '../services/authService'
+import { getErrorMessage } from '../services/errors'
 import { submitProviderRegistration } from '../services/registrationService'
 import { validateRegistrationStep } from '../utils/registrationValidation'
 
@@ -65,6 +67,7 @@ export function useProviderRegistration() {
   const [touched, setTouched] = useState<ReadonlySet<RegistrationField>>(new Set())
   const [attemptedSteps, setAttemptedSteps] = useState<ReadonlySet<number>>(new Set())
   const [status, setStatus] = useState<RegistrationStatus>('editing')
+  const [submitError, setSubmitError] = useState('')
 
   // Referência aos dados mais recentes, para gerenciar as URLs de pré-visualização das imagens.
   const dataRef = useRef(data)
@@ -154,12 +157,21 @@ export function useProviderRegistration() {
       return
     }
     setStatus('submitting')
+    setSubmitError('')
     try {
       await submitProviderRegistration(data)
-      setStatus('success')
-    } catch {
+    } catch (error) {
+      setSubmitError(getErrorMessage(error, 'Não foi possível concluir o cadastro. Tente novamente.'))
       setStatus('error')
+      return
     }
+    // Entra automaticamente na conta recém-criada (sessão sem "lembrar de mim").
+    try {
+      await login({ email: data.email, password: data.password, remember: false })
+    } catch {
+      // O cadastro foi criado; o prestador pode entrar depois pela tela de login.
+    }
+    setStatus('success')
   }, [data, step, stepErrors])
 
   return {
@@ -167,6 +179,7 @@ export function useProviderRegistration() {
     step,
     furthestStep,
     status,
+    submitError,
     errors: visibleErrors,
     isLastStep: step === LAST_STEP,
     updateField,

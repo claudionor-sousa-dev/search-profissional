@@ -1,4 +1,3 @@
-import type { IconName } from '../components/Icon'
 import type { ProviderType } from './ProfessionalInterface'
 
 /** Abrangência geográfica do atendimento. */
@@ -64,13 +63,6 @@ export interface RegistrationStepProps {
   errors: RegistrationErrors
   onChange: <K extends RegistrationField>(field: K, value: ProviderRegistrationData[K]) => void
   onBlur: (field: RegistrationField) => void
-}
-
-export interface RegistrationCategory {
-  id: string
-  name: string
-  icon: IconName
-  suggestedServices: string[]
 }
 
 export interface SelectOption {

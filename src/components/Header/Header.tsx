@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { NavLink, useLocation } from 'react-router-dom'
 import { ROUTES } from '../../config/app'
+import { ROLE_HOME } from '../../config/navigation'
+import { useAuth } from '../../hooks/useAuth'
 import { ButtonLink } from '../Button'
 import { Container } from '../Container'
 import { Icon } from '../Icon'
@@ -16,6 +18,7 @@ const NAV_ITEMS = [
 
 export function Header() {
   const { key: locationKey } = useLocation()
+  const { user } = useAuth()
   // O menu fica associado à navegação em que foi aberto: ao navegar, ele fecha sozinho.
   const [openedAt, setOpenedAt] = useState<string | null>(null)
   const menuOpen = openedAt === locationKey
@@ -61,6 +64,15 @@ export function Header() {
               </li>
             ))}
           </ul>
+          {user ? (
+            <ButtonLink to={ROLE_HOME[user.role]} size="sm" variant="secondary" icon="layoutGrid" className={styles.account}>
+              Meu painel
+            </ButtonLink>
+          ) : (
+            <ButtonLink to={ROUTES.login} size="sm" variant="ghost" icon="logIn" className={styles.account}>
+              Entrar
+            </ButtonLink>
+          )}
           <ButtonLink to={ROUTES.register} size="sm" icon="megaphone" className={styles.cta}>
             Divulgue seus serviços
           </ButtonLink>

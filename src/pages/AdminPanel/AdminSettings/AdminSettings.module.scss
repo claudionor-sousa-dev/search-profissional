@@ -1,0 +1,24 @@
+@use '../../../styles/mixins' as *;
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.rules {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.select {
+  max-width: 360px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.625rem;
+}

@@ -1,7 +1,7 @@
 import type { Professional } from '../../interfaces/ProfessionalInterface'
 
 /** Formato "cru" como viria de uma API: a categoria é referenciada pelo id. */
-export type ProfessionalRecord = Omit<Professional, 'category'> & { categoryId: string }
+export type ProfessionalRecord = Omit<Professional, 'category' | 'additionalCategories'> & { categoryId: string }
 
 // Todos os dados abaixo são fictícios.
 export const professionalsMock: ProfessionalRecord[] = [
