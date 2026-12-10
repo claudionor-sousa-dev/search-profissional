@@ -25,3 +25,6 @@ dist-ssr
 
 # Relatórios de cobertura de testes
 coverage
+
+# Preferências pessoais do Claude Code (o .claude/settings.json é compartilhado)
+.claude/settings.local.json

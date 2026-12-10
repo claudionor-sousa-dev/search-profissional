@@ -1,32 +1,48 @@
-# React + TypeScript + Vite
+# Achei — Marketplace de Prestadores de Serviços
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Plataforma web que conecta clientes a profissionais autônomos e empresas de serviços: busca por
+serviço, categoria e cidade, perfil público com galeria, avaliações e contato por WhatsApp, além de
+painéis para o prestador e a administração.
 
-Currently, two official plugins are available:
+> O backend ainda não foi definido. Os dados ficam numa base simulada no `localStorage` do navegador
+> (`src/services/mocks/`), com contas de demonstração.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Tecnologias
 
-## React Compiler
+React 19 · TypeScript · Vite 8 · React Router 7 · SCSS Modules · Vitest + Testing Library · oxlint
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Como rodar
 
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+| Comando | O que faz |
+| --- | --- |
+| `npm run dev` | Servidor de desenvolvimento |
+| `npm run lint` | Análise estática (oxlint) |
+| `npm run test` | Testes (Vitest) |
+| `npm run test:watch` | Testes em modo observação |
+| `npm run test:coverage` | Cobertura em `coverage/` |
+| `npm run build` | Checagem de tipos + build de produção |
+| `npm run preview` | Serve o build localmente |
+
+Contas de demonstração (prestador e administrador): `src/config/demoAccounts.ts`.
+
+## Estrutura
+
+```text
+src/
+  components/  pages/  interfaces/  services/ (mocks/)  hooks/  utils/  config/  routes/  styles/  test/
+docs/
+  specs/       especificações das funcionalidades (SDD)
+  ai/          guia do desenvolvimento assistido por IA
+```
+
+As convenções do projeto estão em [CLAUDE.md](CLAUDE.md) e [.claude/rules/](.claude/rules/).
+
+## Desenvolvimento assistido por IA
+
+O projeto usa Spec-Driven Development com o Claude Code: especificação, plano e tarefas antes do
+código, com skills, agents e hooks versionados. Veja [docs/ai/README.md](docs/ai/README.md).
