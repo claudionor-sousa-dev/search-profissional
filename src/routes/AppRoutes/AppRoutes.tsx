@@ -23,6 +23,7 @@ const AdminProviders = lazyPage(() => import('../../pages/AdminPanel/AdminProvid
 const AdminSettings = lazyPage(() => import('../../pages/AdminPanel/AdminSettings'), 'AdminSettings')
 const AdminSubscriptions = lazyPage(() => import('../../pages/AdminPanel/AdminSubscriptions'), 'AdminSubscriptions')
 const AdminUsers = lazyPage(() => import('../../pages/AdminPanel/AdminUsers'), 'AdminUsers')
+const AdminVerifications = lazyPage(() => import('../../pages/AdminPanel/AdminVerifications'), 'AdminVerifications')
 const ForgotPassword = lazyPage(() => import('../../pages/ForgotPassword'), 'ForgotPassword')
 const ProviderAvailability = lazyPage(() => import('../../pages/ProviderPanel/ProviderAvailability'), 'ProviderAvailability')
 const ProviderGallery = lazyPage(() => import('../../pages/ProviderPanel/ProviderGallery'), 'ProviderGallery')
@@ -86,6 +87,7 @@ export function AppRoutes() {
             <Route path="prestadores" element={<AdminProviders />} />
             <Route path="prestadores/:id" element={<AdminProviderDetail />} />
             <Route path="assinaturas" element={<AdminSubscriptions />} />
+            <Route path="verificacoes" element={<AdminVerifications />} />
             <Route path="categorias" element={<AdminCategories />} />
             <Route path="usuarios" element={<AdminUsers />} />
             <Route path="configuracoes" element={<AdminSettings />} />

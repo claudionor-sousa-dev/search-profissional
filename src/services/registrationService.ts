@@ -1,4 +1,5 @@
 import { DEFAULT_AVAILABILITY } from '../config/availabilityOptions'
+import { EMPTY_VERIFICATION } from '../config/verificationOptions'
 import { EXPERIENCE_YEARS } from '../config/registrationOptions'
 import type { ProviderAccount } from '../interfaces/ProviderAccountInterface'
 import type { ProviderRegistrationData } from '../interfaces/ProviderRegistrationInterface'
@@ -90,6 +91,7 @@ export async function submitProviderRegistration(data: ProviderRegistrationData)
         photoUrl,
         gallery: galleryUrls.map((imageUrl, index) => ({ id: createId('g-'), title: `Trabalho ${index + 1}`, imageUrl })),
         availability: structuredClone(DEFAULT_AVAILABILITY),
+        verification: { ...EMPTY_VERIFICATION },
         featured: false,
         // O cadastro não inicia o período gratuito: ele começa quando o prestador ativa o perfil.
         active: false,

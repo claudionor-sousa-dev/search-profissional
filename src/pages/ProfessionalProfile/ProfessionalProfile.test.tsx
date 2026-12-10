@@ -4,6 +4,7 @@ import { readDatabase } from '../../services/mocks/database'
 import { DEMO_PROVIDER_ID } from '../../services/mocks/demoAccounts'
 import { renderApp } from '../../test/test-utils'
 import { toLocalDateKey } from '../../utils/availability'
+import { getProviderDisplayName } from '../../utils/providerMapper'
 
 const demo = () => {
   const provider = readDatabase().providers.find((item) => item.id === DEMO_PROVIDER_ID)
@@ -91,5 +92,34 @@ describe('Perfil público do profissional', () => {
     whatsapp.addEventListener('click', (event) => event.preventDefault())
     await user.click(whatsapp)
     await expect.poll(() => today()?.whatsappClicks).toBe(before.whatsappClicks + 1)
+  })
+})
+
+describe('Perfil público: verificação', () => {
+  const providerById = (id: string) => {
+    const provider = readDatabase().providers.find((item) => item.id === id)
+    if (!provider) throw new Error(`Prestador ${id} não encontrado.`)
+    return provider
+  }
+
+  it('exibe o selo em perfis verificados', async () => {
+    const verified = readDatabase().providers.find((item) => item.verification.status === 'verificado' && item.active)
+    if (!verified) throw new Error('Nenhum perfil verificado ativo na base de demonstração.')
+    renderApp(`/profissional/${verified.slug}`)
+
+    await screen.findByRole('heading', { level: 1, name: getProviderDisplayName(verified) })
+    expect(screen.getByText('Perfil verificado')).toBeInTheDocument()
+  })
+
+  it('CA-05: não expõe o CPF/CNPJ nem os dados da análise no perfil público', async () => {
+    const provider = providerById('p-09') // pedido rejeitado, com motivo registrado
+    renderApp(`/profissional/${provider.slug}`)
+
+    await screen.findByRole('heading', { level: 1, name: getProviderDisplayName(provider) })
+    const html = document.body.innerHTML
+    expect(html).not.toContain(provider.document)
+    expect(html).not.toContain(provider.document.replace(/\D/g, ''))
+    expect(html).not.toContain(provider.verification.rejectionReason ?? '—')
+    expect(screen.queryByText('Perfil verificado')).not.toBeInTheDocument()
   })
 })

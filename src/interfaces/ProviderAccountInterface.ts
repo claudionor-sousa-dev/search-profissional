@@ -2,6 +2,7 @@ import type { ProviderAvailability } from './AvailabilityInterface'
 import type { GalleryItem, Location, ProviderType } from './ProfessionalInterface'
 import type { ServiceCoverage } from './ProviderRegistrationInterface'
 import type { ServiceOffering } from './ServiceInterface'
+import type { ProviderVerification } from './VerificationInterface'
 
 /** Cadastro completo do prestador (dados públicos e privados). */
 export interface ProviderAccount {
@@ -34,6 +35,8 @@ export interface ProviderAccount {
   gallery: GalleryItem[]
   /** Situação, dias e horários de atendimento. */
   availability: ProviderAvailability
+  /** Verificação dos dados cadastrais. Só muda pelo verificationService. */
+  verification: ProviderVerification
   featured: boolean
   /** Perfis inativos não aparecem para os clientes. */
   active: boolean

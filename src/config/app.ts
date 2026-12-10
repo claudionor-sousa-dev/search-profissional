@@ -29,6 +29,7 @@ export const ROUTES = {
     providers: '/admin/prestadores',
     provider: (id: string) => `/admin/prestadores/${id}`,
     subscriptions: '/admin/assinaturas',
+    verifications: '/admin/verificacoes',
     categories: '/admin/categorias',
     users: '/admin/usuarios',
     settings: '/admin/configuracoes',

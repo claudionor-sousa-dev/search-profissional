@@ -1,6 +1,6 @@
-import { screen } from '@testing-library/react'
+import { screen, within } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
-import { readDatabase } from '../../../services/mocks/database'
+import { readDatabase, writeDatabase } from '../../../services/mocks/database'
 import { DEMO_PROVIDER_ID } from '../../../services/mocks/demoAccounts'
 import { getSession } from '../../../services/session'
 import { renderApp, signIn } from '../../../test/test-utils'
@@ -65,5 +65,44 @@ describe('Painel do prestador: edição do perfil', () => {
     expect(screen.getByText('Informe sua especialidade.')).toBeInTheDocument()
     expect(screen.getByText('Informe um celular válido com DDD.')).toBeInTheDocument()
     expect(demoAccount()?.specialty).not.toBe('')
+  })
+})
+
+describe('Painel do prestador: edição do perfil verificado', () => {
+  function markDemoAsVerified() {
+    writeDatabase((db) => {
+      const demo = db.providers.find((provider) => provider.id === DEMO_PROVIDER_ID)
+      if (demo) demo.verification = { ...demo.verification, status: 'verificado', reviewedAt: new Date().toISOString() }
+    })
+  }
+
+  async function changeCpf(user: Awaited<ReturnType<typeof openProfile>>) {
+    await user.clear(screen.getByLabelText('CPF'))
+    await user.type(screen.getByLabelText('CPF'), '52998224725')
+    await user.click(screen.getByRole('button', { name: 'Salvar alterações' }))
+  }
+
+  it('CA-07: avisa antes de salvar e remove o selo ao confirmar a troca do CPF', async () => {
+    markDemoAsVerified()
+    const user = await openProfile()
+
+    await changeCpf(user)
+    const dialog = await screen.findByRole('dialog', { name: 'Remover o selo de verificado?' })
+    await user.click(within(dialog).getByRole('button', { name: 'Salvar mesmo assim' }))
+
+    expect(await screen.findByText(/Solicite a verificação novamente/)).toBeInTheDocument()
+    expect(demoAccount()).toMatchObject({ document: '529.982.247-25', verification: { status: 'nao-solicitada' } })
+  })
+
+  it('não salva nada quando o prestador cancela o aviso', async () => {
+    markDemoAsVerified()
+    const before = demoAccount()?.document
+    const user = await openProfile()
+
+    await changeCpf(user)
+    await user.click(within(await screen.findByRole('dialog')).getByRole('button', { name: 'Cancelar' }))
+
+    expect(demoAccount()).toMatchObject({ document: before, verification: { status: 'verificado' } })
+    expect(screen.getByText('Você tem alterações não salvas.')).toBeInTheDocument()
   })
 })

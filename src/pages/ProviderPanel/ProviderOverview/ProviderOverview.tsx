@@ -14,6 +14,7 @@ import { useProviderPanel } from '../../../hooks/useProviderPanel'
 import { formatLocation, formatPhone, formatProviderType } from '../../../utils/format'
 import { getProfileCompleteness } from '../../../utils/profileCompleteness'
 import { getFirstName, pluralize } from '../../../utils/text'
+import { VerificationCard } from './components/VerificationCard'
 import styles from './ProviderOverview.module.scss'
 
 const SHORTCUTS: { to: string; icon: IconName; title: string; description: string }[] = [
@@ -25,7 +26,7 @@ const SHORTCUTS: { to: string; icon: IconName; title: string; description: strin
 
 export function ProviderOverview() {
   useDocumentTitle('Visão geral')
-  const { account, categories, saveAccount, access, subscription } = useProviderPanel()
+  const { account, categories, saveAccount, replaceAccount, access, subscription } = useProviderPanel()
   const { trialStartedAt, trialEndsAt } = subscription.subscription
 
   const category = categories.find((item) => item.id === account.categoryId)
@@ -96,6 +97,10 @@ export function ProviderOverview() {
             ))}
           </ul>
         </SectionCard>
+      </div>
+
+      <div className={styles.verification}>
+        <VerificationCard account={account} onRequested={replaceAccount} />
       </div>
 
       <SectionCard

@@ -19,9 +19,9 @@ O fluxo completo está em [docs/ai/README.md](../ai/README.md).
 
 | Nº | Funcionalidade | Status | Observação |
 | --- | --- | --- | --- |
-| [001](001-perfil-verificado/spec.md) | Perfil verificado | Rascunho | Questões em aberto na spec |
+| [001](001-perfil-verificado/spec.md) | Perfil verificado | Concluída | Admin em /admin/verificacoes |
 | [002](002-favoritos/spec.md) | Favoritos | Rascunho | Questões em aberto na spec |
-| [003](003-filtros-avancados/spec.md) | Filtros avançados e ordenação | Rascunho | RF-04 depende da 001 |
+| [003](003-filtros-avancados/spec.md) | Filtros avançados e ordenação | Rascunho | RF-04 liberado (001 concluída) |
 
 ## Funcionalidades anteriores ao SDD
 

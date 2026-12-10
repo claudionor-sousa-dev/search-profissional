@@ -27,6 +27,7 @@ export const ADMIN_NAV_ITEMS: DashboardNavItem[] = [
   { label: 'Dashboard', to: ROUTES.admin.root, icon: 'chartBar', end: true },
   { label: 'Prestadores', to: ROUTES.admin.providers, icon: 'briefcase' },
   { label: 'Assinaturas', to: ROUTES.admin.subscriptions, icon: 'creditCard' },
+  { label: 'Verificações', to: ROUTES.admin.verifications, icon: 'shield' },
   { label: 'Categorias', to: ROUTES.admin.categories, icon: 'tag' },
   { label: 'Usuários', to: ROUTES.admin.users, icon: 'users' },
   { label: 'Configurações', to: ROUTES.admin.settings, icon: 'settings' },

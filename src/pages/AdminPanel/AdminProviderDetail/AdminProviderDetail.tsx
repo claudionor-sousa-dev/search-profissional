@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react'
-import { useNavigate, useParams } from 'react-router-dom'
+import { Link, useNavigate, useParams } from 'react-router-dom'
 import { Avatar } from '../../../components/Avatar'
 import { Button, ButtonAnchor, ButtonLink } from '../../../components/Button'
 import { CategorySelector } from '../../../components/CategorySelector'
@@ -15,6 +15,7 @@ import { StatusBadge } from '../../../components/StatusBadge'
 import { StatusMessage } from '../../../components/StatusMessage'
 import { Switch } from '../../../components/Switch'
 import { ROUTES } from '../../../config/app'
+import { VERIFICATION_STATUS } from '../../../config/verificationOptions'
 import { useDocumentTitle } from '../../../hooks/useDocumentTitle'
 import { useRemoteData } from '../../../hooks/useRemoteData'
 import { showToast } from '../../../hooks/useToast'
@@ -100,6 +101,13 @@ export function AdminProviderDetail() {
 
   const categories = data.categories
   const mainCategory = categories.find((category) => category.id === provider.categoryId)
+  const verificationStatus = provider.verification.status
+  const verificationMeta = VERIFICATION_STATUS[verificationStatus]
+  // Pedidos em análise abrem a fila padrão; os analisados, o filtro da situação deles.
+  const verificationLink =
+    verificationStatus === 'em-analise'
+      ? ROUTES.admin.verifications
+      : `${ROUTES.admin.verifications}?situacao=${verificationStatus}`
 
   return (
     <>
@@ -212,6 +220,19 @@ export function AdminProviderDetail() {
               <div>
                 <dt>{provider.type === 'empresa' ? 'CNPJ' : 'CPF'}</dt>
                 <dd>{provider.document}</dd>
+              </div>
+              <div>
+                <dt>Verificação</dt>
+                <dd className={styles.verification}>
+                  <StatusBadge tone={verificationMeta.tone} icon={verificationMeta.icon}>
+                    {verificationMeta.label}
+                  </StatusBadge>
+                  {verificationStatus !== 'nao-solicitada' && (
+                    <Link to={verificationLink}>
+                      {verificationStatus === 'em-analise' ? 'Analisar pedido' : 'Ver em Verificações'}
+                    </Link>
+                  )}
+                </dd>
               </div>
               <div>
                 <dt>E-mail de acesso</dt>

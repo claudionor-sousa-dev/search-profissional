@@ -52,5 +52,6 @@ export function toProfessional(
     gallery: account.gallery,
     rating: { average, total },
     availability: account.availability,
+    verified: account.verification.status === 'verificado',
   }
 }

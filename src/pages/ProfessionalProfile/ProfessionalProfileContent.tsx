@@ -14,6 +14,7 @@ import { ScrollReveal } from '../../components/ScrollReveal'
 import { ServiceList } from '../../components/ServiceList'
 import { StarRating } from '../../components/StarRating'
 import { StatusBadge } from '../../components/StatusBadge'
+import { VerifiedBadge } from '../../components/VerifiedBadge'
 import { WorkGallery } from '../../components/WorkGallery'
 import { buildSearchQueryString } from '../../hooks/useSearchFilters'
 import type { ContactEventType } from '../../interfaces/PerformanceInterface'
@@ -70,6 +71,7 @@ export function ProfessionalProfileContent({ professional, allowQuoteRequest = t
                   <Icon name={category.icon} size={14} />
                   {category.name}
                 </Link>
+                {professional.verified && <VerifiedBadge />}
                 <AvailabilityBadge availability={availability} />
                 {availability.emergency && (
                   <StatusBadge tone="brand" icon="bolt">

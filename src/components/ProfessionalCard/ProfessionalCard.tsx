@@ -8,6 +8,7 @@ import { AvailabilityBadge } from '../AvailabilityBadge'
 import { Avatar } from '../Avatar'
 import { Icon } from '../Icon'
 import { StatusBadge } from '../StatusBadge'
+import { VerifiedBadge } from '../VerifiedBadge'
 import styles from './ProfessionalCard.module.scss'
 
 const MAX_TAGS = 3
@@ -49,6 +50,7 @@ export function ProfessionalCard({ professional, headingLevel: Heading = 'h3' }:
             )}
           </p>
           <div className={styles.availability}>
+            {professional.verified && <VerifiedBadge />}
             <AvailabilityBadge availability={availability} />
             {availability.emergency && (
               <StatusBadge tone="brand" icon="bolt">

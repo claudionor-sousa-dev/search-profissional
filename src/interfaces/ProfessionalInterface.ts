@@ -40,4 +40,6 @@ export interface Professional {
   /** Média e quantidade de avaliações. */
   rating: RatingSummary
   availability: ProviderAvailability
+  /** Dados cadastrais conferidos pela plataforma (sem expor o documento). */
+  verified: boolean
 }

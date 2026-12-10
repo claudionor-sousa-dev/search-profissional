@@ -1,7 +1,7 @@
 import type { Professional } from '../../interfaces/ProfessionalInterface'
 
 /** Formato "cru" como viria de uma API: a categoria é referenciada pelo id e a nota é calculada a partir das avaliações. */
-export type ProfessionalRecord = Omit<Professional, 'category' | 'additionalCategories' | 'rating' | 'availability'> & { categoryId: string }
+export type ProfessionalRecord = Omit<Professional, 'category' | 'additionalCategories' | 'rating' | 'availability' | 'verified'> & { categoryId: string }
 
 // Todos os dados abaixo são fictícios.
 export const professionalsMock: ProfessionalRecord[] = [

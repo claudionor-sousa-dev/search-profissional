@@ -75,3 +75,14 @@ describe('ProfessionalCard', () => {
     expect(screen.getByText('Atende emergências')).toBeInTheDocument()
   })
 })
+
+describe('ProfessionalCard: verificação', () => {
+  it('mostra o selo só em perfis verificados', () => {
+    const { unmount } = renderWithRouter(<ProfessionalCard professional={buildProfessional({ verified: true })} />)
+    expect(screen.getByText('Perfil verificado')).toBeInTheDocument()
+    unmount()
+
+    renderWithRouter(<ProfessionalCard professional={buildProfessional({ verified: false })} />)
+    expect(screen.queryByText('Perfil verificado')).not.toBeInTheDocument()
+  })
+})

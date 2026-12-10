@@ -1,6 +1,8 @@
 import type { ProviderAccount, ProviderSelfEditableField, ProviderSelfPatch } from '../interfaces/ProviderAccountInterface'
+import { EMPTY_VERIFICATION } from '../config/verificationOptions'
 import { hashPassword } from '../utils/crypto'
 import { normalizeEmail } from '../utils/validators'
+import { hasIdentityChanged, isVerificationAtStake } from '../utils/verification'
 import { AuthorizationError, ServiceError } from './errors'
 import { requireOwnProvider, requireUser } from './mocks/authorization'
 import { readDatabase, writeDatabase } from './mocks/database'
@@ -52,7 +54,14 @@ export function updateMyProviderAccount(patch: ProviderSelfPatch): Promise<Provi
     const { providerId, actor } = requireOwnProvider()
     runSubscriptionMaintenance()
     const allowed = pickAllowed(patch, SELF_EDITABLE_FIELDS)
-    const updated = writeDatabase((db) => applyProviderPatch(db, providerId, allowed, actor))
+    const updated = writeDatabase((db) => {
+      const current = findProvider(db, providerId)
+      // RN-03: mudar nome, tipo ou documento invalida a verificação (só quando o próprio prestador altera).
+      const resetVerification = isVerificationAtStake(current.verification.status) && hasIdentityChanged(current, allowed)
+      const provider = applyProviderPatch(db, providerId, allowed, actor)
+      if (resetVerification) provider.verification = { ...EMPTY_VERIFICATION }
+      return provider
+    })
     if (allowed.name !== undefined) updateSessionUser({ name: updated.name })
     return updated
   }, 450)

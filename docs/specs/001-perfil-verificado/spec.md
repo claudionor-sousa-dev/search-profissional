@@ -2,11 +2,11 @@
 
 | Campo | Valor |
 | --- | --- |
-| Status | Rascunho |
+| Status | Concluída |
 | Criada em | 2026-12-10 |
 | Atualizada em | 2026-12-10 |
-| Plano | a criar (`/sdd-plan 001`) |
-| Tarefas | a criar (`/sdd-tasks 001`) |
+| Plano | [plan.md](plan.md) |
+| Tarefas | [tasks.md](tasks.md) |
 
 ## 1. Objetivo
 
@@ -24,10 +24,12 @@ prestadores, então há estrutura compatível para a análise dos pedidos.
 
 - **RF-01** — O cadastro do prestador deve ter um status de verificação: não solicitada, em análise,
   verificado ou rejeitado.
-- **RF-02** — O prestador deve poder solicitar a verificação pelo painel e acompanhar o status.
+- **RF-02** — O prestador deve poder solicitar a verificação pelo painel, confirmando os dados de
+  identificação já cadastrados (nome, tipo e CPF/CNPJ), e acompanhar o status. Não há envio de arquivos.
 - **RF-03** — Em caso de rejeição, o prestador deve ver o motivo e poder solicitar novamente.
-- **RF-04** — O administrador deve ver os pedidos em análise e aprovar ou rejeitar cada um
-  (a rejeição exige motivo).
+- **RF-04** — O administrador deve ter uma página própria "Verificações" no painel administrativo, com
+  os pedidos em análise e os já analisados, e aprovar ou rejeitar cada um (a rejeição exige motivo).
+  O detalhe do prestador mostra o status e leva a essa página.
 - **RF-05** — Perfis verificados devem exibir um selo no perfil público e no card da busca.
 
 ## 4. Requisitos não funcionais
@@ -41,8 +43,11 @@ prestadores, então há estrutura compatível para a análise dos pedidos.
 - **RN-01** — Só o administrador com a permissão adequada aprova ou rejeita pedidos.
 - **RN-02** — Documentos e dados enviados para verificação **nunca** aparecem no perfil público nem
   na busca.
-- **RN-03** — Alterar dados de identidade (nome, CPF/CNPJ) de um perfil verificado deve ser tratado
-  (ver questões em aberto).
+- **RN-03** — Se o prestador alterar nome, tipo ou CPF/CNPJ com o perfil verificado ou em análise, o
+  status volta para "não solicitada" e o selo sai do perfil. O painel avisa antes de salvar.
+  Alterações feitas pelo administrador não mudam o status.
+- **RN-04** — Só é possível solicitar com nome e CPF/CNPJ preenchidos e com status "não solicitada"
+  ou "rejeitado".
 
 ## 6. Critérios de aceitação
 
@@ -55,19 +60,23 @@ prestadores, então há estrutura compatível para a análise dos pedidos.
 - **CA-04** — Dado um pedido rejeitado, o prestador vê o motivo e pode solicitar de novo.
 - **CA-05** — Nenhum dado de documento aparece no HTML do perfil público.
 - **CA-06** — Um prestador não consegue aprovar o próprio pedido (o serviço recusa).
+- **CA-07** — Dado um perfil verificado, quando o prestador altera o CPF/CNPJ e confirma o aviso, então
+  o selo some e o status volta para "não solicitada".
 
 ## 7. Fora do escopo
 
-- Validação automática de documentos ou integração com serviços externos de identidade.
+- Envio de documentos (imagens) e validação automática ou integração com serviços externos de identidade.
+- Histórico de pedidos anteriores (só o último resultado é guardado).
 - Filtro "somente verificados" na busca (faz parte da spec 003).
 
 ## 8. Restrições e dependências
 
 - Backend indefinido: dados na base simulada (exige incrementar `DATABASE_VERSION`).
-- Envio de arquivos no `localStorage` tem limite de espaço (ver questões em aberto).
 
-## 9. Questões em aberto
+## 9. Decisões
 
-- [ ] O pedido exige envio de documento (imagem) ou só a confirmação dos dados já cadastrados?
-- [ ] O que acontece com o selo quando o prestador altera nome ou documento?
-- [ ] A análise fica numa página própria do admin ou no detalhe do prestador?
+| Data | Questão | Decisão |
+| --- | --- | --- |
+| 2026-12-10 | O que o prestador envia? | Só confirma os dados já cadastrados (sem upload) |
+| 2026-12-10 | Alteração de nome/documento de perfil verificado | Perde o selo; precisa solicitar de novo |
+| 2026-12-10 | Onde o admin analisa | Página própria "Verificações", com atalho no detalhe do prestador |

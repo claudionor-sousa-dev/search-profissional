@@ -159,3 +159,17 @@ describe('Painel administrativo: edição do cadastro do prestador', () => {
     expect(screen.getByText('Este cadastro não existe ou foi excluído.')).toBeInTheDocument()
   })
 })
+
+describe('Painel administrativo: verificação no detalhe do prestador', () => {
+  it('mostra o status da verificação e leva à fila de análise', async () => {
+    const pending = readDatabase().providers.find((provider) => provider.verification.status === 'em-analise')
+    if (!pending) throw new Error('Nenhum pedido em análise na base de demonstração.')
+    const user = await openDetail(pending.id)
+    const summary = getSection('Resumo')
+
+    expect(within(summary).getByText('Em análise')).toBeInTheDocument()
+    await user.click(within(summary).getByRole('link', { name: 'Analisar pedido' }))
+
+    expect(await screen.findByRole('heading', { name: 'Verificações', level: 1 })).toBeInTheDocument()
+  })
+})

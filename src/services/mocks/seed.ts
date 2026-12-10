@@ -13,6 +13,7 @@ import { seedProfileStats } from './profileStats'
 import { seedQuoteRequests } from './quoteRequests'
 import { seedReviews } from './reviews'
 import { seedSubscriptions } from './seedSubscriptions'
+import { seedVerification } from './verification'
 import { canPublishProfile } from '../../utils/subscription'
 
 // Dias desde o cadastro de cada prestador fictício (alguns recentes, para o dashboard).
@@ -55,6 +56,7 @@ function seedProviders(now: number): ProviderAccount[] {
       photoUrl: record.photoUrl ?? null,
       gallery: record.gallery,
       availability: seedAvailability(record.id, now),
+      verification: seedVerification(record.id, now),
       featured: record.featured,
       // Definido a partir da assinatura em createSeedDatabase.
       active: false,

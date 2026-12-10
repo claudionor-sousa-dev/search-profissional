@@ -34,8 +34,8 @@ export interface MockDatabase {
 }
 
 const STORAGE_KEY = 'achei-mock-db'
-// Versão 6: inclui as estatísticas do perfil. Bases de versões anteriores são recriadas.
-export const DATABASE_VERSION = 6
+// Versão 7: inclui a verificação do perfil. Bases de versões anteriores são recriadas.
+export const DATABASE_VERSION = 7
 
 let cache: MockDatabase | null = null
 
