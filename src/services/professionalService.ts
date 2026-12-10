@@ -107,3 +107,12 @@ export function searchProfessionals(filters: SearchFilters): Promise<Professiona
 export function getProfessionalBySlug(slug: string): Promise<Professional | null> {
   return simulateRequest(() => activeProfessionals().find((item) => item.slug === slug) ?? null)
 }
+
+/** Perfis públicos com os ids informados, na mesma ordem (ids indisponíveis são ignorados). */
+export function getProfessionalsByIds(ids: readonly string[]): Promise<Professional[]> {
+  return simulateRequest(() => {
+    if (ids.length === 0) return []
+    const byId = new Map(activeProfessionals().map((professional) => [professional.id, professional]))
+    return ids.map((id) => byId.get(id)).filter((professional): professional is Professional => professional !== undefined)
+  })
+}

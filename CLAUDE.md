@@ -157,9 +157,9 @@ em `src/config/demoAccounts.ts`). Ela serve só para demonstrar os fluxos e os n
 
 Já implementado (além dos itens 4.1 a 4.5): painel administrativo, assinatura com período gratuito,
 assistente virtual, avaliações e comentários, solicitação de orçamento, disponibilidade e filtros de
-busca relacionados, painel de desempenho do prestador, perfil verificado (spec 001).
+busca relacionados, painel de desempenho do prestador, perfil verificado (spec 001), favoritos (spec 002).
 
-Planejado: favoritos e filtros avançados. Ver o índice em
+Planejado: filtros avançados. Ver o índice em
 [docs/specs/README.md](docs/specs/README.md).
 
 ## 5. Diretrizes de interface

@@ -85,6 +85,14 @@
   font-weight: 700;
 }
 
+// Fica acima do link que cobre o card inteiro, para o clique não abrir o perfil.
+.favorite {
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+  margin: -0.25rem -0.25rem 0 0;
+}
+
 .summary {
   display: flex;
   flex-direction: column;

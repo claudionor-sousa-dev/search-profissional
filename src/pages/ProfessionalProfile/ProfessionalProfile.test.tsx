@@ -122,4 +122,20 @@ describe('Perfil público: verificação', () => {
     expect(html).not.toContain(provider.verification.rejectionReason ?? '—')
     expect(screen.queryByText('Perfil verificado')).not.toBeInTheDocument()
   })
+
+  it('CA-05: salvar o profissional atualiza o botão e o contador do cabeçalho', async () => {
+    const provider = demo()
+    const { user } = renderApp(`/profissional/${provider.slug}`)
+    const name = getProviderDisplayName(provider)
+
+    const button = await screen.findByRole('button', { name: `Salvar ${name} nos favoritos` })
+    expect(button).toHaveTextContent('Salvar')
+    expect(screen.getByRole('link', { name: 'Favoritos (0 perfis salvos)' })).toBeInTheDocument()
+
+    await user.click(button)
+
+    expect(button).toHaveAttribute('aria-pressed', 'true')
+    expect(button).toHaveTextContent('Salvo')
+    expect(screen.getByRole('link', { name: 'Favoritos (1 perfil salvo)' })).toBeInTheDocument()
+  })
 })

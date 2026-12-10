@@ -5,6 +5,7 @@ import { ROLE_HOME } from '../../config/navigation'
 import { useAuth } from '../../hooks/useAuth'
 import { ButtonLink } from '../Button'
 import { Container } from '../Container'
+import { FavoritesLink } from '../FavoritesLink'
 import { Icon } from '../Icon'
 import { Logo } from '../Logo'
 import { ThemeToggle } from '../ThemeToggle'
@@ -31,6 +32,7 @@ export function Header() {
 
         {/* No mobile, fica antes do menu no DOM para o foco seguir do botão para os links. */}
         <div className={styles.actions}>
+          <FavoritesLink />
           <ThemeToggle />
           <button
             type="button"

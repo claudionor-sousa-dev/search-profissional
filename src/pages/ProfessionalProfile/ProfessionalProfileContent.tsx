@@ -6,6 +6,7 @@ import { AvailabilityDetails } from '../../components/AvailabilityDetails'
 import { Avatar } from '../../components/Avatar'
 import { Button, ButtonAnchor } from '../../components/Button'
 import { ContactCard } from '../../components/ContactCard'
+import { FavoriteButton } from '../../components/FavoriteButton'
 import { Container } from '../../components/Container'
 import { Icon } from '../../components/Icon'
 import { QuoteRequestDialog } from '../../components/QuoteRequestDialog'
@@ -29,11 +30,13 @@ interface ProfessionalProfileContentProps {
   professional: Professional
   /** Desligado na pré-visualização do prestador (ele não pede orçamento a si mesmo). */
   allowQuoteRequest?: boolean
+  /** Desligado na pré-visualização do prestador (ele não salva o próprio perfil). */
+  allowFavorite?: boolean
   /** Registra cliques de contato nas estatísticas (só no perfil público, não na pré-visualização). */
   onContactClick?: (type: ContactEventType) => void
 }
 
-export function ProfessionalProfileContent({ professional, allowQuoteRequest = true, onContactClick }: ProfessionalProfileContentProps) {
+export function ProfessionalProfileContent({ professional, allowQuoteRequest = true, allowFavorite = true, onContactClick }: ProfessionalProfileContentProps) {
   const [quoteOpen, setQuoteOpen] = useState(false)
   const openQuote = allowQuoteRequest ? () => setQuoteOpen(true) : undefined
   const { name, type, category, specialty, location, yearsOfExperience, photoUrl, rating, availability } = professional
@@ -110,6 +113,14 @@ export function ProfessionalProfileContent({ professional, allowQuoteRequest = t
                 </li>
               </ul>
             </div>
+            {allowFavorite && (
+              <FavoriteButton
+                professionalId={professional.id}
+                professionalName={name}
+                showLabel
+                className={styles.favorite}
+              />
+            )}
           </div>
         </Container>
       </section>

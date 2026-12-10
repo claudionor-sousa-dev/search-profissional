@@ -47,7 +47,7 @@ export function ProviderPreview() {
       </p>
 
       <div className={styles.frame}>
-        <ProfessionalProfileContent professional={professional} allowQuoteRequest={false} />
+        <ProfessionalProfileContent professional={professional} allowQuoteRequest={false} allowFavorite={false} />
       </div>
     </>
   )

@@ -9,6 +9,7 @@ import { Avatar } from '../Avatar'
 import { Icon } from '../Icon'
 import { StatusBadge } from '../StatusBadge'
 import { VerifiedBadge } from '../VerifiedBadge'
+import { FavoriteButton } from '../FavoriteButton'
 import styles from './ProfessionalCard.module.scss'
 
 const MAX_TAGS = 3
@@ -60,6 +61,7 @@ export function ProfessionalCard({ professional, headingLevel: Heading = 'h3' }:
           </div>
         </div>
         {featured && <span className={styles.badge}>Destaque</span>}
+        <FavoriteButton professionalId={professional.id} professionalName={name} className={styles.favorite} />
       </div>
 
       <p className={styles.summary}>{summary}</p>

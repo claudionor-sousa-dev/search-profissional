@@ -24,6 +24,7 @@ const AdminSettings = lazyPage(() => import('../../pages/AdminPanel/AdminSetting
 const AdminSubscriptions = lazyPage(() => import('../../pages/AdminPanel/AdminSubscriptions'), 'AdminSubscriptions')
 const AdminUsers = lazyPage(() => import('../../pages/AdminPanel/AdminUsers'), 'AdminUsers')
 const AdminVerifications = lazyPage(() => import('../../pages/AdminPanel/AdminVerifications'), 'AdminVerifications')
+const Favorites = lazyPage(() => import('../../pages/Favorites'), 'Favorites')
 const ForgotPassword = lazyPage(() => import('../../pages/ForgotPassword'), 'ForgotPassword')
 const ProviderAvailability = lazyPage(() => import('../../pages/ProviderPanel/ProviderAvailability'), 'ProviderAvailability')
 const ProviderGallery = lazyPage(() => import('../../pages/ProviderPanel/ProviderGallery'), 'ProviderGallery')
@@ -51,6 +52,7 @@ export function AppRoutes() {
         <Route element={<Layout />}>
           <Route index element={<Home />} />
           <Route path="buscar" element={<Search />} />
+          <Route path="favoritos" element={<Favorites />} />
           <Route path="profissional/:slug" element={<ProfessionalProfile />} />
           <Route path="cadastro" element={<ProviderRegistration />} />
           <Route path="*" element={<NotFound />} />

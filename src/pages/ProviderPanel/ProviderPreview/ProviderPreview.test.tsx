@@ -44,4 +44,9 @@ describe('Painel do prestador: pré-visualização e orçamentos', () => {
     expect(buttons.length).toBeGreaterThan(0)
     buttons.forEach((button) => expect(button).toBeDisabled())
   })
+
+  it('não oferece salvar o próprio perfil nos favoritos', async () => {
+    await openPreview()
+    expect(screen.queryByRole('button', { name: /nos favoritos/ })).not.toBeInTheDocument()
+  })
 })

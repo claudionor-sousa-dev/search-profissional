@@ -239,6 +239,8 @@ const ICONS = {
   ),
   hourglass: <path d="M6 3h12M6 21h12M7 3c0 4 10 6 10 9s-10 5-10 9M17 3c0 4-10 6-10 9s10 5 10 9" />,
   receipt: <path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6M9 16h3" />,
+  // Use fill="currentColor" para a versão preenchida (ex.: favorito salvo).
+  heart: <path d="M12 20.5s-7.5-4.6-9.2-9.4C1.6 7.6 4 4.5 7.3 4.5c2 0 3.6 1.1 4.7 2.7 1.1-1.6 2.7-2.7 4.7-2.7 3.3 0 5.7 3.1 4.5 6.6-1.7 4.8-9.2 9.4-9.2 9.4z" />,
 } satisfies Record<string, ReactNode>
 
 export type IconName = keyof typeof ICONS

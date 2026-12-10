@@ -3,6 +3,7 @@ export const APP_NAME = 'Achei'
 export const ROUTES = {
   home: '/',
   search: '/buscar',
+  favorites: '/favoritos',
   professional: (slug: string) => `/profissional/${slug}`,
   forProfessionals: '/#para-profissionais',
   categories: '/#categorias',

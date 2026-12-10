@@ -2,11 +2,11 @@
 
 | Campo | Valor |
 | --- | --- |
-| Status | Rascunho |
+| Status | Concluída |
 | Criada em | 2026-12-10 |
 | Atualizada em | 2026-12-10 |
-| Plano | a criar (`/sdd-plan 002`) |
-| Tarefas | a criar (`/sdd-tasks 002`) |
+| Plano | [plan.md](plan.md) |
+| Tarefas | [tasks.md](tasks.md) |
 
 ## 1. Objetivo
 
@@ -21,7 +21,8 @@ um perfil.
 ## 3. Requisitos funcionais
 
 - **RF-01** — Botão de favoritar no card do profissional (`ProfessionalCard`) e no perfil público.
-- **RF-02** — Página com a lista de favoritos, acessível pela navegação principal.
+- **RF-02** — Página com a lista de favoritos, acessível por um ícone de coração com contador no
+  cabeçalho, sempre visível (inclusive no mobile, sem abrir o menu).
 - **RF-03** — Remover um favorito pela lista, pelo card ou pelo perfil.
 - **RF-04** — Os favoritos persistem no navegador (sem conta).
 - **RF-05** — Estado vazio com caminho para a busca.
@@ -36,6 +37,8 @@ um perfil.
 
 - **RN-01** — Um profissional desativado ou removido não aparece na lista (sem erro para o usuário).
 - **RN-02** — Os favoritos são dados do navegador do cliente, não da base de prestadores.
+- **RN-03** — O contador do cabeçalho mostra quantos favoritos estão salvos; perfis que deixaram de
+  estar disponíveis são retirados da lista salva quando a página de favoritos é aberta.
 
 ## 6. Critérios de aceitação
 
@@ -43,7 +46,10 @@ um perfil.
   profissional aparece na lista de favoritos.
 - **CA-02** — Dado um favorito, quando a página é recarregada, então ele continua salvo.
 - **CA-03** — Dada a lista vazia, então aparece a mensagem de estado vazio com link para a busca.
-- **CA-04** — Dado um favorito cujo perfil foi desativado, então ele não é exibido na lista.
+- **CA-04** — Dado um favorito cujo perfil foi desativado, então ele não é exibido na lista e o
+  contador é atualizado.
+- **CA-05** — Dado o perfil público, quando o cliente salva o profissional, então o contador do
+  cabeçalho aumenta e o botão passa a indicar "Salvo".
 
 ## 7. Fora do escopo
 
@@ -53,6 +59,8 @@ um perfil.
 
 - Persistência local (`localStorage`), separada da base simulada `achei-mock-db`.
 
-## 9. Questões em aberto
+## 9. Decisões
 
-- [ ] Onde fica o acesso à lista: no cabeçalho (com contador) ou só no menu?
+| Data | Questão | Decisão |
+| --- | --- | --- |
+| 2026-12-10 | Onde fica o acesso à lista | Ícone de coração com contador no cabeçalho, sempre visível |
