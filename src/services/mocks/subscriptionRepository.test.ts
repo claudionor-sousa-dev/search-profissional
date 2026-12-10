@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { EMPTY_SEARCH_FILTERS } from '../../config/searchOptions'
 import { TRIAL_DAYS } from '../../config/subscription'
 import { SubscriptionStatus } from '../../interfaces/SubscriptionInterface'
 import { signIn } from '../../test/test-utils'
@@ -94,7 +95,7 @@ describe('vencimento do período gratuito', () => {
     vi.setSystemTime(NOW.getTime() + DAY_MS)
 
     expect(await getProfessionalBySlug(demo?.slug ?? '')).toBeNull()
-    const results = await searchProfessionals({ query: '', categorySlug: '', city: '', availability: '', emergency: '' })
+    const results = await searchProfessionals(EMPTY_SEARCH_FILTERS)
     expect(results.some((professional) => professional.id === DEMO_PROVIDER_ID)).toBe(false)
   })
 

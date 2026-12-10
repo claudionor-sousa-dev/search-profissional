@@ -1,5 +1,6 @@
 import { useId } from 'react'
 import { AVAILABILITY_FILTER_OPTIONS } from '../../config/availabilityOptions'
+import { RATING_FILTER_OPTIONS, RESPONSE_TIME_FILTER_OPTIONS } from '../../config/searchOptions'
 import { Button } from '../Button'
 import { Checkbox } from '../Checkbox'
 import { Icon } from '../Icon'
@@ -30,9 +31,8 @@ export function SearchFiltersPanel({
   onMobileClose,
 }: SearchFiltersPanelProps) {
   const fieldId = useId()
-  const hasFilters = Boolean(
-    filters.categorySlug || filters.city || filters.query || filters.availability || filters.emergency,
-  )
+  // A ordenação também conta: "Limpar filtros" volta tudo ao padrão.
+  const hasFilters = Object.values(filters).some(Boolean)
   // Uma cidade digitada livremente na busca também aparece como opção selecionada.
   const cityOptions = filters.city && !cities.includes(filters.city) ? [filters.city, ...cities] : cities
 
@@ -99,6 +99,72 @@ export function SearchFiltersPanel({
           className={styles.checkbox}
         >
           Atende emergências
+        </Checkbox>
+      </fieldset>
+
+      <fieldset className={styles.group}>
+        <legend className={styles.groupTitle}>Avaliação</legend>
+        <div className={styles.options}>
+          {RATING_FILTER_OPTIONS.map((option) => {
+            const checked = filters.minRating === option.value
+            return (
+              <label key={option.value || 'any'} className={[styles.option, checked && styles.optionChecked].filter(Boolean).join(' ')}>
+                <input
+                  type="radio"
+                  name={`${fieldId}-rating`}
+                  value={option.value}
+                  checked={checked}
+                  onChange={() => onChange({ minRating: option.value })}
+                  className="visually-hidden"
+                />
+                <span className={styles.radio} aria-hidden="true" />
+                {option.label}
+              </label>
+            )
+          })}
+        </div>
+      </fieldset>
+
+      <fieldset className={styles.group}>
+        <legend className={styles.groupTitle}>Prazo de resposta</legend>
+        <div className={styles.options}>
+          {RESPONSE_TIME_FILTER_OPTIONS.map((option) => {
+            const checked = filters.maxResponseTime === option.value
+            return (
+              <label key={option.value || 'any'} className={[styles.option, checked && styles.optionChecked].filter(Boolean).join(' ')}>
+                <input
+                  type="radio"
+                  name={`${fieldId}-response`}
+                  value={option.value}
+                  checked={checked}
+                  onChange={() => onChange({ maxResponseTime: option.value })}
+                  className="visually-hidden"
+                />
+                <span className={styles.radio} aria-hidden="true" />
+                {option.label}
+              </label>
+            )
+          })}
+        </div>
+      </fieldset>
+
+      <fieldset className={styles.group}>
+        <legend className={styles.groupTitle}>Perfil</legend>
+        <Checkbox
+          id={`${fieldId}-photos`}
+          checked={filters.withPhotos === 'sim'}
+          onChange={(checked) => onChange({ withPhotos: checked ? 'sim' : '' })}
+          className={styles.checkbox}
+        >
+          Com fotos na galeria
+        </Checkbox>
+        <Checkbox
+          id={`${fieldId}-verified`}
+          checked={filters.verified === 'sim'}
+          onChange={(checked) => onChange({ verified: checked ? 'sim' : '' })}
+          className={styles.checkbox}
+        >
+          Somente verificados
         </Checkbox>
       </fieldset>
 

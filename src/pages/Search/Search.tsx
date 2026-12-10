@@ -7,6 +7,13 @@ import { ProfessionalGrid, ProfessionalGridSkeleton } from '../../components/Pro
 import { SearchBar } from '../../components/SearchBar'
 import { SearchFiltersPanel } from '../../components/SearchFiltersPanel'
 import { getAvailabilityFilterLabel } from '../../config/availabilityOptions'
+import {
+  RATING_FILTER_OPTIONS,
+  RESPONSE_TIME_FILTER_OPTIONS,
+  SEARCH_SORT_OPTIONS,
+  getOptionLabel,
+  isSearchSort,
+} from '../../config/searchOptions'
 import { useSearchFilters } from '../../hooks/useSearchFilters'
 import { useAsync } from '../../hooks/useAsync'
 import { useDocumentTitle } from '../../hooks/useDocumentTitle'
@@ -16,6 +23,7 @@ import { pluralize } from '../../utils/text'
 import styles from './Search.module.scss'
 
 const FILTERS_PANEL_ID = 'search-filters'
+const SORT_SELECT_ID = 'search-sort'
 
 export function Search() {
   const { filters, updateFilters, clearFilters } = useSearchFilters()
@@ -42,6 +50,20 @@ export function Search() {
   if (filters.city) activeFilters.push({ key: 'city', label: filters.city })
   if (filters.availability) activeFilters.push({ key: 'availability', label: getAvailabilityFilterLabel(filters.availability) })
   if (filters.emergency) activeFilters.push({ key: 'emergency', label: 'Atendimento emergencial' })
+  if (filters.minRating) activeFilters.push({ key: 'minRating', label: getOptionLabel(RATING_FILTER_OPTIONS, filters.minRating) })
+  if (filters.maxResponseTime) {
+    activeFilters.push({
+      key: 'maxResponseTime',
+      label: `Responde ${getOptionLabel(RESPONSE_TIME_FILTER_OPTIONS, filters.maxResponseTime).toLowerCase()}`,
+    })
+  }
+  if (filters.withPhotos) activeFilters.push({ key: 'withPhotos', label: 'Com fotos na galeria' })
+  if (filters.verified) activeFilters.push({ key: 'verified', label: 'Somente verificados' })
+  // RN-06: relevância é o padrão e não vira chip.
+  if (filters.sort) activeFilters.push({ key: 'sort', label: `Ordem: ${getOptionLabel(SEARCH_SORT_OPTIONS, filters.sort)}` })
+
+  // A ordenação fica fora do painel, então não entra na contagem do botão "Filtros".
+  const panelFilterCount = activeFilters.filter((filter) => filter.key !== 'sort').length
 
   // Painel de filtros em tela cheia no mobile: fecha com Esc e trava a rolagem do fundo.
   useEffect(() => {
@@ -100,17 +122,39 @@ export function Search() {
                   ? 'Buscando profissionais…'
                   : 'Erro na busca'}
             </p>
-            <Button
-              variant="secondary"
-              size="sm"
-              icon="sliders"
-              className={styles.filtersToggle}
-              aria-expanded={filtersOpen}
-              aria-controls={FILTERS_PANEL_ID}
-              onClick={() => setFiltersOpen(true)}
-            >
-              Filtros{activeFilters.length > 0 ? ` (${activeFilters.length})` : ''}
-            </Button>
+            <div className={styles.resultsActions}>
+              <div className={styles.sort}>
+                <label htmlFor={SORT_SELECT_ID} className={styles.sortLabel}>
+                  Ordenar por
+                </label>
+                <select
+                  id={SORT_SELECT_ID}
+                  className={styles.sortSelect}
+                  value={filters.sort}
+                  onChange={(event) => {
+                    const { value } = event.target
+                    if (isSearchSort(value)) updateFilters({ sort: value })
+                  }}
+                >
+                  {SEARCH_SORT_OPTIONS.map((option) => (
+                    <option key={option.value || 'relevancia'} value={option.value}>
+                      {option.label}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <Button
+                variant="secondary"
+                size="sm"
+                icon="sliders"
+                className={styles.filtersToggle}
+                aria-expanded={filtersOpen}
+                aria-controls={FILTERS_PANEL_ID}
+                onClick={() => setFiltersOpen(true)}
+              >
+                Filtros{panelFilterCount > 0 ? ` (${panelFilterCount})` : ''}
+              </Button>
+            </div>
           </div>
 
           {activeFilters.length > 0 && (

@@ -10,6 +10,7 @@ import { simulateRequest } from './mocks/latency'
 import { findSubscription, runSubscriptionMaintenance } from './mocks/subscriptionRepository'
 import { canPublishProfile } from '../utils/subscription'
 import { matchesAvailabilityFilter } from '../utils/availability'
+import { compareByRelevance, getSearchComparator, matchesMinRating, matchesResponseTime } from '../utils/searchFilters'
 
 /**
  * Dados públicos (site dos clientes). Lê a base simulada com uma latência
@@ -17,11 +18,6 @@ import { matchesAvailabilityFilter } from '../utils/availability'
  * Somente perfis ativos e com período gratuito válido ou assinatura vigente são exibidos
  * (a checagem de data e hora é refeita a cada leitura; no produto real, pelo servidor).
  */
-
-function byFeaturedThenName(a: Professional, b: Professional): number {
-  if (a.featured !== b.featured) return a.featured ? -1 : 1
-  return a.name.localeCompare(b.name, 'pt-BR')
-}
 
 /** Aceita singular/plural simples ("eletricistas" encontra "eletricista"). */
 function matchesToken(haystack: string, token: string): boolean {
@@ -86,7 +82,7 @@ export function getFeaturedProfessionals(limit = 6): Promise<Professional[]> {
   return simulateRequest(() =>
     activeProfessionals()
       .filter((professional) => professional.featured)
-      .sort(byFeaturedThenName)
+      .sort(compareByRelevance)
       .slice(0, limit),
   )
 }
@@ -100,7 +96,11 @@ export function searchProfessionals(filters: SearchFilters): Promise<Professiona
       .filter((professional) => matchesQuery(professional, filters.query))
       .filter((professional) => matchesAvailabilityFilter(professional.availability, filters.availability, now))
       .filter((professional) => filters.emergency !== 'sim' || professional.availability.emergency)
-      .sort(byFeaturedThenName)
+      .filter((professional) => matchesMinRating(professional, filters.minRating))
+      .filter((professional) => filters.withPhotos !== 'sim' || professional.gallery.length > 0)
+      .filter((professional) => matchesResponseTime(professional, filters.maxResponseTime))
+      .filter((professional) => filters.verified !== 'sim' || professional.verified)
+      .sort(getSearchComparator(filters.sort))
   })
 }
 

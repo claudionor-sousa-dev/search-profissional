@@ -21,7 +21,7 @@ O fluxo completo está em [docs/ai/README.md](../ai/README.md).
 | --- | --- | --- | --- |
 | [001](001-perfil-verificado/spec.md) | Perfil verificado | Concluída | Admin em /admin/verificacoes |
 | [002](002-favoritos/spec.md) | Favoritos | Concluída | Página em /favoritos |
-| [003](003-filtros-avancados/spec.md) | Filtros avançados e ordenação | Rascunho | RF-04 liberado (001 concluída) |
+| [003](003-filtros-avancados/spec.md) | Filtros avançados e ordenação | Concluída | "Mais próximos" fica para o backend |
 
 ## Funcionalidades anteriores ao SDD
 
